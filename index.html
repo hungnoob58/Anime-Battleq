@@ -172,6 +172,10 @@ input[type=range]::-moz-range-thumb{width:calc(18*var(--u));height:calc(36*var(-
 .ti span{display:block;padding:1px 0;background:#000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ti.stg{width:72px}.ti.stg i{display:block;width:72px;height:40px;background-size:cover;background-position:center}
 .ti u{display:block;text-decoration:none;font-size:8px;line-height:1.2;color:#ffd84c;background:#000c}.ti u s{text-decoration:none;font-weight:700;margin-left:2px}.ti u s.up{color:#5dff9a}.ti u s.dn{color:#ff6a6a}
+#simp{width:min(100%,920px);display:none;flex-direction:column;gap:8px;align-items:center;background:#0d0a33;box-shadow:0 0 0 3px #ffd84c;padding:10px;box-sizing:border-box}
+#simp .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#simp p{margin:0;font-size:11px;text-align:center;color:#d9d0ff}
+#simp .btn.hl{box-shadow:0 0 0 3px #5dff9a}#simp .btn[disabled]{opacity:.4}
+.sbar{width:100%;height:14px;background:#1d1845;box-shadow:0 0 0 2px #3a2f9a}.sbar i{display:block;height:100%;width:0;background:#ffd84c}
 #tlive{color:#ffd84c}#tlive i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:tlv 1s steps(2) infinite}@keyframes tlv{50%{opacity:.2}}
 .ti.sel{box-shadow:0 0 0 3px #ffd84c,0 0 12px #ffd84c;transform:translateY(-3px);z-index:2}
 #tpool{margin-top:6px;background:#07051acc}
@@ -196,7 +200,7 @@ input[type=range]::-moz-range-thumb{width:calc(18*var(--u));height:calc(36*var(-
 <div class="pnl" id="setk"><p class="sub">P1: A/D di chuyển · W nhảy · S đỡ · J đánh (đánh liên tiếp = combo) · K/L kỹ năng · U né · I ulti (khi đầy nộ)</p><p class="sub">P2: ←/→ · ↑ · ↓ · . đánh · / và , kỹ năng · M né · N ulti · Tay cầm được hỗ trợ</p><p class="sub">Kỹ năng 3: phím O (P1) · phím ' (P2) — Doraemon, Nobita, Tohka, Kurumi.</p><p class="sub">Chọn tướng: ←→↑↓ chọn · Enter xác nhận · Esc quay lại.</p><p class="sub" style="margin-top:18px">© HUNGSHIDO · LINK·CLICK 5.0</p></div></div>
 <button class="btn" id="sx">DONE</button></div>
 <div class="scr" id="end"><h1 id="et"></h1><button class="btn" id="er">REMATCH</button><button class="btn" id="eq">MAIN MENU</button></div>
-<div class="scr" id="tier"><h2>TIER LIST</h2><div class="ttabs"><button class="btn on" id="ttm">META</button><button class="btn" id="ttc">MY TIER</button><button class="btn" id="tts">STAGES</button></div><p class="sub" id="thint">Chạm 1 mục để chọn, rồi chạm hàng S / A / B / C / D để xếp. Chạm "?" để bỏ ra.</p><p class="sub" id="tlive"></p><div id="tl"></div><div class="tfoot"><button class="btn" id="tsv">SAVE PNG</button><button class="btn" id="trs">RESET</button><button class="btn" id="tbk">&lt; BACK</button></div></div>
+<div class="scr" id="tier"><h2>TIER LIST</h2><div class="ttabs"><button class="btn on" id="ttm">META</button><button class="btn" id="ttc">MY TIER</button><button class="btn" id="tts">STAGES</button></div><p class="sub" id="thint">Chạm 1 mục để chọn, rồi chạm hàng S / A / B / C / D để xếp. Chạm "?" để bỏ ra.</p><div id="simp"><div id="smpick"><p>Cho AI đấu AI bằng engine của game để tính lại điểm gốc cho META. Máy yếu / điện thoại nên chọn ít trận.</p><div class="row" style="margin-top:8px"><button class="btn" id="sm5">5.000 · NHANH</button><button class="btn" id="sm20">20.000</button><button class="btn" id="sm100">100.000 · CHUẨN</button><button class="btn" id="smnew">TƯỚNG MỚI</button><button class="btn" id="smrs">MẶC ĐỊNH</button></div></div><div id="smrun" style="display:none;width:100%"><p id="smtxt"></p><div class="sbar" style="margin:8px 0"><i id="smbar"></i></div><div class="row"><button class="btn" id="smx">HUỶ</button></div></div></div><p class="sub" id="tlive"></p><div id="tl"></div><div class="tfoot"><button class="btn" id="tsim">SIMULATE</button><button class="btn" id="tsv">SAVE PNG</button><button class="btn" id="trs">RESET</button><button class="btn" id="tbk">&lt; BACK</button></div></div>
 <div id="intro"><video id="iv" playsinline preload="auto"></video><div id="itap">TAP TO START</div><button id="iskip">SKIP &gt;&gt;</button></div><div id="logo"><canvas id="lg" width="480" height="270"></canvas></div>
 <script>
 'use strict';
@@ -1227,8 +1231,8 @@ function tRender(){const L=$('#tl');L.innerHTML='';const meta=tmode==='meta';if(
   const put=()=>{if(meta||tsel==null)return;sfx(660,.05,'square',.05);if(key==='?')delete M[tsel];else M[tsel]=key;tsel=null;tsave();tRender()};
   r.onclick=put;items.filter(it=>(M[it.k]||'?')===key).forEach(it=>z.append(tEl(it)));L.append(r);return r};
  TIERS.forEach(([l,c])=>mkRow(l,c,l));if(!meta)mkRow('?','#6a5fb0','?');
- $('#thint').textContent=meta?'Meta = sức mạnh gốc (HP, tốc độ, sát thương, ulti) trộn với tỉ lệ thắng thật của từng tướng trong các trận bạn đã đấu. Chạm tướng để xem chi tiết.':tsel==null?'Chạm 1 mục để chọn, rồi chạm hàng S / A / B / C / D để xếp. Chạm "?" để bỏ ra.':'Đã chọn — giờ chạm vào hàng muốn xếp vào.';
- $('#ttm').classList.toggle('on',meta);$('#trs').textContent=meta?'RESET META':'RESET';tLive();$('#ttc').classList.toggle('on',tmode==='char');$('#tts').classList.toggle('on',tmode==='stage')}
+ $('#thint').textContent=meta?'Meta = điểm gốc từ mô phỏng '+simInfo()+' trận AI-vs-AI, trộn dần với tỉ lệ thắng thật của từng tướng trong các trận bạn đã đấu. Chạm tướng để xem chi tiết.':tsel==null?'Chạm 1 mục để chọn, rồi chạm hàng S / A / B / C / D để xếp. Chạm "?" để bỏ ra.':'Đã chọn — giờ chạm vào hàng muốn xếp vào.';
+ $('#ttm').classList.toggle('on',meta);$('#trs').textContent=meta?'RESET META':'RESET';tSimUI();tLive();$('#ttc').classList.toggle('on',tmode==='char');$('#tts').classList.toggle('on',tmode==='stage')}
 function tSavePNG(){const items=tItems(),M=tmode==='meta'?metaMap():TST[tmode],W=920,LW=90,IW=tmode!=='stage'?72:128,IH=tmode!=='stage'?96:72,per=Math.floor((W-LW-8)/(IW+6));
  const rows=TIERS.map(([l,c])=>({l,c,it:items.filter(i=>M[i.k]===l)}));
  const hs=rows.map(r=>Math.max(1,Math.ceil(r.it.length/per))*(IH+24)+8);const H=hs.reduce((a,b)=>a+b,0)+50;
@@ -1242,6 +1246,7 @@ function tSavePNG(){const items=tItems(),M=tmode==='meta'?metaMap():TST[tmode],W
  cv.toBlob(bl=>{if(!bl){toast('Không lưu được ảnh');return}const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='tierlist-'+tmode+'.png';document.body.append(a);a.click();a.remove();toast('Đã tạo ảnh tier list');setTimeout(()=>URL.revokeObjectURL(u),20000)},'image/png')}
 
 /* ===== META: điểm sức mạnh gốc + tỉ lệ thắng thật, tự cập nhật theo thời gian thực ===== */
+const SIMWR={"tohka": 0.998, "kurumi": 0.9251, "megumi": 0.8141, "gojo": 0.7978, "nobita": 0.5607, "tianxi": 0.5078, "asuna": 0.5076, "xiaoshi": 0.5019, "kirito": 0.4475, "luguang": 0.3044, "yuji": 0.2925, "qiaoling": 0.2338, "tianchen": 0.107, "doraemon": 0.003};/* tỉ lệ thắng từ mô phỏng 100.000 trận AI-vs-AI */
 const TORD=['S','A','B','C','D'];let META=new Map(),TPREV={},TSIG='';
 const mBase=id=>String(id).replace(/_x$/,'');
 function mLoad(){try{return JSON.parse(localStorage.getItem('lkM')||'{}')}catch(e){return {}}}
@@ -1254,20 +1259,61 @@ function mPower(c){const m=c.mv||{},d=k=>(m[k]&&m[k].d)||0,combo=d('a1')+d('a2')
  return (c.hp||1000)/12+(c.spd||1.8)*18+combo*.5+sk*.25+ult*.35}
 function metaCalc(){const cs=MV.chars().filter((c,i,a)=>a.findIndex(z=>z.id===c.id)===i),st=mLoad();
  const raw=cs.map(mPower),lo=Math.min(...raw),hi=Math.max(...raw)||1;
- const L=cs.map((c,i)=>{const base=hi>lo?(raw[i]-lo)/(hi-lo)*100:50,r=st[c.id]||{w:0,n:0},wr=(r.w+3)/(r.n+6),live=Math.max(0,Math.min(100,50+(wr-.5)*200)),wt=r.n/(r.n+12);
+ const L=cs.map((c,i)=>{const base=simWr(c.id)!=null?simWr(c.id)*100:(hi>lo?(raw[i]-lo)/(hi-lo)*100:50),r=st[c.id]||{w:0,n:0},wr=(r.w+3)/(r.n+6),live=Math.max(0,Math.min(100,50+(wr-.5)*200)),wt=r.n/(r.n+12);
   return {id:c.id,s:base*(1-wt)+live*wt,w:r.w,n:r.n,wr:r.n?r.w/r.n:0}});
  L.sort((a,b)=>b.s-a.s);const N=L.length,cut=[.15,.40,.70,.90];
  L.forEach((x,i)=>{const f=(i+.5)/N;x.t=f<cut[0]?'S':f<cut[1]?'A':f<cut[2]?'B':f<cut[3]?'C':'D'});
  return new Map(L.map(x=>[x.id,x]))}
 function metaMap(){const o={};META.forEach((v,k)=>o[k]=v.t);return o}
 function tLive(){const e=$('#tlive');if(!e)return;e.style.display=tmode==='meta'?'block':'none';if(tmode==='meta'){const d=new Date(),z=n=>String(n).padStart(2,'0');e.innerHTML='<i></i>LIVE · cập nhật '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())}}
-function tLeave(){if(META.size){const o=metaMap();try{localStorage.setItem('lkMT',JSON.stringify(o))}catch(e){}}}
+function tLeave(){simCancel=true;if(META.size){const o=metaMap();try{localStorage.setItem('lkMT',JSON.stringify(o))}catch(e){}}}
 setInterval(()=>{if(!$('#tier').classList.contains('on')||tmode!=='meta')return;const sig=localStorage.getItem('lkM')||'';if(sig!==TSIG){TSIG=sig;tRender()}else tLive()},1000);
 addEventListener('storage',e=>{if(e.key==='lkM'&&$('#tier').classList.contains('on')&&tmode==='meta')tRender()});
+
+/* ===== SIMULATE: cho AI đấu AI ngay trong game để tính lại điểm gốc META ===== */
+let SIMU=null,simRun=false,simCancel=false,SIMPAIR=550;
+function simLoad(){try{SIMU=JSON.parse(localStorage.getItem('lkSim')||'null')}catch(e){SIMU=null}}simLoad();
+function simWr(id){const u=SIMU&&SIMU.d&&SIMU.d[id];if(u&&u[1]>=100)return u[0]/u[1];return SIMWR[id]}
+function simNew(){return MV.chars().map(c=>c.id).filter((id,i,a)=>a.indexOf(id)===i&&simWr(id)==null)}
+function simInfo(){return SIMU&&SIMU.m?SIMU.m.toLocaleString('vi-VN'):'100.000'}
+function tSimUI(){const meta=tmode==='meta';$('#tsim').style.display=meta?'':'none';if(!meta){$('#simp').style.display='none';return}
+ const nw=simNew().length,b=$('#smnew');b.textContent=nw?'TƯỚNG MỚI ('+nw+')':'TƯỚNG MỚI';b.disabled=!nw||simRun;b.classList.toggle('hl',nw>0);
+ ['sm5','sm20','sm100','smrs'].forEach(i=>$('#'+i).disabled=simRun);$('#smrs').style.display=SIMU?'':'none'}
+async function simStart(mode){
+ if(simRun)return;const C=MV.chars().filter((c,i,a)=>a.findIndex(z=>z.id===c.id)===i),St=MV.stages(),n=C.length,all=[];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)all.push([i,j]);
+ let pairs=all,total=mode,d={},base=0;
+ if(mode==='new'){const nw=new Set(simNew());if(!nw.size){toast('Chưa có tướng mới');return}
+  pairs=all.filter(([i,j])=>nw.has(C[i].id)||nw.has(C[j].id));total=pairs.length*SIMPAIR;
+  if(SIMU&&SIMU.d){d=JSON.parse(JSON.stringify(SIMU.d));base=SIMU.m||0}else{for(const id in SIMWR)d[id]=[Math.round(SIMWR[id]*14280),14280];base=100000}
+  C.forEach(c=>{if(!d[c.id])d[c.id]=[0,0]})}
+ else C.forEach(c=>d[c.id]=[0,0]);
+ const sv={sfx:window.sfx,fxp:window.fxp,endM:window.endM,newR:window.newR,G:G,sel:sel,vol:S.vol,low:S.low,vib:S.vib};let fin=false;
+ window.sfx=()=>{};window.fxp=()=>{};window.endM=()=>{fin=true};S.vol=0;S.low=true;S.vib=false;
+ const oN=sv.newR;window.newR=function(){oN();if(G.sim){G.f=[mkF(G.p[0],WW/2-84,1,0,true),mkF(G.p[1],WW/2+84,-1,1,true)];G.ph='fight';G.pc=111}};
+ const one=(ia,ib,si)=>{sel={mode:'ai',step:2,p:[C[ia],C[ib]],stage:si};G={hl:[0,0],en:[],sp:[],mode:'ai',p:sel.p,stg:St[si],w:[0,0],rn:0,pj:[],pt:[],tx:[],rg:[],cb:[],env:[],t:0,sh:0,hs:0,slo:0,sim:true};G.st=G.stg;fin=false;newR();let g=0;while(!fin&&g<60000){step();if(G.ph==='ko')G.pc=171;g++}return G.w[0]>G.w[1]?0:1};
+ simRun=true;simCancel=false;$('#smpick').style.display='none';$('#smrun').style.display='block';tSimUI();
+ let done=0,ok=false;const t0=performance.now(),bar=$('#smbar'),tx=$('#smtxt');
+ try{while(done<total&&!simCancel){const ts=performance.now();
+   while(done<total&&performance.now()-ts<24){const pr=pairs[done%pairs.length],w=one(pr[0],pr[1],(Math.random()*St.length)|0),wi=w===0?pr[0]:pr[1];d[C[wi].id][0]++;d[C[pr[0]].id][1]++;d[C[pr[1]].id][1]++;done++}
+   const el=(performance.now()-t0)/1000,eta=done?Math.max(0,Math.round(el/done*(total-done))):0;
+   bar.style.width=(done/total*100).toFixed(1)+'%';tx.textContent='Đang mô phỏng '+done.toLocaleString('vi-VN')+' / '+total.toLocaleString('vi-VN')+' trận · còn khoảng '+(eta>=60?Math.ceil(eta/60)+' phút':eta+' giây');
+   await new Promise(r=>setTimeout(r,0))}
+  ok=done>=total}
+ catch(e){console.error(e)}
+ finally{window.sfx=sv.sfx;window.fxp=sv.fxp;window.endM=sv.endM;window.newR=sv.newR;G=sv.G;sel=sv.sel;S.vol=sv.vol;S.low=sv.low;S.vib=sv.vib;simRun=false}
+ $('#smrun').style.display='none';$('#smpick').style.display='block';
+ if(ok){SIMU={d,m:base+done,ts:Date.now()};try{localStorage.setItem('lkSim',JSON.stringify(SIMU))}catch(e){}
+  if($('#tier').classList.contains('on')){$('#simp').style.display='none';tRender()}toast('Mô phỏng xong '+done.toLocaleString('vi-VN')+' trận — đã cập nhật META')}
+ else{tSimUI();if($('#tier').classList.contains('on'))toast('Đã huỷ mô phỏng')}}
+$('#tsim').onclick=()=>{const p=$('#simp');p.style.display=p.style.display==='flex'?'none':'flex';tSimUI()};
+$('#sm5').onclick=()=>simStart(5000);$('#sm20').onclick=()=>simStart(20000);$('#sm100').onclick=()=>simStart(100000);$('#smnew').onclick=()=>simStart('new');
+$('#smx').onclick=()=>{simCancel=true};
+$('#smrs').onclick=()=>{if(confirm('Quay về dữ liệu mô phỏng mặc định (100.000 trận)?')){try{localStorage.removeItem('lkSim')}catch(e){}SIMU=null;tRender()}};
 function openTier(){tsel=null;try{TPREV=JSON.parse(localStorage.getItem('lkMT')||'{}')}catch(e){TPREV={}}tRender();show('tier')}
 $('#ttm').onclick=()=>{tmode='meta';tsel=null;tRender()};
-$('#ttc').onclick=()=>{tmode='char';tsel=null;tRender()};
-$('#tts').onclick=()=>{tmode='stage';tsel=null;tRender()};
+$('#ttc').onclick=()=>{simCancel=true;tmode='char';tsel=null;tRender()};
+$('#tts').onclick=()=>{simCancel=true;tmode='stage';tsel=null;tRender()};
 $('#trs').onclick=()=>{if(tmode==='meta'){if(confirm('Xoá toàn bộ thống kê thắng/thua của các tướng?')){try{localStorage.removeItem('lkM');localStorage.removeItem('lkMT')}catch(e){}TPREV={};tRender()}return}if(confirm('Xoá hết xếp hạng của tab này?')){TST[tmode]={};tsave();tsel=null;tRender()}};
 $('#tbk').onclick=()=>{tLeave();show('title')};$('#tsv').onclick=tSavePNG;
 introStart();
