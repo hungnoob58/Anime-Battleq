@@ -70,16 +70,7 @@ LY.dfg=()=>{const k=dk();g.save();if(k<3){for(const[x,y]of[[10,10],[70,0],[560,6
  else{for(let x=-300;x<WW+300;x+=18)RC('rgba(20,16,70,.8)',x,H-16-(x%5),2,18);RC('rgba(10,8,40,.45)',-300,H-6,WW+600,6)}g.restore()};
 
 
-/* ================= TENSURA 6.0: 4 map vẽ bằng code (không cần ảnh nền) ================= */
-const tree=(x,h,w,col,col2)=>{RC(col,x-3,GY-h,6,h);for(const[a,b,r]of[[0,-h,w],[-w*.6,-h*.7,w*.8],[w*.6,-h*.72,w*.8],[0,-h*.55,w*.9]])CI(col2,x+a,GY+b,r)};
-LY.tsky=()=>{const k=G.st.n,t=G.t;if(k==='Thành Tempest'){for(let i=0;i<46;i++)RC('rgba(255,255,255,.65)',(i*97)%900-130,(i*53)%120,1,1);glow(500,54,100,'#d8e4ff',.4);CI('#f2f6ff',500,54,22)}
- else{glow(130,52,110,'#e8ffd8',.4);CI('#f6ffe8',130,52,20);for(let i=0;i<14;i++){const x=((i*83+t*.3)%760)-60,y=70+(i*37)%110+Math.sin(t/30+i)*8;glow(x,y,7,'#d8ff80',.55);RC('#f6ffb0',x,y,2,2)}}};
-LY.tforest=()=>{for(let x=-300;x<WW+300;x+=46)tree(x,70+(x*7%30),26,'#0f2a22','#14402e')};
-LY.tforest2=()=>{for(let x=-300;x<WW+300;x+=120)tree(x+((x*13)%40),120+(x*11%40),40,'#0a1e18','#0d3224');RC('rgba(120,230,170,.18)',-300,GY-18,WW+600,18)};
-LY.tcity=()=>{bl(81,'#1a2460','#ffe08a',90,GY-6);for(const x of[140,330,500]){RC('#2a3680',x,GY-120,56,120);RC('#3a4aa0',x-4,GY-126,64,8);RC('#ffe8a0',x+10,GY-100,12,16);RC('#ffe8a0',x+34,GY-100,12,16);RC('#ffe8a0',x+22,GY-70,12,16)}};
-LY.tlamps=()=>{for(const x of[70,260,450,600])lamp(x);RC('#1c2250',-300,GY-14,WW+600,3)};
-LY.tcave=()=>{RC('#12082c',-300,0,WW+600,GY);for(let x=-300;x<WW+300;x+=40){const h=26+((x*7)%50);g.fillStyle='#1c0e44';g.beginPath();g.moveTo(x,0);g.lineTo(x+20,h+((x*3)%30));g.lineTo(x+40,0);g.fill()}
- for(const[x,h,c]of[[40,60,'#ffd060'],[130,90,'#ffb030'],[250,50,'#ffe08a'],[420,80,'#ffd060'],[520,110,'#ffb030'],[600,60,'#ffe08a']]){glow(x+8,GY-h/2,h,c,.28);g.fillStyle=c;g.beginPath();g.moveTo(x,GY);g.lineTo(x+8,GY-h);g.lineTo(x+16,GY);g.fill();g.fillStyle='#fff6c0';g.fillRect(x+7,GY-h+6,2,h-14)}
- glow(320,100,170,'#ffd060',.14)};
-LY.tarena=()=>{glow(320,GY-70,150,'#ff9a60',.35);CI('#ffd0a0',320,GY-70,46);CI('#ff9a70',320,GY-70,34);for(const x of[40,160,480,590]){RC('#4a2a58',x,GY-110,26,110);RC('#6a3a78',x-4,GY-116,34,8);RC('#2e1a3a',x+4,GY-100,6,100)}RC('#3a2048',-300,GY-18,WW+600,18);for(let x=-300;x<WW+300;x+=30)RC('#2a1838',x,GY-18,2,18)};
-Object.assign(LT,{'Rừng Jura Tempest':[[130,70,140,'#d8ff90',.25],[420,120,120,'#7affc0',.18]],'Thành Tempest':[[500,70,150,'#9ab4ff',.2],[150,110,100,'#ffe08a',.18]],'Hang Rồng Veldora':[[320,110,190,'#ffd060',.3],[100,130,80,'#ffb030',.2]],'Đấu Trường Ma Vương':[[320,120,190,'#ff9a60',.32],[100,150,90,'#ff7ab0',.2]]});
+/* ================= TENSURA: 4 map ảnh nền ================= */
+const TSBG={"Thành Phố Tempest":"assets/stages/thanh_pho_tempest.jpg","Vương Quốc Drago":"assets/stages/vuong_quoc_drago.jpg","Thành Phố Ma Vương":"assets/stages/thanh_pho_ma_vuong.jpg","Thung Lũng Gió":"assets/stages/thung_lung_gio.jpg"};
+for(const k in TSBG){const im=new Image();im.src=TSBG[k];BGI[k]=im}
+Object.assign(LT,{'Thành Phố Tempest':[[320,120,170,'#bfe0ff',.14]],'Vương Quốc Drago':[[320,120,170,'#ff9ab8',.2]],'Thành Phố Ma Vương':[[320,120,170,'#b06cff',.26]],'Thung Lũng Gió':[[320,120,170,'#e0f4ff',.14]]});

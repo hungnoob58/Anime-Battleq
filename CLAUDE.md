@@ -1,11 +1,11 @@
 # LINK·CLICK (Anime Battle) — ghi chú cho AI sửa code
 
-## Cấu trúc thư mục (bản 5.2 modular)
+## Cấu trúc thư mục (bản 6.2 modular)
 
 * `index.html` (\~29 KB): CSS + HTML các màn `.scr` (`title`=hub, `hp`, `sel`, `lgs`, `cd`, `set`, `pause`, `end`) và 5 thẻ `<script src="...">` tải theo đúng thứ tự top-level (không dùng ES module `import/export` để mở trực tiếp `file://` không lỗi CORS).
 * `index.html.bak` (\~31 MB): bản sao lưu gốc 1 file duy nhất trước khi tách.
 * `split.js`: script Node.js tách `index.html.bak` thành cấu trúc modular hiện tại (`node split.js`).
-* `sw.js`: Service Worker PWA (offline + tự cập nhật, cache `linkclick-v5` chứa `index.html`, `js/\*.js`, `assets/\*`).
+* `sw.js`: Service Worker PWA (offline + tự cập nhật, cache `linkclick-v8` chứa `index.html`, `js/\*.js`, `assets/\*`).
 * `luu\_tru\_anh/`: thư mục tạm để người dùng thả ảnh nhân vật mới vào (kèm `README.txt` hướng dẫn đặt tên file); khi tích hợp xong sẽ chuyển sang `assets/chars/<ten\_nhan\_vat>/` và dọn gọn ảnh ở đây.
 * `assets/`: toàn bộ tài nguyên đã giải mã từ Base64 (và ảnh nhân vật mới ở `assets/chars/`):
 
@@ -50,5 +50,25 @@
 6. Xong phải test bằng Playwright/Chromium (cả mở trực tiếp `file://` lẫn HTTP): tải trang ≥15s không có `pageerror`, mở `lgOpen()` và `cdOpen('<id>')` cho từng nhân vật, kiểm tra không có tài nguyên lỗi tải.
 7. Phát hành: up toàn bộ `index.html`, `sw.js`, `js/`, `assets/`; thêm file mới vào mảng `ASSETS` và tăng số phiên bản cache trong `sw.js` để máy cũ không giữ bản cũ.
 8. Bất cứ khi nào người dùng yêu cầu "thêm nhân vật mới từ luu\_tru\_anh": tự động quét thư mục `luu\_tru\_anh/` để tìm các file ảnh mới vừa bỏ vào, tự phân tích kích thước khung hình (`SPA`), chuyển ảnh vào đúng thư mục `assets/chars/<ten\_nhan\_vat>/` (xóa hoặc dọn gọn ở `luu\_tru\_anh/` sau khi chuyển xong, giữ lại `README.txt`), khai báo chỉ số/chiêu thức/hiệu ứng Canvas, cập nhật `BIO`, `HROW`, `CHANGELOG` (tăng số phiên bản theo quy ước `x.y`) và thêm các asset mới vào `ASSETS` + tăng số phiên bản cache trong `sw.js`.
-9. phien ban x.y neu them anime se la x+1 cac ban va loi se la y+1 
+9. phien ban x.y neu them anime se la x+1 cac ban va loi se la y+1
 
+## Ghi chú bản 6.0 — TENSURA (Rimuru, Milim, Veldora)
+
+* Nhân vật: `TS_CH` + `MV.reg({name:'TENSURA'...})` trong `js/characters.js` (đặt ngay sau khối JK); sprite `SPD.rimuru/milim/veldora` (atlas 8 cột × 3 hàng, ô 160×90 @2x, neo chân 56,86; tạo từ sheet `Bảng_sprite_pixel_Tensura_kỳ_ảo.png`), chân dung `assets/portraits/<id>.png`, tiểu sử trong `BIO`.
+* Chiêu dùng cơ chế sẵn có (cận chiến `jkMel`, đạn `gv`, nhiều đòn `rehit/fin`), không thêm `ev` mới. Loại đạn mới `ri_blade`, `ri_bolt`, `mi_orb`, `ve_bolt` vẽ ở `proj()` (xem chiêu) và `projX()` (trong trận) trong `js/effects.js`.
+* 4 map TENSURA vẽ bằng code (không dùng ảnh nền): layer `tsky`, `tforest`, `tforest2`, `tcity`, `tlamps`, `tcave`, `tarena` ở cuối `js/stages.js`; ánh sáng sàn trong `LT`. Muốn đổi sang ảnh nền: thêm vào `BGD` và đặt `pic:1, L:[['pic',.55]]` như các map khác.
+* Atlas mới tạo bằng script cắt sheet (cắt theo thành phần liên thông, xóa mảnh vụn, phóng 1.3×, neo chân); frame nào là hiệu ứng thì bỏ, khung `death` của Rimuru/Veldora là khung xoay 80°.
+* Đã thêm 3 PNG sprite + 3 PNG chân dung vào `ASSETS` của `sw.js`, cache lên `linkclick-v8`. Phiên bản: `GAME_VER`/`GVER`/`<title>`/manifest = 6.0; `HROW` có thêm 2 hàng (JK, TENSURA).
+* Việc nên làm tiếp: chạy lại META/SIM để có `SIMWR` cho 3 tướng mới, cân bằng số chiêu sau khi chơi thử, có thể thêm sprite slime/FX riêng.
+
+## Ghi chú bản 6.1 — hiệu ứng TENSURA dùng ảnh tách từ sheet
+
+* Ảnh hiệu ứng: `assets/fx/ts_*.png` (rồng nước/lửa, lốc, cột nước/sét, gai huyết, trăng lưỡi liềm, ma pháp trận…), nạp bằng `TSFX` trong `js/effects.js`; vẽ bằng `tsI` (ảnh + lớp lighter) và `tsFlat` (ảnh dẹt trên sàn).
+* `tsAtk(f)` (gọi từ `atkFx` cho id trong `TSI`) vẽ riêng từng chiêu s1–ult của 3 tướng; đòn thường a1–a3 dùng hiệu ứng chung. Đạn `ts_cres`, `ts_mbuster`, `ts_vtor` vẽ ở `tsP()` (trong trận, qua `projDrawS`) và `proj()` (xem chiêu); đạn tiền tố `ts_` không có vệt đuôi mặc định.
+* Muốn thêm hiệu ứng: cắt ảnh nền trong suốt vào `assets/fx/ts_<tên>.png`, thêm tên vào mảng trong `TSFX` và vào `ASSETS` của `sw.js`.
+* Bộ chiêu mới: Rimuru (khống chế, làm chậm `fx:'slow'`), Milim (xung phong, hất tung), Veldora (hạng nặng, lốc hất tung); ulti đặt vùng đánh quanh đối thủ (hitbox rộng, `rehit` + `fin`).
+
+## Ghi chú bản 6.2
+
+* 4 map TENSURA dùng ảnh nền `assets/stages/{thanh_pho_tempest,vuong_quoc_drago,thanh_pho_ma_vuong,thung_lung_gio}.jpg` (đăng ký bằng `TSBG` cuối `js/stages.js`, stage `pic:1`). Các layer vẽ bằng code `tsky/tforest/tcity/tcave/tarena` đã bỏ.
+* Khi giao việc: chỉ gửi lại các file đã sửa, không gửi lại toàn bộ dự án.

@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v6';
+const V='linkclick-v8';
 const ASSETS=[
   "./",
   "index.html",
@@ -32,6 +32,25 @@ const ASSETS=[
   "assets/fx/dal_wing.png",
   "assets/fx/fx_sheet1.png",
   "assets/fx/fx_sheet2.png",
+  "assets/fx/ts_ri_dragon.png",
+  "assets/fx/ts_ri_sweep.png",
+  "assets/fx/ts_ri_pillar.png",
+  "assets/fx/ts_ri_cres1.png",
+  "assets/fx/ts_ri_cres2.png",
+  "assets/fx/ts_ri_circle.png",
+  "assets/fx/ts_mi_swoosh.png",
+  "assets/fx/ts_mi_bats.png",
+  "assets/fx/ts_mi_orb.png",
+  "assets/fx/ts_mi_burst.png",
+  "assets/fx/ts_mi_wing.png",
+  "assets/fx/ts_mi_circle.png",
+  "assets/fx/ts_ve_flame.png",
+  "assets/fx/ts_ve_tornado.png",
+  "assets/fx/ts_ve_dragon.png",
+  "assets/fx/ts_ve_pillar.png",
+  "assets/fx/ts_c_blue.png",
+  "assets/fx/ts_c_gold.png",
+  "assets/fx/ts_c_pink.png",
   "assets/portraits/asuna.png",
   "assets/portraits/doraemon.jpg",
   "assets/portraits/gojo.png",
@@ -87,7 +106,11 @@ const ASSETS=[
   "assets/stages/rooftop.jpg",
   "assets/stages/school.jpg",
   "assets/stages/thanh_pho_ban_dem.jpg",
+  "assets/stages/thanh_pho_ma_vuong.jpg",
   "assets/stages/thanh_pho_shido.jpg",
+  "assets/stages/thanh_pho_tempest.jpg",
+  "assets/stages/thung_lung_gio.jpg",
+  "assets/stages/vuong_quoc_drago.jpg",
   "assets/stages/time_photo_studio.jpg",
   "assets/stages/truong_chu_thuat_tokyo.jpg",
   "assets/stages/truong_raizen.jpg",

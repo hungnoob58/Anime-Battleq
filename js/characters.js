@@ -218,10 +218,10 @@ const TS_CH=[
  s3:M({nm:'STORM DRAGON · LONG HỎA',su:12,ac:28,rc:22,d:22,rehit:6,bx:[0,-92,210,100],kb:[.8,-1.8],hs:18,hsp:3,mvx:1.2,fin:{d:84,kb:[10,-8],hsp:13,sh:8},cd:190,en:10}),
  ult:M({nm:'HỦY DIỆT LONG LỰC · CỘT LÔI HỎA',su:16,ac:40,rc:22,d:28,rehit:6,bx:[-40,-120,460,134],kb:[.6,-1.8],hs:22,hsp:2,fin:{d:150,kb:[11,-10],hsp:17,sh:11}})}}];
 MV.reg({name:'TENSURA',chars:TS_CH,stages:[
-{n:'Rừng Jura Tempest',sky:['#0e2a44','#6fd0a0'],fl:'#2c4a3a',gl:'#b8ffd0',env:'mote',L:[['tsky',.1],['tforest',.45],['tforest2',.8]]},
-{n:'Thành Tempest',sky:['#0c1440','#5a6ad0'],fl:'#2a3260',gl:'#9ab4ff',env:'mote',L:[['tsky',.1],['tcity',.5],['tlamps',.9]]},
-{n:'Hang Rồng Veldora',sky:['#08051c','#3a1a6a'],fl:'#26183e',gl:'#ffd060',env:'ember',L:[['tcave',.6]]},
-{n:'Đấu Trường Ma Vương',sky:['#4a1450','#ff9a60'],fl:'#4a2840',gl:'#ff9ac0',env:'ember',L:[['tarena',.5]]}]});
+{n:'Thành Phố Tempest',sky:['#2a6ad8','#bfe0ff'],fl:'#8a8a98',gl:'#cfe8ff',env:'mote',L:[['pic',.55]],pic:1},
+{n:'Vương Quốc Drago',sky:['#4a2a7a','#e0709a'],fl:'#6a4a68',gl:'#ff9ab8',env:'ember',L:[['pic',.55]],pic:1},
+{n:'Thành Phố Ma Vương',sky:['#1a0c4a','#5a2ab0'],fl:'#3a2a58',gl:'#c07cff',env:'ember',L:[['pic',.55]],pic:1},
+{n:'Thung Lũng Gió',sky:['#4a9af0','#d8f0ff'],fl:'#7a8090',gl:'#e0f4ff',env:'mote',L:[['pic',.55]],pic:1}]});
 
 for(const[id,col]of[['gojo','#9b7bff'],['yuji','#ff5c5c'],['megumi','#5c8cff']]){const pp=new Image();pp.src=JKA.por[id];const A=SP[id]={k:1,a:phAtlas(col),p:pp,spa:JK_SPA},im=new Image();im.onload=()=>{A.a=im};im.src=JKA.atlas[id]}
 
