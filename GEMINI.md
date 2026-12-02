@@ -5,7 +5,8 @@
 - `index.html.bak` (~31 MB): bản sao lưu gốc 1 file duy nhất trước khi tách.
 - `split.js`: script Node.js tách `index.html.bak` thành cấu trúc modular hiện tại (`node split.js`).
 - `sw.js`: Service Worker PWA (offline + tự cập nhật, cache `linkclick-v5` chứa `index.html`, `js/*.js`, `assets/*`).
-- `assets/`: toàn bộ tài nguyên đã giải mã từ Base64:
+- `luu_tru_anh/`: thư mục tạm để người dùng thả ảnh nhân vật mới vào (kèm `README.txt` hướng dẫn đặt tên file); khi tích hợp xong sẽ chuyển sang `assets/chars/<ten_nhan_vat>/` và dọn gọn ảnh ở đây.
+- `assets/`: toàn bộ tài nguyên đã giải mã từ Base64 (và ảnh nhân vật mới ở `assets/chars/`):
   - `assets/fonts/` (`ps2p.woff2`)
   - `assets/sprites/` (sprite sheet các nhân vật & thức thần `jk_frog.png`, `jk_nue.png`)
   - `assets/portraits/` (ảnh chân dung nhân vật)
@@ -42,3 +43,4 @@
 5. Chữ có dấu tiếng Việt vẽ trên canvas dùng `sans-serif`, không dùng font PS2P (thiếu glyph).
 6. Xong phải test bằng Playwright/Chromium (cả mở trực tiếp `file://` lẫn HTTP): tải trang ≥15s không có `pageerror`, mở `lgOpen()` và `cdOpen('<id>')` cho từng nhân vật, kiểm tra không có tài nguyên lỗi tải.
 7. Phát hành: up toàn bộ `index.html`, `sw.js`, `js/`, `assets/`; thêm file mới vào mảng `ASSETS` và tăng số phiên bản cache trong `sw.js` để máy cũ không giữ bản cũ.
+8. Bất cứ khi nào người dùng yêu cầu "thêm nhân vật mới từ luu_tru_anh": tự động quét thư mục `luu_tru_anh/` để tìm các file ảnh mới vừa bỏ vào, tự phân tích kích thước khung hình (`SPA`), chuyển ảnh vào đúng thư mục `assets/chars/<ten_nhan_vat>/` (xóa hoặc dọn gọn ở `luu_tru_anh/` sau khi chuyển xong, giữ lại `README.txt`), khai báo chỉ số/chiêu thức/hiệu ứng Canvas, cập nhật `BIO`, `HROW`, `CHANGELOG` (tăng số phiên bản theo quy ước `x.y`) và thêm các asset mới vào `ASSETS` + tăng số phiên bản cache trong `sw.js`.
