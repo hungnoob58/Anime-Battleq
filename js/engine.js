@@ -181,7 +181,7 @@ function render(){g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;co
   if(f.st==='bk'||f.st==='gd'){g.strokeStyle='#9cc8ff';g.globalAlpha=f.st==='bk'?.9:.45;g.lineWidth=2;g.beginPath();f.face>0?g.arc(f.x+8,f.y-34,32,-1.1,1.1):g.arc(f.x-8,f.y-34,32,Math.PI-1.1,Math.PI+1.1);g.stroke();g.globalAlpha=1}
   if(f.st==='atk')atkFx(f);}
  overlay();
- for(const p of G.pj){g.save();g.translate(p.x|0,p.y|0);g.scale(Math.sign(p.vx),1);const tt=p.t;if(!(typeof tt==='string'&&tt.startsWith('jk_')))for(let i=1;i<4;i++){g.globalAlpha=.3/i;RC(p.col,-i*7-8,-3,8,6)}g.globalAlpha=1;
+ for(const p of G.pj){g.save();g.translate(p.x|0,p.y|0);g.scale(Math.sign(p.vx),1);const tt=p.t;if(!(typeof tt==='string'&&(tt.startsWith('jk_')||tt.startsWith('ts_'))))for(let i=1;i<4;i++){g.globalAlpha=.3/i;RC(p.col,-i*7-8,-3,8,6)}g.globalAlpha=1;
   projDrawS(tt,p.col);g.restore()}
  enDraw();if(!S.low)g.globalCompositeOperation='lighter';for(const p of G.pt){g.globalAlpha=cl(p.l/p.ml,0,1);RC(p.c,p.x,p.y,p.s,p.s)}g.globalAlpha=1;g.globalCompositeOperation='source-over';
  for(const r of G.rg){g.strokeStyle=r.c;g.globalAlpha=1-r.r/34;g.lineWidth=2;g.beginPath();g.arc(r.x,r.y,r.r,0,7);g.stroke()}g.globalAlpha=1;
@@ -265,7 +265,7 @@ function fitAll(){fitVP();hfit()}
 function pwaInit(){
  const hd=document.head,add=(tg,a)=>{const e=document.createElement(tg);for(const k in a)e.setAttribute(k,a[k]);hd.append(e);return e};
  const mk=sz=>{const c=mkC(sz,sz),x=c.getContext('2d'),P=SP.xiaoshi.p,gr=x.createLinearGradient(0,0,sz,sz);gr.addColorStop(0,'#3b2a9a');gr.addColorStop(1,'#120f2a');x.fillStyle=gr;x.fillRect(0,0,sz,sz);if(P.naturalWidth){const w=sz*.8,h=w*1.25;x.drawImage(P,(sz-w)/2,sz*.12,w,h)}return c.toDataURL('image/png')};
- const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 6.0',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
+ const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 6.1',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
  const P=SP.xiaoshi.p;P.complete&&P.naturalWidth?mf():P.addEventListener('load',mf,{once:true});
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   /* ===== TỰ CẬP NHẬT: mỗi lần mở game, khi quay lại app, và mỗi 3 phút đều kiểm tra index.html trên GitHub; có bản mới thì tự tải lại (đợi hết trận) ===== */
@@ -325,7 +325,7 @@ function pxBadge(c,txt,x,y,s,sc,al){const w=pxW(txt,s)+s*4,h=7*s+s*4;c.save();c.
  c.fillStyle='#02010c';c.fillRect(x+4,y+4,w,h);c.fillStyle='#0a0520';c.fillRect(x-2,y-2,w+4,h+4);c.fillStyle='#ffd84c';c.fillRect(x,y,w,h);c.fillStyle='#fff3a8';c.fillRect(x,y,w,2);c.fillStyle='#e0a820';c.fillRect(x,y+h-2,w,2);
  pxRun(c,txt,x+s*2,y+s*2,s,{rows:['#2a0a5e'],en:0,ow:0,out:'#2a0a5e',al:al});c.restore();return w}
 /* ===== LOGO v2: LINK ⛓ CLICK — chữ nghiêng neon + mắt xích đan + con trỏ bấm ===== */
-const GVER='6.0',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
+const GVER='6.1',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
 PXF['/']=['....X','....X','...X.','..X..','.X...','X....','X....'];
 function pxRingS(c,cx,cy,r,th,u,col,y0,y1){c.fillStyle=col;for(let yy=-r;yy<=r;yy++){if(yy<y0||yy>y1)continue;const ho=Math.floor(Math.sqrt(r*r-yy*yy)),ri=r-th,hi=Math.abs(yy)<ri?Math.floor(Math.sqrt(ri*ri-yy*yy)):-1;if(hi<0)c.fillRect(cx-ho*u,cy+yy*u,(ho*2+1)*u,u);else{c.fillRect(cx-ho*u,cy+yy*u,(ho-hi)*u,u);c.fillRect(cx+(hi+1)*u,cy+yy*u,(ho-hi)*u,u)}}}
 function lgChain(c,cx,cy,u,sc,a){c.save();c.globalAlpha=a==null?1:a;if(sc&&sc!==1){c.translate(cx,cy);c.scale(sc,sc);c.translate(-cx,-cy)}
@@ -409,7 +409,7 @@ function hubInit(){const h=$('#hub');
  addEventListener('keydown',e=>{if(INTRO||!$('#title').classList.contains('on'))return;const c=e.code;
   if(c==='ArrowDown'||c==='KeyS')hsel(hi+1);else if(c==='ArrowUp'||c==='KeyW')hsel(hi-1);
   else if(c==='Enter'||c==='Space'||c==='KeyJ'){e.preventDefault();act(HM[hi][0])}})}
-let setBack='title';const GAME_VER='6.0';
+let setBack='title';const GAME_VER='6.1';
 hubInit();pwaInit();
 
 /* ================= v5.3 — SỬA LỖI & NÂNG CẤP CHIÊU CUỐI 5 TƯỚNG ĐẦU =================
@@ -418,6 +418,10 @@ hubInit();pwaInit();
    - y +1         : bản cập nhật (sửa lỗi, cân bằng, thêm tính năng / nhân vật cho anime đã có)
    Muốn thêm bản mới: thêm 1 object lên ĐẦU mảng CHANGELOG + đổi GAME_VER (khai báo trước hubInit). */
 const CHANGELOG=[
+{v:'6.1',kind:'update',title:'TENSURA — LÀM LẠI HIỆU ỨNG & BỘ CHIÊU',items:[
+ 'Hiệu ứng chiêu của Rimuru, Milim, Veldora dùng trực tiếp ảnh tách từ sprite sheet: rồng nước, rồng lửa vàng, lốc xoáy, cột nước/cột sét, gai huyết, ma pháp trận.',
+ 'Bộ chiêu khác biệt rõ: Rimuru khống chế + làm chậm, Milim xung phong áp sát, Veldora hạng nặng hất tung.',
+ 'Ulti đánh trúng khu vực quanh đối thủ với ma pháp trận và nhiều cột/gai nổ lần lượt.']},
 {v:'6.0',kind:'anime',title:'TENSURA — KIỂU SLIME TRỌNG SINH',items:[
  'Thêm 3 nhân vật: Rimuru Tempest (đa năng), Milim Nava (cận chiến hủy diệt), Veldora Tempest (Long Vương sát thương lớn).',
  'Mỗi nhân vật có sprite, chân dung, tiểu sử và bộ chiêu riêng: đạn Đao Nước / Hắc Lôi / Dragon Buster / Thiên Lôi, cùng ulti nhiều đòn.',

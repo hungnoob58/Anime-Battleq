@@ -202,21 +202,21 @@ MV.reg({name:'JUJUTSU KAISEN',chars:JK_CH,stages:[
 
 /* ================= TENSURA 6.0: Rimuru + Milim + Veldora + 4 map (sân vẽ bằng code) ================= */
 const TS_CH=[
-{id:'rimuru',n:'Rimuru Tempest',role:'Ma Vương Slime · đa năng',col:'#4aa8ff',hp:1030,spd:1.85,jmp:7.3,mv:{...jkMel(5),
- s1:gv({nm:'ĐAO NƯỚC',su:9,rc:16,d:42,pr:{vx:11,y:-34,w:36,h:22,life:70,t:'ri_blade'},kb:[3,-2],hs:18,hsp:5,sh:2,cd:60,en:6}),
- s2:M({nm:'THỰC GIẢ · NUỐT CHỬNG',su:6,ac:6,rc:15,d:62,bx:[0,-46,60,46],mvx:5,kb:[4,-4],hs:22,hsp:6,sh:3,cd:100,en:8}),
- s3:gv({nm:'HẮC LÔI',su:12,rc:20,d:24,pr:{vx:12,y:-34,w:44,h:18,life:70,t:'ri_bolt'},pn:4,pg:5,stream:1,kb:[1.5,-1],hs:14,hsp:4,sh:2,cd:150,en:10}),
- ult:M({nm:'MEGIDDO · BÃO LAM',su:12,ac:34,rc:20,d:26,rehit:6,bx:[-40,-70,200,76],kb:[.6,-1.2],hs:20,hsp:2,fin:{d:115,kb:[9,-7],hsp:14,sh:9},mvx:.8})}},
-{id:'milim',n:'Milim Nava',role:'Cận chiến · hủy diệt',col:'#ff4fb0',hp:1040,spd:2,jmp:7.5,mv:{...jkMel(4),
- s1:M({nm:'LONG QUYỀN',su:6,ac:5,rc:15,d:60,bx:[0,-46,66,40],kb:[7,-4],hs:24,mvx:6,hsp:7,sh:4,cd:68,en:6}),
- s2:gv({nm:'DRAGON BUSTER',su:12,rc:20,d:54,pr:{vx:13,y:-34,w:60,h:26,life:70,t:'mi_orb'},kb:[6,-4],hs:24,hsp:6,sh:4,cd:110,en:8}),
- s3:M({nm:'DRAGON NACHT',su:10,ac:22,rc:20,d:20,rehit:5,bx:[0,-50,150,50],kb:[.8,-1.5],hs:16,hsp:3,mvx:2.5,fin:{d:62,kb:[8,-6],hsp:11,sh:6},cd:190,en:10}),
- ult:M({nm:'STAMPEDE · HỦY DIỆT',su:12,ac:36,rc:18,d:24,rehit:6,bx:[-30,-64,220,70],kb:[.6,-1.2],hs:20,hsp:2,fin:{d:120,kb:[10,-8],hsp:15,sh:10},mvx:1.6})}},
-{id:'veldora',n:'Veldora Tempest',role:'Long Vương · sát thương lớn',col:'#ffc83a',hp:1100,spd:1.7,jmp:7.1,mv:{...jkMel(6),
- s1:M({nm:'LONG LỰC QUYỀN',su:8,ac:5,rc:17,d:64,bx:[0,-46,64,42],kb:[7,-5],hs:26,mvx:4.5,hsp:8,sh:4,cd:72,en:6}),
- s2:gv({nm:'THIÊN LÔI',su:11,rc:20,d:26,pr:{vx:13,y:-34,w:46,h:20,life:70,t:'ve_bolt'},pn:3,pg:6,stream:1,kb:[3,-2],hs:16,hsp:5,sh:3,cd:100,en:8}),
- s3:M({nm:'LỐC LONG',su:12,ac:28,rc:22,d:18,rehit:5,bx:[-20,-70,120,74],kb:[.7,-1.4],hs:16,hsp:3,mvx:1.4,fin:{d:70,kb:[9,-7],hsp:12,sh:7},cd:190,en:10}),
- ult:M({nm:'HỦY DIỆT LONG LỰC · STORM DRAGON',su:14,ac:40,rc:20,d:28,rehit:6,bx:[-50,-74,260,80],kb:[.6,-1.2],hs:22,hsp:2,fin:{d:140,kb:[11,-8],hsp:16,sh:11},mvx:.8})}}];
+{id:'rimuru',n:'Rimuru Tempest',role:'Thủy · khống chế · làm chậm',col:'#4aa8ff',hp:1030,spd:1.85,jmp:7.3,mv:{...jkMel(5),
+ s1:gv({nm:'THỦY ĐAO · 2 LƯỠI',su:9,rc:16,d:30,pr:{vx:13,y:-34,w:40,h:30,life:70,t:'ts_cres'},pn:2,pg:7,kb:[2,-1],hs:16,hsp:4,sh:2,cd:58,en:6}),
+ s2:M({nm:'THỰC GIẢ · NUỐT CHỬNG',su:7,ac:8,rc:16,d:52,bx:[0,-50,58,50],mvx:4,kb:[1.5,-3],hs:30,hsp:6,sh:3,fx:'slow',fxT:200,cd:100,en:8}),
+ s3:M({nm:'THỦY LONG QUYỂN',su:12,ac:30,rc:22,d:16,rehit:6,bx:[10,-84,230,92],kb:[.9,-1.6],hs:16,hsp:3,mvx:1,fin:{d:62,kb:[8,-6],hsp:12,sh:7},cd:190,en:10}),
+ ult:M({nm:'MEGIDDO · TRẬN THỦY TRỤ',su:16,ac:38,rc:22,d:24,rehit:5,bx:[-10,-110,420,124],kb:[.6,-1.6],hs:20,hsp:2,fx:'slow',fxT:240,fin:{d:130,kb:[10,-9],hsp:16,sh:10}})}},
+{id:'milim',n:'Milim Nava',role:'Xung phong · áp sát · hất tung',col:'#ff4fb0',hp:1040,spd:2.05,jmp:7.5,mv:{...jkMel(4),
+ s1:M({nm:'LONG QUYỀN XUNG KÍCH',su:5,ac:7,rc:14,d:64,bx:[0,-48,72,42],kb:[8,-4],hs:24,mvx:7.5,hsp:7,sh:4,cd:64,en:6}),
+ s2:gv({nm:'DRAGON BUSTER',su:13,rc:20,d:60,pr:{vx:14,y:-34,w:70,h:40,life:70,t:'ts_mbuster'},kb:[8,-4],hs:26,hsp:7,sh:5,cd:110,en:8}),
+ s3:M({nm:'DRAGON NACHT · GAI HUYẾT',su:10,ac:24,rc:20,d:19,rehit:6,bx:[24,-84,280,84],kb:[.8,-2.4],hs:16,hsp:3,fin:{d:70,kb:[7,-9],hsp:12,sh:7},cd:180,en:10}),
+ ult:M({nm:'STAMPEDE · HUYẾT NGUYỆT HỦY DIỆT',su:14,ac:36,rc:20,d:25,rehit:5,bx:[-30,-96,300,112],kb:[.7,-1.6],hs:20,hsp:2,fin:{d:125,kb:[10,-10],hsp:16,sh:10},mvx:1.8})}},
+{id:'veldora',n:'Veldora Tempest',role:'Bão · hạng nặng · hất tung',col:'#ffc83a',hp:1120,spd:1.65,jmp:7.1,mv:{...jkMel(6),
+ s1:M({nm:'LONG LỰC QUYỀN',su:10,ac:5,rc:18,d:76,bx:[0,-52,70,48],kb:[10,-6],hs:28,mvx:3.5,hsp:9,sh:5,cd:70,en:6}),
+ s2:gv({nm:'LỐC XOÁY TRƯỜNG',su:12,rc:20,d:38,pr:{vx:5,y:-34,w:50,h:84,life:95,t:'ts_vtor'},kb:[1.5,-9],hs:26,hsp:6,sh:4,cd:105,en:8}),
+ s3:M({nm:'STORM DRAGON · LONG HỎA',su:12,ac:28,rc:22,d:22,rehit:6,bx:[0,-92,210,100],kb:[.8,-1.8],hs:18,hsp:3,mvx:1.2,fin:{d:84,kb:[10,-8],hsp:13,sh:8},cd:190,en:10}),
+ ult:M({nm:'HỦY DIỆT LONG LỰC · CỘT LÔI HỎA',su:16,ac:40,rc:22,d:28,rehit:6,bx:[-40,-120,460,134],kb:[.6,-1.8],hs:22,hsp:2,fin:{d:150,kb:[11,-10],hsp:17,sh:11}})}}];
 MV.reg({name:'TENSURA',chars:TS_CH,stages:[
 {n:'Rừng Jura Tempest',sky:['#0e2a44','#6fd0a0'],fl:'#2c4a3a',gl:'#b8ffd0',env:'mote',L:[['tsky',.1],['tforest',.45],['tforest2',.8]]},
 {n:'Thành Tempest',sky:['#0c1440','#5a6ad0'],fl:'#2a3260',gl:'#9ab4ff',env:'mote',L:[['tsky',.1],['tcity',.5],['tlamps',.9]]},
@@ -226,9 +226,9 @@ MV.reg({name:'TENSURA',chars:TS_CH,stages:[
 for(const[id,col]of[['gojo','#9b7bff'],['yuji','#ff5c5c'],['megumi','#5c8cff']]){const pp=new Image();pp.src=JKA.por[id];const A=SP[id]={k:1,a:phAtlas(col),p:pp,spa:JK_SPA},im=new Image();im.onload=()=>{A.a=im};im.src=JKA.atlas[id]}
 
 const BIO={
-rimuru:['Rimuru Tempest, vốn là một người đàn ông bình thường tái sinh thành slime ở thế giới khác. Nhờ kỹ năng Thực Giả (Predator) và Đại Hiền Giả, cậu thu nạp mọi thứ và lập nên quốc gia Tempest — rồi trở thành Ma Vương.','Hiền lành, thực dụng, rất coi trọng đồng đội; có thể đổi giữa dạng slime và dạng người tóc xanh.','Trong game: đa năng — đao nước tầm xa, nuốt chửng cận chiến, Hắc Lôi liên phát và ulti Megiddo.'],
-milim:['Milim Nava, Ma Vương cổ đại Destroyer — một trong những sinh vật mạnh nhất thế giới. Ngoài vẻ ngoài trẻ con là sức mạnh hủy diệt đủ san phẳng cả quốc gia.','Tính cách trẻ con, hiếu thắng, nhưng rất trung thành với bạn bè — nhất là Rimuru.','Trong game: lao vào cận chiến nhanh, Dragon Buster tầm xa, Dragon Nacht quét mặt đất và Stampede hủy diệt.'],
-veldora:['Veldora Tempest, Long Vương Bão Tố — một trong bốn Long Chủng, từng bị phong ấn 300 năm trước khi kết nghĩa với Rimuru.','Kiêu ngạo, hay cười lớn, thích truyện tranh, nhưng một khi nghiêm túc thì sức mạnh hỗn loạn của bão và sét là thiên tai thật sự.','Trong game: máu trâu, đấm mạnh, Thiên Lôi liên phát, Lốc Long và ulti Storm Dragon.'],
+rimuru:['Rimuru Tempest, vốn là một người đàn ông bình thường tái sinh thành slime ở thế giới khác. Nhờ kỹ năng Thực Giả (Predator) và Đại Hiền Giả, cậu thu nạp mọi thứ và lập nên quốc gia Tempest — rồi trở thành Ma Vương.','Hiền lành, thực dụng, rất coi trọng đồng đội; có thể đổi giữa dạng slime và dạng người tóc xanh.','Trong game: khống chế — 2 lưỡi đao nước, Thực Giả nuốt chửng làm chậm, Thủy Long quét ngang và ulti Megiddo với trận ma pháp cùng các cột nước.'],
+milim:['Milim Nava, Ma Vương cổ đại Destroyer — một trong những sinh vật mạnh nhất thế giới. Ngoài vẻ ngoài trẻ con là sức mạnh hủy diệt đủ san phẳng cả quốc gia.','Tính cách trẻ con, hiếu thắng, nhưng rất trung thành với bạn bè — nhất là Rimuru.','Trong game: xung phong áp sát — Long Quyền lao tới, Dragon Buster khổng lồ, Dragon Nacht trồi gai huyết hất tung và ulti Stampede.'],
+veldora:['Veldora Tempest, Long Vương Bão Tố — một trong bốn Long Chủng, từng bị phong ấn 300 năm trước khi kết nghĩa với Rimuru.','Kiêu ngạo, hay cười lớn, thích truyện tranh, nhưng một khi nghiêm túc thì sức mạnh hỗn loạn của bão và sét là thiên tai thật sự.','Trong game: máu trâu, đấm cực mạnh, Lốc Xoáy hất tung, Storm Dragon bằng rồng lửa vàng và ulti cột lôi hỏa.'],
 xiaoshi:['Chủ tiệm ảnh Time Photo Studio cùng Lu Guang. Chỉ cần chạm vào một tấm ảnh là cậu có thể “xuyên ảnh” — quay lại đúng khoảnh khắc đó, sống lại 12 giờ để hoàn thành yêu cầu của khách.','Nóng nảy, nhiều cảm xúc nhưng rất dễ đồng cảm với người khác, và chính điều đó khiến cậu liều mình lao vào ký ức của khách.','Trong game: chụp ảnh khóa mục tiêu, bước ảnh né đòn, ulti Điểm Nút Thời Gian.'],
 luguang:['Cộng sự của Xiaoshi. Khi Xiaoshi ở trong ảnh, Lu Guang đứng ngoài quan sát và chỉ đường từng bước.','Điềm tĩnh, quan sát tỉ mỉ, luôn tính trước nhiều nước đi và đặt ra “luật chơi” để cả hai không bị cuốn sâu vào ký ức.','Trong game: lối đánh chắc, giữ nhịp trận.'],
 qiaoling:['Gương mặt thân thuộc quanh tiệm ảnh Time. Nhanh nhẹn, thẳng tính, hay là người kéo mọi người về thực tại.','Trong game: lối đánh cân bằng, thiên về phản đòn đúng lúc.'],
