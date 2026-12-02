@@ -120,7 +120,7 @@ function up(f,o){
    if(n===m.su){if(m.ev)dalEv(f,o,m);if(m.door)doorUse(f,o);if(m.fly){f.vy=-9;f.y-=1;f.vx=2.4*f.face}if(m.hop){f.vy=-5;f.y-=1;f.vx=-8*f.face}if(m.rew)rewind(f);if(m.shr){f.shr=m.shr;txt(f.x,f.y-90,'THU NHỎ',c.col)}if(m.calm){f.pw=1;f.pwT=480;f.m=Math.min(100,f.m+25);txt(f.x,f.y-90,'BÌNH TĨNH · POWER',c.col)}}
   if(m.tp&&n===m.su-1){f.x=o.mark>0?o.x-o.face*44:f.x+f.face*115;f.x=cl(f.x,16,WW-16);f.face=o.x>=f.x?1:-1;fxp(f.x,f.y-24,16,c.col,3,20);sfx(700,.12,'sine',.1,-400)}
   if(m.pr)for(let i=0;i<(m.pn||1);i++)if(n===m.su+i*(m.pg||0))shoot(f,m,i);
-  if(m.bx&&n>=m.su&&n<m.su+m.ac){if(m.rehit&&(n-m.su)%m.rehit===0)f.hd=false;
+  if(m.bx&&n>=m.su&&n<m.su+m.ac){if(m.rehit&&(n-m.su)%m.rehit===0)f.hd=false;if(m.fin&&n===m.su+m.ac-1)f.hd=false;
    if(!f.hd){let mm=m;if(m.fin&&n===m.su+m.ac-1)mm={...m,...m.fin};const b2=bx(f,m.bx);for(const e of foes(f))if(ov(b2,hurt(e)))dmg(f,e,mm,b2[0]+b2[2]/2,b2[1]+b2[3]/2)}}
   if(f.hit&&n>=m.su&&n<m.su+m.ac+m.rc-3&&f.mn[0]==='a'){
    if(m.nx&&b.a>0){b.a=0;go(f,m.nx);return}
@@ -409,15 +409,19 @@ function hubInit(){const h=$('#hub');
  addEventListener('keydown',e=>{if(INTRO||!$('#title').classList.contains('on'))return;const c=e.code;
   if(c==='ArrowDown'||c==='KeyS')hsel(hi+1);else if(c==='ArrowUp'||c==='KeyW')hsel(hi-1);
   else if(c==='Enter'||c==='Space'||c==='KeyJ'){e.preventDefault();act(HM[hi][0])}})}
-let setBack='title';const GAME_VER='5.2';
+let setBack='title';const GAME_VER='5.3';
 hubInit();pwaInit();
 
-/* ================= v5.1 — NHẬT KÝ CẬP NHẬT · TIỂU SỬ NHÂN VẬT · XEM TRƯỚC CHIÊU (animation chạy bằng code) =================
+/* ================= v5.3 — SỬA LỖI & NÂNG CẤP CHIÊU CUỐI 5 TƯỚNG ĐẦU =================
    Quy ước phiên bản  x.y
    - x +1 (y về 0): thêm ANIME MỚI (nhân vật của anime mới)
    - y +1         : bản cập nhật (sửa lỗi, cân bằng, thêm tính năng / nhân vật cho anime đã có)
    Muốn thêm bản mới: thêm 1 object lên ĐẦU mảng CHANGELOG + đổi GAME_VER (khai báo trước hubInit). */
 const CHANGELOG=[
+{v:'5.3',kind:'update',title:'SỬA LỖI & NÂNG CẤP CHIÊU CUỐI',items:[
+ 'Sửa lỗi chiêu cuối của 5 tướng LINK·CLICK (Xiaoshi, Lu Guang, Qiao Ling, Tianchen, Tianxi) không gây sát thương đòn kết thúc.',
+ 'Nâng cấp hiệu ứng hình ảnh hoành tráng cho chiêu cuối của 5 tướng này bằng hệ thống hạt (particle) và rung màn hình mới.',
+ 'Tăng phạm vi ảnh hưởng (hitbox) của các chiêu cuối để dễ trúng mục tiêu hơn.']},
 {v:'5.2',kind:'update',title:'XEM CHIÊU BẰNG ENGINE THẬT',items:[
  'Phần xem trước chiêu giờ chạy chính engine của game: đúng hiệu ứng, tốc độ, sát thương và hồi chiêu như trong trận (hình nộm không bao giờ chết).',
  'Có nút chuyển sang bản mô phỏng nhẹ nếu máy yếu hoặc bị giật.',
