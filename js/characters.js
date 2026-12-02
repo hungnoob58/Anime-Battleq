@@ -102,6 +102,9 @@ SPD.doraemon={a:'assets/sprites/doraemon_atlas.png',p:'assets/portraits/doraemon
 SPD.nobita={a:'assets/sprites/nobita_atlas.png',p:'assets/portraits/nobita.jpg',r:6,spa:{"idle": [0, 1, 0], "walk": [2, 3], "run": [2, 4, 3, 5, 6, 7], "jump": [4, 5], "atk1": [8, 9], "atk2": [10, 11], "hurt": [12, 13], "death": [14, 15], "skill": [11], "s1": [16, 17, 8, 9, 10, 18, 11], "s2": [19, 20, 21, 22, 23, 24, 25], "s3": [26, 27, 28, 29, 30, 31, 32], "ult": [33, 34, 35, 36, 37, 38, 39, 40]}};
 SPD.kirito={a:'assets/sprites/kirito_atlas.png',p:'assets/portraits/kirito.png',r:6,spa:{"idle": [0, 2], "walk": [3, 5], "run": [3, 4, 5, 4], "jump": [17, 18], "skill": [18], "hurt": [40, 41], "death": [42, 43], "a1": [11, 12, 15], "a2": [13, 14, 15], "a3": [10, 13, 14, 15], "s1": [16, 18, 19, 20, 23], "s2": [17, 18, 20, 21, 22, 23], "s3": [24, 25, 26, 27, 28, 29, 30, 33, 35, 37], "ult": [31, 32, 33, 34, 35, 36, 37, 38, 39]}};
 SPD.asuna={a:'assets/sprites/asuna_atlas.png',p:'assets/portraits/asuna.png',r:6,spa:{"idle": [0, 1, 2], "walk": [3, 5], "run": [3, 4, 5, 6, 7], "jump": [17, 17], "skill": [11], "hurt": [39, 40], "death": [41, 42], "a1": [10, 11, 12], "a2": [13, 14, 12], "a3": [24, 25, 26, 29], "s1": [16, 18, 19, 20, 21], "s2": [17, 18, 27, 28, 29], "s3": [30, 31, 32, 33, 34, 35, 36, 37, 38], "ult": [30, 31, 32, 34, 35, 36, 38, 29]}};
+SPD.rimuru={a:'assets/sprites/rimuru_atlas.png',p:'assets/portraits/rimuru.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,4],"run":[4,5,6,5],"jump":[9,10],"hurt":[8,13],"death":[20],"skill":[16],"a1":[16,17],"a2":[18],"a3":[14,15],"s1":[16,17,18],"s2":[14,15,7],"s3":[19,18,16,7],"ult":[16,17,14,7,15,7]}};
+SPD.milim={a:'assets/sprites/milim_atlas.png',p:'assets/portraits/milim.png',r:3,spa:{"idle":[0,7,8,7],"walk":[1,2],"run":[2,3,4,3],"jump":[10,11],"hurt":[14,15],"death":[13],"skill":[4],"a1":[3,4],"a2":[9,10],"a3":[11,12],"s1":[4,5,9],"s2":[5,6],"s3":[16,12],"ult":[16,17,17,16]}};
+SPD.veldora={a:'assets/sprites/veldora_atlas.png',p:'assets/portraits/veldora.png',r:3,spa:{"idle":[1,2,3,2],"walk":[3,4],"run":[4,5,6,5],"jump":[8,9],"hurt":[10,11],"death":[20],"skill":[19],"a1":[5,6],"a2":[12,13],"a3":[7,14],"s1":[19,5],"s2":[14,7],"s3":[16,17,14,7],"ult":[19,14,7,19]}};
 const SPA={idle:[0,1,2],walk:[3,4],run:[5,6,7],jump:[8,9],atk1:[10,11],atk2:[12,13],skill:[14],hurt:[15,16],death:[17,18]};
 const ATS=2,CWs=160,CHs=90,AXs=56,AYs=86,SP={};
 const FT=mkC(CWs*ATS,CHs*ATS),FTx=FT.getContext('2d');
@@ -196,9 +199,36 @@ MV.reg({name:'JUJUTSU KAISEN',chars:JK_CH,stages:[
 {n:'Đền Thờ',k:2,sky:['#1c2a5a','#c07aa0'],fl:'#5a3a48',gl:'#ffd0e0',env:'mote',bl:32,br:608,L:[['pic',.55]],pic:1},
 {n:'Thành Phố Ban Đêm',k:3,sky:['#0c0a3c','#3a3aa0'],fl:'#1c1858',gl:'#8ab0ff',env:'mote',bl:32,br:608,L:[['pic',.55]],pic:1}]});
 
+
+/* ================= TENSURA 6.0: Rimuru + Milim + Veldora + 4 map (sân vẽ bằng code) ================= */
+const TS_CH=[
+{id:'rimuru',n:'Rimuru Tempest',role:'Ma Vương Slime · đa năng',col:'#4aa8ff',hp:1030,spd:1.85,jmp:7.3,mv:{...jkMel(5),
+ s1:gv({nm:'ĐAO NƯỚC',su:9,rc:16,d:42,pr:{vx:11,y:-34,w:36,h:22,life:70,t:'ri_blade'},kb:[3,-2],hs:18,hsp:5,sh:2,cd:60,en:6}),
+ s2:M({nm:'THỰC GIẢ · NUỐT CHỬNG',su:6,ac:6,rc:15,d:62,bx:[0,-46,60,46],mvx:5,kb:[4,-4],hs:22,hsp:6,sh:3,cd:100,en:8}),
+ s3:gv({nm:'HẮC LÔI',su:12,rc:20,d:24,pr:{vx:12,y:-34,w:44,h:18,life:70,t:'ri_bolt'},pn:4,pg:5,stream:1,kb:[1.5,-1],hs:14,hsp:4,sh:2,cd:150,en:10}),
+ ult:M({nm:'MEGIDDO · BÃO LAM',su:12,ac:34,rc:20,d:26,rehit:6,bx:[-40,-70,200,76],kb:[.6,-1.2],hs:20,hsp:2,fin:{d:115,kb:[9,-7],hsp:14,sh:9},mvx:.8})}},
+{id:'milim',n:'Milim Nava',role:'Cận chiến · hủy diệt',col:'#ff4fb0',hp:1040,spd:2,jmp:7.5,mv:{...jkMel(4),
+ s1:M({nm:'LONG QUYỀN',su:6,ac:5,rc:15,d:60,bx:[0,-46,66,40],kb:[7,-4],hs:24,mvx:6,hsp:7,sh:4,cd:68,en:6}),
+ s2:gv({nm:'DRAGON BUSTER',su:12,rc:20,d:54,pr:{vx:13,y:-34,w:60,h:26,life:70,t:'mi_orb'},kb:[6,-4],hs:24,hsp:6,sh:4,cd:110,en:8}),
+ s3:M({nm:'DRAGON NACHT',su:10,ac:22,rc:20,d:20,rehit:5,bx:[0,-50,150,50],kb:[.8,-1.5],hs:16,hsp:3,mvx:2.5,fin:{d:62,kb:[8,-6],hsp:11,sh:6},cd:190,en:10}),
+ ult:M({nm:'STAMPEDE · HỦY DIỆT',su:12,ac:36,rc:18,d:24,rehit:6,bx:[-30,-64,220,70],kb:[.6,-1.2],hs:20,hsp:2,fin:{d:120,kb:[10,-8],hsp:15,sh:10},mvx:1.6})}},
+{id:'veldora',n:'Veldora Tempest',role:'Long Vương · sát thương lớn',col:'#ffc83a',hp:1100,spd:1.7,jmp:7.1,mv:{...jkMel(6),
+ s1:M({nm:'LONG LỰC QUYỀN',su:8,ac:5,rc:17,d:64,bx:[0,-46,64,42],kb:[7,-5],hs:26,mvx:4.5,hsp:8,sh:4,cd:72,en:6}),
+ s2:gv({nm:'THIÊN LÔI',su:11,rc:20,d:26,pr:{vx:13,y:-34,w:46,h:20,life:70,t:'ve_bolt'},pn:3,pg:6,stream:1,kb:[3,-2],hs:16,hsp:5,sh:3,cd:100,en:8}),
+ s3:M({nm:'LỐC LONG',su:12,ac:28,rc:22,d:18,rehit:5,bx:[-20,-70,120,74],kb:[.7,-1.4],hs:16,hsp:3,mvx:1.4,fin:{d:70,kb:[9,-7],hsp:12,sh:7},cd:190,en:10}),
+ ult:M({nm:'HỦY DIỆT LONG LỰC · STORM DRAGON',su:14,ac:40,rc:20,d:28,rehit:6,bx:[-50,-74,260,80],kb:[.6,-1.2],hs:22,hsp:2,fin:{d:140,kb:[11,-8],hsp:16,sh:11},mvx:.8})}}];
+MV.reg({name:'TENSURA',chars:TS_CH,stages:[
+{n:'Rừng Jura Tempest',sky:['#0e2a44','#6fd0a0'],fl:'#2c4a3a',gl:'#b8ffd0',env:'mote',L:[['tsky',.1],['tforest',.45],['tforest2',.8]]},
+{n:'Thành Tempest',sky:['#0c1440','#5a6ad0'],fl:'#2a3260',gl:'#9ab4ff',env:'mote',L:[['tsky',.1],['tcity',.5],['tlamps',.9]]},
+{n:'Hang Rồng Veldora',sky:['#08051c','#3a1a6a'],fl:'#26183e',gl:'#ffd060',env:'ember',L:[['tcave',.6]]},
+{n:'Đấu Trường Ma Vương',sky:['#4a1450','#ff9a60'],fl:'#4a2840',gl:'#ff9ac0',env:'ember',L:[['tarena',.5]]}]});
+
 for(const[id,col]of[['gojo','#9b7bff'],['yuji','#ff5c5c'],['megumi','#5c8cff']]){const pp=new Image();pp.src=JKA.por[id];const A=SP[id]={k:1,a:phAtlas(col),p:pp,spa:JK_SPA},im=new Image();im.onload=()=>{A.a=im};im.src=JKA.atlas[id]}
 
 const BIO={
+rimuru:['Rimuru Tempest, vốn là một người đàn ông bình thường tái sinh thành slime ở thế giới khác. Nhờ kỹ năng Thực Giả (Predator) và Đại Hiền Giả, cậu thu nạp mọi thứ và lập nên quốc gia Tempest — rồi trở thành Ma Vương.','Hiền lành, thực dụng, rất coi trọng đồng đội; có thể đổi giữa dạng slime và dạng người tóc xanh.','Trong game: đa năng — đao nước tầm xa, nuốt chửng cận chiến, Hắc Lôi liên phát và ulti Megiddo.'],
+milim:['Milim Nava, Ma Vương cổ đại Destroyer — một trong những sinh vật mạnh nhất thế giới. Ngoài vẻ ngoài trẻ con là sức mạnh hủy diệt đủ san phẳng cả quốc gia.','Tính cách trẻ con, hiếu thắng, nhưng rất trung thành với bạn bè — nhất là Rimuru.','Trong game: lao vào cận chiến nhanh, Dragon Buster tầm xa, Dragon Nacht quét mặt đất và Stampede hủy diệt.'],
+veldora:['Veldora Tempest, Long Vương Bão Tố — một trong bốn Long Chủng, từng bị phong ấn 300 năm trước khi kết nghĩa với Rimuru.','Kiêu ngạo, hay cười lớn, thích truyện tranh, nhưng một khi nghiêm túc thì sức mạnh hỗn loạn của bão và sét là thiên tai thật sự.','Trong game: máu trâu, đấm mạnh, Thiên Lôi liên phát, Lốc Long và ulti Storm Dragon.'],
 xiaoshi:['Chủ tiệm ảnh Time Photo Studio cùng Lu Guang. Chỉ cần chạm vào một tấm ảnh là cậu có thể “xuyên ảnh” — quay lại đúng khoảnh khắc đó, sống lại 12 giờ để hoàn thành yêu cầu của khách.','Nóng nảy, nhiều cảm xúc nhưng rất dễ đồng cảm với người khác, và chính điều đó khiến cậu liều mình lao vào ký ức của khách.','Trong game: chụp ảnh khóa mục tiêu, bước ảnh né đòn, ulti Điểm Nút Thời Gian.'],
 luguang:['Cộng sự của Xiaoshi. Khi Xiaoshi ở trong ảnh, Lu Guang đứng ngoài quan sát và chỉ đường từng bước.','Điềm tĩnh, quan sát tỉ mỉ, luôn tính trước nhiều nước đi và đặt ra “luật chơi” để cả hai không bị cuốn sâu vào ký ức.','Trong game: lối đánh chắc, giữ nhịp trận.'],
 qiaoling:['Gương mặt thân thuộc quanh tiệm ảnh Time. Nhanh nhẹn, thẳng tính, hay là người kéo mọi người về thực tại.','Trong game: lối đánh cân bằng, thiên về phản đòn đúng lúc.'],

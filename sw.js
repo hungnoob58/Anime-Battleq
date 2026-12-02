@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v5';
+const V='linkclick-v6';
 const ASSETS=[
   "./",
   "index.html",
@@ -40,9 +40,12 @@ const ASSETS=[
   "assets/portraits/luguang.jpg",
   "assets/portraits/megumi.png",
   "assets/portraits/nobita.jpg",
+  "assets/portraits/milim.png",
   "assets/portraits/qiaoling.jpg",
+  "assets/portraits/rimuru.png",
   "assets/portraits/tianchen.jpg",
   "assets/portraits/tianxi.jpg",
+  "assets/portraits/veldora.png",
   "assets/portraits/tohka.png",
   "assets/portraits/tohka_x.png",
   "assets/portraits/xiaoshi.jpg",
@@ -56,12 +59,15 @@ const ASSETS=[
   "assets/sprites/kurumi.png",
   "assets/sprites/luguang_atlas.png",
   "assets/sprites/megumi_atlas.png",
+  "assets/sprites/milim_atlas.png",
   "assets/sprites/nobita_atlas.png",
   "assets/sprites/qiaoling_atlas.png",
+  "assets/sprites/rimuru_atlas.png",
   "assets/sprites/tianchen_atlas.png",
   "assets/sprites/tianxi_atlas.png",
   "assets/sprites/tohka_normal.png",
   "assets/sprites/tohka_ultimate.png",
+  "assets/sprites/veldora_atlas.png",
   "assets/sprites/xiaoshi_atlas.png",
   "assets/sprites/yuji_atlas.png",
   "assets/stages/aincrad.jpg",
