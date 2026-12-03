@@ -105,6 +105,11 @@ SPD.asuna={a:'assets/sprites/asuna_atlas.png',p:'assets/portraits/asuna.png',r:6
 SPD.rimuru={a:'assets/sprites/rimuru_atlas.png',p:'assets/portraits/rimuru.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,4],"run":[4,5,6,5],"jump":[9,10],"hurt":[8,13],"death":[20],"skill":[16],"a1":[16,17],"a2":[18],"a3":[14,15],"s1":[16,17,18],"s2":[14,15,7],"s3":[19,18,16,7],"ult":[16,17,14,7,15,7]}};
 SPD.milim={a:'assets/sprites/milim_atlas.png',p:'assets/portraits/milim.png',r:3,spa:{"idle":[0,7,8,7],"walk":[1,2],"run":[2,3,4,3],"jump":[10,11],"hurt":[14,15],"death":[13],"skill":[4],"a1":[3,4],"a2":[9,10],"a3":[11,12],"s1":[4,5,9],"s2":[5,6],"s3":[16,12],"ult":[16,17,17,16]}};
 SPD.veldora={a:'assets/sprites/veldora_atlas.png',p:'assets/portraits/veldora.png',r:3,spa:{"idle":[1,2,3,2],"walk":[3,4],"run":[4,5,6,5],"jump":[8,9],"hurt":[10,11],"death":[20],"skill":[19],"a1":[5,6],"a2":[12,13],"a3":[7,14],"s1":[19,5],"s2":[14,7],"s3":[16,17,14,7],"ult":[19,14,7,19]}};
+SPD.noko={a:'assets/sprites/noko_atlas.png',p:'assets/portraits/noko.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,4],"run":[13,14,15,14],"jump":[6,5],"hurt":[7,16],"death":[17],"skill":[8],"a1":[10,9],"a2":[12,5],"a3":[8,5],"s1":[8,9],"s2":[6,7,5],"s3":[6,5,8,7],"ult":[6,8,7,8,6]}};
+SPD.torako={a:'assets/sprites/torako_atlas.png',p:'assets/portraits/torako.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,4],"run":[11,12,13,12],"jump":[5,4],"hurt":[14,11],"death":[15,16],"skill":[5],"a1":[8,9],"a2":[10,12],"a3":[5,3],"s1":[5,3,4],"s2":[10,11,8],"s3":[5,3,12,13],"ult":[5,3,12,13,5]}};
+SPD.anko={a:'assets/sprites/anko_atlas.png',p:'assets/portraits/anko.png',r:3,spa:{"idle":[0,1,2,1],"walk":[9,10],"run":[5,6,7,6],"jump":[15,11],"hurt":[3,12],"death":[8,17],"skill":[4],"a1":[13,12],"a2":[14,16],"a3":[4,15],"s1":[13,14,16],"s2":[4,5,6],"s3":[14,15,16,4],"ult":[4,14,15,16,4]}};
+SPD.meme={a:'assets/sprites/meme_atlas.png',p:'assets/portraits/meme.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,2],"run":[3,5,4,5],"jump":[5,8],"hurt":[8,6],"death":[9],"skill":[4],"a1":[4,5],"a2":[7,6],"a3":[8,4],"s1":[4,5,7],"s2":[6,7,8],"s3":[7,8,4,5],"ult":[4,7,8,4,5]}};
+SPD.neko={a:'assets/sprites/neko_atlas.png',p:'assets/portraits/neko.png',r:3,spa:{"idle":[0,1,2,1],"walk":[9,10,11,10],"run":[12,13,14,13],"jump":[3,4],"hurt":[15,7],"death":[16,17],"skill":[6],"a1":[5,9],"a2":[6,7],"a3":[3,4],"s1":[6,7,5],"s2":[3,4,6],"s3":[3,4,6,7],"ult":[6,7,3,4,6]}};
 const SPA={idle:[0,1,2],walk:[3,4],run:[5,6,7],jump:[8,9],atk1:[10,11],atk2:[12,13],skill:[14],hurt:[15,16],death:[17,18]};
 const ATS=2,CWs=160,CHs=90,AXs=56,AYs=86,SP={};
 const FT=mkC(CWs*ATS,CHs*ATS),FTx=FT.getContext('2d');
@@ -223,9 +228,47 @@ MV.reg({name:'TENSURA',chars:TS_CH,stages:[
 {n:'Thành Phố Ma Vương',sky:['#1a0c4a','#5a2ab0'],fl:'#3a2a58',gl:'#c07cff',env:'ember',L:[['pic',.55]],pic:1},
 {n:'Thung Lũng Gió',sky:['#4a9af0','#d8f0ff'],fl:'#7a8090',gl:'#e0f4ff',env:'mote',L:[['pic',.55]],pic:1}]});
 
+/* ================= SHIKANOKO 7.0: Noko + Torako + Anko + Meme + Neko + 4 map ================= */
+const KS_CH=[
+{id:'noko',n:'Noko Shikanoko',role:'Hươu · húc · tốc chiến',col:'#ffc83a',hp:1050,spd:1.95,jmp:7.4,mv:{...jkMel(5),
+ s1:M({nm:'HƯƠU HÚC',su:6,ac:8,rc:14,d:60,bx:[0,-46,72,44],kb:[8,-4],hs:24,mvx:7.5,hsp:7,sh:4,cd:62,en:6}),
+ s2:gv({nm:'SỪNG VÀNG PHÓNG',su:9,rc:16,d:30,pr:{vx:13,y:-34,w:44,h:34,life:70,t:'ks_antler'},pn:2,pg:7,kb:[2,-1],hs:16,hsp:4,sh:2,cd:60,en:6}),
+ s3:M({nm:'ĐÀN HƯƠU PHI NƯỚC ĐẠI',su:11,ac:28,rc:20,d:17,rehit:6,bx:[10,-84,230,92],kb:[.9,-1.6],hs:16,hsp:3,mvx:1.4,fin:{d:66,kb:[8,-6],hsp:12,sh:7},cd:180,en:10}),
+ ult:M({nm:'THẦN HƯƠU GIÁNG THẾ',su:16,ac:38,rc:22,d:24,rehit:5,bx:[-10,-110,400,124],kb:[.6,-1.6],hs:20,hsp:2,fin:{d:128,kb:[10,-9],hsp:16,sh:10}})}},
+{id:'torako',n:'Torako Koshi',role:'Hoa tím · chém xa · ẩn ảnh',col:'#b27cff',hp:1020,spd:1.9,jmp:7.3,mv:{...jkMel(5),
+ s1:gv({nm:'TỬ VÂN TRẢM',su:9,rc:16,d:32,pr:{vx:14,y:-34,w:46,h:30,life:70,t:'ks_slash'},pn:2,pg:7,kb:[2,-1],hs:16,hsp:4,sh:2,cd:56,en:6}),
+ s2:M({nm:'DẠ ẢNH XUYÊN',su:5,ac:7,rc:14,d:58,bx:[0,-48,70,44],kb:[7,-4],hs:24,mvx:9,hsp:7,sh:4,cd:70,en:7}),
+ s3:M({nm:'HOA TÍM LỐC XOÁY',su:11,ac:28,rc:20,d:17,rehit:6,bx:[8,-84,210,92],kb:[.8,-1.8],hs:16,hsp:3,mvx:1,fin:{d:64,kb:[8,-7],hsp:12,sh:7},cd:180,en:10}),
+ ult:M({nm:'TỬ LA LAN · VÔ ẢNH TRẬN',su:16,ac:38,rc:22,d:24,rehit:5,bx:[-10,-110,400,124],kb:[.6,-1.6],hs:20,hsp:2,fin:{d:125,kb:[10,-9],hsp:16,sh:10}})}},
+{id:'anko',n:'Anko Koshi',role:'Tim hồng · bắn xa · làm chậm',col:'#ff4fa8',hp:1000,spd:1.85,jmp:7.3,mv:{...jkMel(5),
+ s1:gv({nm:'TIM BẮN LIÊN HOÀN',su:9,rc:16,d:24,pr:{vx:11,y:-34,w:34,h:30,life:75,t:'ks_heart'},pn:3,pg:6,kb:[1.5,-1],hs:14,hsp:3,sh:2,cd:60,en:6}),
+ s2:M({nm:'VÒNG TIM ÔM CHẶT',su:8,ac:10,rc:16,d:46,bx:[0,-50,66,50],kb:[2,-5],hs:26,hsp:6,sh:3,fx:'slow',fxT:150,cd:96,en:8}),
+ s3:M({nm:'MƯA TIM BAY',su:11,ac:28,rc:20,d:16,rehit:6,bx:[0,-90,260,100],kb:[.7,-1.6],hs:16,hsp:3,fin:{d:62,kb:[8,-7],hsp:12,sh:7},cd:180,en:10}),
+ ult:M({nm:'TRÁI TIM VỠ ÒA',su:16,ac:38,rc:22,d:23,rehit:5,bx:[-10,-110,420,124],kb:[.6,-1.6],hs:20,hsp:2,fx:'slow',fxT:200,fin:{d:128,kb:[10,-9],hsp:16,sh:10}})}},
+{id:'meme',n:'Meme Bashame',role:'Onigiri · hạng nặng · lì đòn',col:'#e8cf8a',hp:1120,spd:1.6,jmp:7.0,mv:{...jkMel(6),
+ s1:gv({nm:'ONIGIRI NÉM',su:11,rc:18,d:46,pr:{vx:9,y:-32,w:50,h:40,life:80,t:'ks_rice'},kb:[6,-3],hs:22,hsp:6,sh:3,cd:62,en:6}),
+ s2:M({nm:'CƠM CUỘN ĐÈ BẸP',su:10,ac:10,rc:18,d:68,bx:[0,-50,68,50],kb:[9,-5],hs:28,mvx:3,hsp:9,sh:5,cd:100,en:8}),
+ s3:M({nm:'NÚI CƠM TRÀO',su:12,ac:28,rc:22,d:19,rehit:6,bx:[22,-86,270,88],kb:[.8,-2],hs:16,hsp:3,fin:{d:76,kb:[9,-8],hsp:13,sh:8},cd:190,en:10}),
+ ult:M({nm:'TIỆC ONIGIRI KHỔNG LỒ',su:16,ac:40,rc:22,d:27,rehit:6,bx:[-30,-120,440,134],kb:[.6,-1.8],hs:22,hsp:2,fin:{d:145,kb:[11,-10],hsp:17,sh:11}})}},
+{id:'neko',n:'Neko Nekoyamada',role:'Mèo · cào nhanh · nhiều đòn',col:'#ff3a7a',hp:1000,spd:2.15,jmp:7.6,mv:{...jkMel(4),
+ s1:M({nm:'MÓNG VUỐT BÃO',su:4,ac:12,rc:12,d:20,rehit:4,bx:[0,-48,66,44],kb:[1.5,-2],hs:14,hsp:3,mvx:4,fin:{d:40,kb:[6,-5],hsp:9,sh:4},cd:60,en:6}),
+ s2:gv({nm:'DẤU CHÂN MÈO',su:8,rc:14,d:22,pr:{vx:13,y:-32,w:36,h:32,life:70,t:'ks_paw'},pn:3,pg:6,kb:[1.5,-1],hs:14,hsp:3,sh:2,cd:64,en:6}),
+ s3:M({nm:'MÈO ĐIÊN CÀO CẤU',su:10,ac:26,rc:20,d:15,rehit:5,bx:[0,-84,230,92],kb:[.8,-1.8],hs:14,hsp:3,mvx:1.6,fin:{d:62,kb:[9,-7],hsp:12,sh:7},cd:170,en:10}),
+ ult:M({nm:'THẦN MÈO PHẪN NỘ',su:15,ac:38,rc:22,d:22,rehit:4,bx:[-10,-110,400,124],kb:[.6,-1.6],hs:18,hsp:2,fin:{d:125,kb:[10,-9],hsp:16,sh:10}})}}];
+MV.reg({name:'SHIKANOKO',chars:KS_CH,stages:[
+{n:'Cổng Trường Sakura',sky:['#4a9af0','#ffd8ec'],fl:'#a08a90',gl:'#ffd0e8',env:'mote',L:[['pic',.55]],pic:1},
+{n:'Lớp Học Hươu',sky:['#c08a4a','#ffe0a8'],fl:'#8a6a48',gl:'#ffd890',env:'mote',L:[['pic',.55]],pic:1},
+{n:'Sân Thượng Trường',sky:['#3a8af0','#cfeaff'],fl:'#8a909a',gl:'#e0f4ff',env:'mote',L:[['pic',.55]],pic:1},
+{n:'Con Đường Về Nhà',sky:['#4a8ad8','#ffe8c8'],fl:'#7a7a88',gl:'#ffe0b0',env:'mote',L:[['pic',.55]],pic:1}]});
+
 for(const[id,col]of[['gojo','#9b7bff'],['yuji','#ff5c5c'],['megumi','#5c8cff']]){const pp=new Image();pp.src=JKA.por[id];const A=SP[id]={k:1,a:phAtlas(col),p:pp,spa:JK_SPA},im=new Image();im.onload=()=>{A.a=im};im.src=JKA.atlas[id]}
 
 const BIO={
+noko:['Noko Shikanoko, nữ sinh có cặp sừng hươu, luôn tràn đầy năng lượng và lao vào mọi chuyện với nụ cười thật tươi.','Vô tư, hiếu động, cái gì cũng muốn thử trước.','Trong game: tốc chiến — Hươu Húc lao tới, Sừng Vàng phóng, đàn hươu phi nước đại và ulti Thần Hươu giáng thế.'],
+torako:['Torako Koshi, cô gái tóc tím điềm tĩnh, hoa tím là biểu tượng của sức mạnh ẩn giấu.','Ít nói, quan sát kỹ, ra tay là dứt khoát.','Trong game: chém xa Tử Vân Trảm, Dạ Ảnh Xuyên áp sát, Hoa Tím lốc xoáy và ulti Tử La Lan.'],
+anko:['Anko Koshi, cô gái tóc hồng hai bím, sôi nổi và giàu cảm xúc; trái tim là nguồn sức mạnh của cô.','Nhiệt tình, hay cười, thích che chở bạn bè.','Trong game: bắn tim liên hoàn, vòng tim ôm chặt làm chậm, mưa tim và ulti Trái Tim Vỡ Òa.'],
+meme:['Meme Bashame, cô gái mê onigiri, lúc nào cũng khoác áo len nâu và mang theo cơm nắm.','Ung dung, hơi lười nhưng cực kỳ lì đòn.','Trong game: hạng nặng — ném onigiri, cơm cuộn đè bẹp, núi cơm tràn và ulti tiệc onigiri khổng lồ.'],
+neko:['Neko Nekoyamada, cô gái tóc đỏ có đôi tai mèo, nhanh nhẹn và hay phấn khích.','Nghịch ngợm, tinh quái, nổi nóng là cào tới tấp.','Trong game: nhanh nhất — móng vuốt bão, dấu chân mèo bắn xa, cào cấu và ulti thần mèo phẫn nộ.'],
 rimuru:['Rimuru Tempest, vốn là một người đàn ông bình thường tái sinh thành slime ở thế giới khác. Nhờ kỹ năng Thực Giả (Predator) và Đại Hiền Giả, cậu thu nạp mọi thứ và lập nên quốc gia Tempest — rồi trở thành Ma Vương.','Hiền lành, thực dụng, rất coi trọng đồng đội; có thể đổi giữa dạng slime và dạng người tóc xanh.','Trong game: khống chế — 2 lưỡi đao nước, Thực Giả nuốt chửng làm chậm, Thủy Long quét ngang và ulti Megiddo với trận ma pháp cùng các cột nước.'],
 milim:['Milim Nava, Ma Vương cổ đại Destroyer — một trong những sinh vật mạnh nhất thế giới. Ngoài vẻ ngoài trẻ con là sức mạnh hủy diệt đủ san phẳng cả quốc gia.','Tính cách trẻ con, hiếu thắng, nhưng rất trung thành với bạn bè — nhất là Rimuru.','Trong game: xung phong áp sát — Long Quyền lao tới, Dragon Buster khổng lồ, Dragon Nacht trồi gai huyết hất tung và ulti Stampede.'],
 veldora:['Veldora Tempest, Long Vương Bão Tố — một trong bốn Long Chủng, từng bị phong ấn 300 năm trước khi kết nghĩa với Rimuru.','Kiêu ngạo, hay cười lớn, thích truyện tranh, nhưng một khi nghiêm túc thì sức mạnh hỗn loạn của bão và sét là thiên tai thật sự.','Trong game: máu trâu, đấm cực mạnh, Lốc Xoáy hất tung, Storm Dragon bằng rồng lửa vàng và ulti cột lôi hỏa.'],

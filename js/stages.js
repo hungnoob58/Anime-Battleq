@@ -74,3 +74,5 @@ LY.dfg=()=>{const k=dk();g.save();if(k<3){for(const[x,y]of[[10,10],[70,0],[560,6
 const TSBG={"Thành Phố Tempest":"assets/stages/thanh_pho_tempest.jpg","Vương Quốc Drago":"assets/stages/vuong_quoc_drago.jpg","Thành Phố Ma Vương":"assets/stages/thanh_pho_ma_vuong.jpg","Thung Lũng Gió":"assets/stages/thung_lung_gio.jpg"};
 for(const k in TSBG){const im=new Image();im.src=TSBG[k];BGI[k]=im}
 Object.assign(LT,{'Thành Phố Tempest':[[320,120,170,'#bfe0ff',.14]],'Vương Quốc Drago':[[320,120,170,'#ff9ab8',.2]],'Thành Phố Ma Vương':[[320,120,170,'#b06cff',.26]],'Thung Lũng Gió':[[320,120,170,'#e0f4ff',.14]]});
+const KSBG={"Cổng Trường Sakura":"assets/stages/cong_truong_sakura.jpg","Lớp Học Hươu":"assets/stages/lop_hoc_huou.jpg","Sân Thượng Trường":"assets/stages/san_thuong_truong.jpg","Con Đường Về Nhà":"assets/stages/duong_ve_nha.jpg"};
+for(const k in KSBG){const im=new Image();im.src=KSBG[k];BGI[k]=im}

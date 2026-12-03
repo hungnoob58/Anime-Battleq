@@ -72,3 +72,11 @@
 
 * 4 map TENSURA dùng ảnh nền `assets/stages/{thanh_pho_tempest,vuong_quoc_drago,thanh_pho_ma_vuong,thung_lung_gio}.jpg` (đăng ký bằng `TSBG` cuối `js/stages.js`, stage `pic:1`). Các layer vẽ bằng code `tsky/tforest/tcity/tcave/tarena` đã bỏ.
 * Khi giao việc: chỉ gửi lại các file đã sửa, không gửi lại toàn bộ dự án.
+
+## Ghi chú bản 7.0 — SHIKANOKO (Noko, Torako, Anko, Meme, Neko)
+
+* Nhân vật: `KS_CH` + `MV.reg({name:'SHIKANOKO'...})` trong `js/characters.js` (sau khối TENSURA); sprite `SPD.noko/torako/anko/meme/neko` (atlas 8 cột × 3 hàng, ô 160×90 @2x, neo chân 56,86; cắt từ sheet pixel-art, scale 1.25), chân dung `assets/portraits/<id>.png`, tiểu sử trong `BIO`. Meme không có khung ngã nên `death` là khung hurt xoay 80°.
+* Hiệu ứng: ảnh cắt từ sheet vào `assets/fx/ks_<tên>.png` (`<id>_<n>` = mảnh nhỏ, `<id>_big*` = mảnh lớn cho ulti), nạp bằng `KSFX` trong `js/effects.js`. `KSC` cấu hình hiệu ứng từng chiêu (kiểu `sweep/rise/ring/target`), `ksAtk(f)` vẽ a1–a3 và s1–ult (hook trong `atkFx`), đạn `ks_antler/ks_slash/ks_heart/ks_rice/ks_paw` vẽ ở `ksP()` (trong trận) và case trong `proj()` (xem chiêu). Đạn tiền tố `ks_` không có vệt đuôi mặc định (sửa trong `js/engine.js`).
+* 4 map ảnh: `assets/stages/{cong_truong_sakura,lop_hoc_huou,san_thuong_truong,duong_ve_nha}.jpg` (`KSBG` cuối `js/stages.js`).
+* `HROW` thêm hàng thứ 5; `GAME_VER`/`GVER`/`<title>`/manifest = 7.0; cache `linkclick-v11`. Đã sửa thiếu dấu phẩy sau `na_sheet.png` trong `ASSETS` của `sw.js`.
+* Việc nên làm tiếp: chạy META/SIM để có `SIMWR` cho 5 tướng mới, cân bằng số chiêu sau khi chơi thử, thêm nhạc riêng nếu muốn.
