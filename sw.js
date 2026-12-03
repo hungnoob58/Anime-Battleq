@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v8';
+const V='linkclick-v9';
 const ASSETS=[
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const ASSETS=[
   "js/stages.js",
   "js/effects.js",
   "js/engine.js",
+   "js/nafx.js",
   "assets/audio/dal1.mp3",
   "assets/audio/dal2.mp3",
   "assets/audio/dal3.mp3",
@@ -32,6 +33,7 @@ const ASSETS=[
   "assets/fx/dal_wing.png",
   "assets/fx/fx_sheet1.png",
   "assets/fx/fx_sheet2.png",
+   "assets/fx/na_sheet.png"
   "assets/fx/ts_ri_dragon.png",
   "assets/fx/ts_ri_sweep.png",
   "assets/fx/ts_ri_pillar.png",
