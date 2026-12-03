@@ -265,7 +265,7 @@ function fitAll(){fitVP();hfit()}
 function pwaInit(){
  const hd=document.head,add=(tg,a)=>{const e=document.createElement(tg);for(const k in a)e.setAttribute(k,a[k]);hd.append(e);return e};
  const mk=sz=>{const c=mkC(sz,sz),x=c.getContext('2d'),P=SP.xiaoshi.p,gr=x.createLinearGradient(0,0,sz,sz);gr.addColorStop(0,'#3b2a9a');gr.addColorStop(1,'#120f2a');x.fillStyle=gr;x.fillRect(0,0,sz,sz);if(P.naturalWidth){const w=sz*.8,h=w*1.25;x.drawImage(P,(sz-w)/2,sz*.12,w,h)}return c.toDataURL('image/png')};
- const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 6.2',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
+ const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 6.3',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
  const P=SP.xiaoshi.p;P.complete&&P.naturalWidth?mf():P.addEventListener('load',mf,{once:true});
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   /* ===== TỰ CẬP NHẬT: mỗi lần mở game, khi quay lại app, và mỗi 3 phút đều kiểm tra index.html trên GitHub; có bản mới thì tự tải lại (đợi hết trận) ===== */
@@ -409,7 +409,7 @@ function hubInit(){const h=$('#hub');
  addEventListener('keydown',e=>{if(INTRO||!$('#title').classList.contains('on'))return;const c=e.code;
   if(c==='ArrowDown'||c==='KeyS')hsel(hi+1);else if(c==='ArrowUp'||c==='KeyW')hsel(hi-1);
   else if(c==='Enter'||c==='Space'||c==='KeyJ'){e.preventDefault();act(HM[hi][0])}})}
-let setBack='title';const GAME_VER='6.2';
+let setBack='title';const GAME_VER='6.3';
 hubInit();pwaInit();
 
 /* ================= v5.3 — SỬA LỖI & NÂNG CẤP CHIÊU CUỐI 5 TƯỚNG ĐẦU =================
@@ -418,8 +418,10 @@ hubInit();pwaInit();
    - y +1         : bản cập nhật (sửa lỗi, cân bằng, thêm tính năng / nhân vật cho anime đã có)
    Muốn thêm bản mới: thêm 1 object lên ĐẦU mảng CHANGELOG + đổi GAME_VER (khai báo trước hubInit). */
 const CHANGELOG=[
+  {v:'6.3',kind:'update',title:'ĐÒN THƯỜNG DÙNG ẢNH HIỆU ỨNG',items:[
+ 'Đòn thường (3 nhịp) của Xiaoshi, Lu Guang, Qiao Ling, Tianchen, Tianxi, Kirito, Asuna, Tohka, Gojo, Yuji, Megumi, Rimuru, Milim, Veldora có hiệu ứng chém riêng bằng ảnh.']},
 {v:'6.2',kind:'update',title:'TENSURA — 4 BẢN ĐỒ ẢNH MỚI',items:[
- 'Thay 4 bản đồ Tensura vẽ bằng code bằng ảnh nền: Thành Phố Tempest, Vương Quốc Drago, Thành Phố Ma Vương, Thung Lũng Gió.']},
+ 'Thay 4 bản đồ Tensura: Thành Phố Tempest, Vương Quốc Drago, Thành Phố Ma Vương, Thung Lũng Gió.']},
 {v:'6.1',kind:'update',title:'TENSURA — LÀM LẠI HIỆU ỨNG & BỘ CHIÊU',items:[
  'Hiệu ứng chiêu của Rimuru, Milim, Veldora dùng trực tiếp ảnh tách từ sprite sheet: rồng nước, rồng lửa vàng, lốc xoáy, cột nước/cột sét, gai huyết, ma pháp trận.',
  'Bộ chiêu khác biệt rõ: Rimuru khống chế + làm chậm, Milim xung phong áp sát, Veldora hạng nặng hất tung.',
