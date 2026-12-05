@@ -80,3 +80,5 @@
 * 4 map ảnh: `assets/stages/{cong_truong_sakura,lop_hoc_huou,san_thuong_truong,duong_ve_nha}.jpg` (`KSBG` cuối `js/stages.js`).
 * `HROW` thêm hàng thứ 5; `GAME_VER`/`GVER`/`<title>`/manifest = 7.0; cache `linkclick-v11`. Đã sửa thiếu dấu phẩy sau `na_sheet.png` trong `ASSETS` của `sw.js`.
 * Việc nên làm tiếp: chạy META/SIM để có `SIMWR` cho 5 tướng mới, cân bằng số chiêu sau khi chơi thử, thêm nhạc riêng nếu muốn.
+* **Lưu ý id ↔ tên (7.1):** file/id `torako` (sprite tím, hoa tím) hiển thị là **Anko Koshi** (em); id `anko` (sprite tóc vàng cam, tim hồng) hiển thị là **Torako Koshi** (chị) — đúng nguyên tác, giữ id cũ để khỏi đổi tên file ảnh. Tiểu sử theo nguồn: Torako 17 tuổi, hội trưởng hội học sinh, giấu quá khứ yanki; Anko 15 tuổi, em gái yandere; Meme năm nhất; Neko năm ba, phó hội trưởng.
+* **Nhạc (7.2):** `assets/audio/{ts,jk,ks}.mp3` (64 kbps, chỉnh âm lượng cho đều) = nhạc nền TENSURA / JUJUTSU KAISEN / SHIKANOKO; khai báo trong `MUS` và chọn theo `sg.fr` trong `musicFor()` (`js/audio.js`), có trong `ASSETS` của `sw.js` (cache `linkclick-v13`). Bộ nào chưa có nhạc riêng sẽ rơi về `lc`.

@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v12';
+const V='linkclick-v13';
 const ASSETS=[
   "./",
   "index.html",
@@ -22,6 +22,9 @@ const ASSETS=[
   "assets/audio/sao2.mp3",
   "assets/audio/sao3.mp3",
   "assets/audio/sao4.mp3",
+  "assets/audio/ts.mp3",
+  "assets/audio/jk.mp3",
+  "assets/audio/ks.mp3",
   "assets/fonts/ps2p.woff2",
   "assets/fx/dal_beam.png",
   "assets/fx/dal_ckA.png",
