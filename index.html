@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Link Click"><meta name="theme-color" content="#120f2a"><meta name="format-detection" content="telephone=no">
-<title>LINK·CLICK 7.3 — HUNGSHIDO</title>
+<title>LINK·CLICK 7.4 — HUNGSHIDO</title>
 <meta name="author" content="hungshido"><meta name="copyright" content="© hungshido">
 <style>
 :root{--bg:#120f2a;--ink:#efeaff;--pri:#8b6cff;--acc:#ff7ab8;--pan:#1d1845;--op:.7;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -52,7 +52,7 @@ body.battle.vb #touch{display:block}
 .hc{cursor:default}#hpc .sub{width:100%;text-align:center;font-size:16px;line-height:1.7}
 .hg{position:absolute;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 0 calc(5*var(--u)) #fff) drop-shadow(0 calc(8*var(--u)) calc(10*var(--u)) #000a);z-index:3}
 .hgn{position:absolute;pointer-events:none;transform:translateX(-50%) skewX(-10deg);padding:calc(3*var(--u)) calc(16*var(--u));font-family:Bahnschrift,"Arial Narrow",Impact,sans-serif;font-weight:700;font-size:calc(22*var(--u));letter-spacing:.06em;color:#fff;background:#130f4bdd;border:calc(2*var(--u)) solid #ffd84c;z-index:4;white-space:nowrap}
-#btf{width:50px;height:50px;right:calc(250px + env(safe-area-inset-right,0px));bottom:calc(120px + env(safe-area-inset-bottom,0px));background:#b04cffcc;font-size:9px}
+#btl{width:56px;height:56px;right:calc(104px + env(safe-area-inset-right,0px));bottom:calc(262px + env(safe-area-inset-bottom,0px));background:#ffd24acc;font-size:9px;color:#241800}#touch #btl{--c:#ffd24a;font-size:8px}#btf{width:50px;height:50px;right:calc(250px + env(safe-area-inset-right,0px));bottom:calc(120px + env(safe-area-inset-bottom,0px));background:#b04cffcc;font-size:9px}
 
 @font-face{font-family:PS2P;src:url('assets/fonts/ps2p.woff2') format('woff2');font-display:block}
 #hub{background:#07051a}
@@ -77,10 +77,10 @@ body.battle.vb #touch{display:block}
 .ht svg{width:calc(30*var(--u));height:calc(30*var(--u));stroke-width:2.4}
 .ht:hover{color:#fff;box-shadow:0 0 0 calc(3*var(--u)) #ffd84c,calc(5*var(--u)) calc(5*var(--u)) 0 calc(3*var(--u)) #02010c}
 .ht.mut svg{opacity:.35}
-#hsub{position:absolute;left:calc(490*var(--u));top:calc(330*var(--u));display:none;flex-direction:column;gap:calc(16*var(--u))}
-#hsub.on{display:flex}
-#hsub button{width:calc(310*var(--u));height:calc(50*var(--u));justify-content:center;font-size:max(8px,calc(17*var(--u)));box-shadow:0 0 0 calc(3*var(--u)) #ffd84c,calc(6*var(--u)) calc(6*var(--u)) 0 calc(3*var(--u)) #02010c}
-#hsub button:hover{background:#2b1d86;color:#fff}
+#hsub,#hsub2{position:absolute;left:calc(490*var(--u));top:calc(330*var(--u));display:none;flex-direction:column;gap:calc(16*var(--u))}
+#hsub.on,#hsub2.on{display:flex}
+#hsub button,#hsub2 button{width:calc(310*var(--u));height:calc(50*var(--u));justify-content:center;font-size:max(8px,calc(17*var(--u)));box-shadow:0 0 0 calc(3*var(--u)) #ffd84c,calc(6*var(--u)) calc(6*var(--u)) 0 calc(3*var(--u)) #02010c}
+#hsub button:hover,#hsub2 button:hover{background:#2b1d86;color:#fff}
 #hfoot{position:absolute;left:calc(50*var(--u));right:calc(50*var(--u));bottom:calc(16*var(--u));display:flex;justify-content:space-between;font-family:PS2P,monospace;font-size:max(7px,calc(13*var(--u)));color:#a594f5;text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;pointer-events:none}
 .hb:focus-visible,.ht:focus-visible,#hsub button:focus-visible{outline:calc(3*var(--u)) solid #ffd84c;outline-offset:calc(3*var(--u))}
 #intro,#logo{position:fixed;inset:0;z-index:100;background:#000;align-items:center;justify-content:center}
@@ -206,7 +206,7 @@ input[type=range]::-moz-range-thumb{width:calc(18*var(--u));height:calc(36*var(-
 <div id="wrap"><canvas id="cv" width="480" height="270"></canvas></div>
 <div id="rot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><div>Xoay ngang điện thoại để chơi</div></div>
 <button id="pb">II</button>
-<div id="touch"><button class="b mv" id="bl"><i class="ar"></i></button><button class="b mv" id="br"><i class="ar r"></i></button><button class="b" id="bj"><span>JUMP</span></button><button class="b" id="bg"><span>GUARD</span></button><button class="b" id="ba"><span>ATK</span></button><button class="b" id="b1"><span>K1</span></button><button class="b" id="b2"><span>K2</span></button><button class="b" id="b3" style="display:none"><span>K3</span></button><button class="b" id="bd"><span>DODGE</span></button><button class="b" id="btf" style="display:none"><span>XFORM</span></button><button class="b" id="bu"><span>ULTI</span></button></div>
+<div id="touch"><button class="b mv" id="bl"><i class="ar"></i></button><button class="b mv" id="br"><i class="ar r"></i></button><button class="b" id="bj"><span>JUMP</span></button><button class="b" id="bg"><span>GUARD</span></button><button class="b" id="ba"><span>ATK</span></button><button class="b" id="b1"><span>K1</span></button><button class="b" id="b2"><span>K2</span></button><button class="b" id="b3" style="display:none"><span>K3</span></button><button class="b" id="bd"><span>DODGE</span></button><button class="b" id="btf" style="display:none"><span>XFORM</span></button><button class="b" id="btl" style="display:none"><span>LINK</span></button><button class="b" id="bu"><span>ULTI</span></button></div>
 <canvas id="sbg" width="480" height="270"></canvas><div class="scr on" id="title"><div id="hub"><p id="hwait">Đang tải game…<br><small>Nếu màn hình này đứng mãi: file index.html trên GitHub bị thiếu (đủ phải khoảng 2 MB). Hãy tải lên lại bằng Add file → Upload files, rồi nhấn Ctrl+Shift+R.</small></p></div></div><div id="htoast"></div>
 <div class="scr" id="lgs"><h2>NHẬT KÝ CẬP NHẬT</h2><div id="lgv"></div><div id="lgr"></div><div id="lgl"></div><button class="btn" id="lgb">&lt; BACK</button></div>
 <div class="scr" id="cd"><h2 id="cdn"></h2><div class="sub" id="cdr"></div><div id="cdmain"><div id="cdl"><div id="cdf"></div><canvas id="cdc" width="480" height="270"></canvas><div id="cdm"></div><div id="cdv"></div><div id="cdi" class="pnl"></div></div><div id="cdr2" class="pnl"><h3>TIỂU SỬ</h3><div id="cdbio"></div><h3 style="margin-top:12px">CHỈ SỐ</h3><div id="cdst"></div></div></div><button class="btn" id="cdb">&lt; BACK</button></div>

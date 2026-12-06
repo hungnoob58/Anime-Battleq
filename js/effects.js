@@ -216,10 +216,10 @@ function tsAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id,fc=f.face,t=G.t;if(k[0]==
 const R_=()=>Math.random();
 /* ================= SAO 7.3: Kirito + Asuna rework (hiệu ứng ảnh assets/fx/sao_*.png) ================= */
 const SOFX={};for(const k of ["kirito_a_0", "kirito_a_1", "kirito_a_2", "kirito_a_4", "kirito_s1_0", "kirito_s1_1", "kirito_s2_0", "kirito_s2_1", "kirito_s2_2", "kirito_s2_3", "kirito_s3_0", "kirito_s3_1", "kirito_s3_2", "kirito_s3_3", "kirito_ult_0", "asuna_a_0", "asuna_a_1", "asuna_a_2", "asuna_a_3", "asuna_s1_0", "asuna_s1_1", "asuna_s1_3", "asuna_s2_0", "asuna_s2_1", "asuna_s3_0", "asuna_s3_2", "asuna_ult_0"]){const i=new Image();i.src='assets/fx/sao_'+k+'.png';SOFX[k]=i}
-const SAI={kirito:1,asuna:1};
+const SAI={kirito:1,asuna:1,kirito_x:1,asuna_x:1};
 function soI(n,x,y,w,al,o){o=o||{};const I=SOFX[n];if(!I||!I.complete||!I.naturalWidth||al<=0)return;const h=o.h||w*I.naturalHeight/I.naturalWidth,oy=o.bot?-h:-h/2;g.save();g.imageSmoothingEnabled=true;g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.fl||1,o.sy||1);g.globalAlpha=Math.max(0,Math.min(1,al));g.drawImage(I,-w/2,oy,w,h);g.globalCompositeOperation='lighter';g.globalAlpha*=.3;g.drawImage(I,-w/2,oy,w,h);g.restore()}
 function soFlat(n,x,y,w,al,rot){g.save();g.translate(x,y);g.scale(1,.3);soI(n,0,0,w,al,{rot:rot});g.restore()}
-function saoAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id,fc=f.face,t=G.t,K=id==='kirito',col=K?'#5aa8ff':'#ff7ad0',pf=id+'_',su=m.su,ac=m.ac||1,act=n>=su&&n<su+ac,p=n<su?0:Math.min(1,(n-su)/ac),aft=n-(su+ac),q=n<su?1:act?1:Math.max(0,1-aft/16),pw=n<su?n/su:1,o=opp(f),dd=m.dd?1.25:1,P=s=>pf+s,fy=f.y-38;
+function saoAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id.replace('_x',''),fc=f.face,t=G.t,K=id==='kirito',col=K?'#5aa8ff':'#ff7ad0',pf=id+'_',su=m.su,ac=m.ac||1,act=n>=su&&n<su+ac,p=n<su?0:Math.min(1,(n-su)/ac),aft=n-(su+ac),q=n<su?1:act?1:Math.max(0,1-aft/16),pw=n<su?n/su:1,o=opp(f),dd=m.dd?1.25:1,P=s=>pf+s,fy=f.y-38;
  if(k[0]==='a'){const ix=Math.min(2,(+k[1]||1)-1),d=n-su;if(d<-1||d>ac+10)return 1;const al=Math.max(0,Math.min(1,1-Math.max(0,d-ac)/10)),pr=Math.min(1,Math.max(0,(d+1)/(ac+4)));
   soI(P(['a_0','a_1','a_2'][ix]),f.x+fc*(36+pr*30),fy+(ix===1?4:0),[84,88,104][ix],al,{fl:fc,rot:(ix===1?.15:-.12)*fc});
   if(d>=0&&d<=ac+3){if(K)soI(P('a_4'),f.x+fc*(74),f.y-28,32+ix*8,al*.9,{});else soI(P('a_3'),f.x+fc*74,fy,28+ix*8,al*.9,{fl:fc});if(d===0)fxp(f.x+fc*60,fy,3,col,2.5,12,2,0)}return 1}
@@ -228,6 +228,13 @@ function saoAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id,fc=f.face,t=G.t,K=id==='
  if(n<su){glow(f.x+fc*14,fy,22*pw,col,.5*pw);if(k==='ult'||k==='s3'){soFlat(P(K?'s3_0':'s3_2'),f.x,GY+2,50+90*pw,.7*pw,0)}if(dd>1)glow(f.x,fy,40*pw,'#ffe27a',.4*pw)}
  if(n<su-2||q<=0)return 1;
  if(dd>1&&act){glow(f.x,fy,46,'#ffe27a',.3*q);if(t%3===0)fxp(f.x+(R_()-.5)*60,fy+(R_()-.5)*40,1,'#ffe27a',2,16,2,-.04)}
+ if(k==='lk'){const ox=o.x,a=n-su,E=Math.min(1,a/10+.2),sd=K?-1:1;
+  if(n<su){glow(f.x,fy,30+60*pw,'#ffe27a',.6*pw);soFlat(P(K?'s3_0':'s3_2'),f.x,GY+2,80+170*pw,.8*pw,t*.08*sd);glow(f.x,fy,60*pw,col,.4*pw)}
+  else{if(q>0){soFlat(P(K?'s3_0':'s3_2'),ox+sd*30,GY+3,350*E,Math.min(1,q),t*.05*sd);soI(P('ult_0'),ox+sd*48,GY+10,370*Math.min(1,a/8+.3),Math.min(1,q),{bot:true,sy:Math.min(1,a/7)});glow(ox,GY-56,100+Math.sin(t*.3)*10,'#ffe27a',.3*Math.min(1,q))}
+   if(act&&t%3===0){const lx=ox+(R_()-.5)*230;soI(P(K?'s3_3':'s3_2'),lx,GY+4,K?100:120,.9,{bot:true,sy:.9});fxp(lx,GY-20,3,K?'#9ad0ff':'#ffc8e8',3,18,2,-.05)}
+   if(act&&t%2===0)fxp(ox+(R_()-.5)*210,GY-14,2,'#ffe27a',3.4,18,2,-.06);
+   if(a>=ac-2&&a<ac+16){const w=1-(a-ac+2)/18;glow(ox,GY-56,230-w*40,'#ffffff',.65*w);ksStar(ox,GY-56,12+46*(1-w),'#ffe27a',w);ksStar(ox,GY-56,8+30*(1-w),col,w)}}
+  return 1}
  if(k==='s1'){const x=f.x+fc*(46+p*40);
   soI(P('s1_0'),x,fy-2,150*dd,q,{fl:fc,rot:Math.sin(p*3)*.12*fc});
   if(K){soI(P('s1_1'),f.x+fc*76,f.y-52,112*dd,q*.9*Math.min(1,(n-su+3)/6),{rot:t*.06})}
@@ -483,6 +490,7 @@ function dalEv(f,o,m){const E=G.en,col=f.c.col;switch(m.ev){
  case'zone':E.push({k:'a',o:f,x:cl(o.x,60,580),t:0,w:50,a:170,r:120,h:70,tick:24,slow:1,m:EM({d:20,kb:[.5,-1],hs:12,hsp:1,sh:1}),zone:1});txt(f.x,f.y-92,'NIGHTMARE ZONE',col);break;
  case'clone':{const sg=o.x>=f.x?1:-1;[[cl(f.x-f.face*90,24,616),54],[cl(o.x+sg*120,24,616),60],[cl(f.x+f.face*70,24,616),66]].forEach(([x,iv])=>{E.push({k:'c',o:f,x,fc:f.face,t:0,life:200,iv,pre:0,m:EM({d:24,kb:[2,0],hs:12,hsp:3,sh:1,fx:'slow',fxT:50})});fxp(x,GY-40,14,'#ff3050',3,22,2,0)});txt(f.x,f.y-100,'3 PHÂN THÂN BAO VÂY',col);break}
  case'kult':{f._kx=o.x;E.push({k:'a',o:f,x:cl(o.x,60,580),t:0,w:50,a:170,r:120,h:70,tick:24,slow:1,m:EM({d:20,kb:[.5,-1],hs:12,hsp:1,sh:1}),zone:1});E.push({k:'b',o:f,x:o.x,tx:o.x,ty:o.y-34,ang:Math.PI/2,t:0,w:46,a:18,r:46,m:EM({d:130,kb:[6*(o.x>=f.x?1:-1),-8],hs:30,hsp:10,sh:7})});for(const sd of[-1,1])for(let i=0;i<3;i++)G.pj.push({o:f,x:cl(o.x-sd*(240+i*46),-30,WW+30),y:o.y-34,vx:15*sd,w:30,h:11,life:70,m:EM({d:26,kb:[2*sd,-1],hs:12,hsp:3,sh:2,fx:'slow',fxT:60}),t:'tbul',col:col,ph:0,hd:{}});txt(f.x,f.y-100,'HUYẾT NGUYỆT GIÁNG LÂM',col);sfx(180,.3,'sawtooth',.1,-120);break}
+ case'lk_ult':{G.sh=14;txt(f.x,f.y-100,'ETERNAL LINK','#ffe27a');sfx(220,.5,'sawtooth',.12,900);break}
  case'sao_heal':{for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko')){const hp=Math.round(x.c.hp*(x===f?(m.lk?.16:.1):(m.lk?.26:.16)));x.hp=Math.min(x.c.hp,x.hp+hp);x.dh=Math.max(x.dh,x.hp);txt(x.x,x.y-86,'+'+hp,'#7dff9a');fxp(x.x,x.y-30,14,'#ffc8e8',3,26,3,-.06);if(m.lk){x.lnk=360;x.haste=Math.max(x.haste||0,240)}}sfx(700,.2,'sine',.1,500);break}
  case'sao_buff':{for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko')){x.lnk=360;x.haste=Math.max(x.haste||0,240);txt(x.x,x.y-86,'LINK BUFF ×1.25','#ffe27a');fxp(x.x,x.y-30,14,'#ffe27a',3,26,3,-.06)}break}
  case'duo_ult':{if(f.fromDuo){f.fromDuo=false;break}const pt=G.f.find(x=>x!==f&&x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko'&&x.c.id===f.c.duo);for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0))x.lnk=360;if(pt&&pt.st!=='hit'&&pt.st!=='bk'){pt.fromDuo=true;go(pt,'ult');pt.inv=40}txt(f.x,f.y-100,'KIRITO × ASUNA','#ffe27a');sfx(300,.3,'sawtooth',.1,200);break}

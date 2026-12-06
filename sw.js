@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v14';
+const V='linkclick-v15';
 const ASSETS=[
   "./",
   "index.html",
@@ -102,6 +102,8 @@ const ASSETS=[
   "assets/portraits/xiaoshi.jpg",
   "assets/portraits/yuji.png",
   "assets/sprites/asuna_atlas.png",
+  "assets/sprites/asuna_x_atlas.png",
+  "assets/sprites/kirito_x_atlas.png",
   "assets/sprites/doraemon_atlas.png",
   "assets/sprites/gojo_atlas.png",
   "assets/sprites/jk_frog.png",
