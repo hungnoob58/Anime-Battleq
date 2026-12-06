@@ -36,7 +36,7 @@ const KS=1.3,hurt=d=>d.shr>0?[d.x-7,d.y-40,14,40]:[d.x-11,d.y-62,22,62],ov=(a,b)
 const bx=(f,b)=>[f.face>0?f.x+b[0]*KS:f.x-(b[0]+b[2])*KS,f.y+b[1]*KS,b[2]*KS,b[3]*KS];
 function fxp(x,y,n,col,sp,life,sz=2,gr=.1){if(S.low)n=Math.ceil(n*.4);for(let i=0;i<n&&G.pt.length<(S.low?140:420);i++){const a=R()*6.28,v=sp*(.3+R());G.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:life*(.6+R()*.4),ml:life,c:col,s:sz,g:gr})}}
 const txt=(x,y,s,c)=>G.tx.push({x,y,s,c,l:50});
-function go(f,n){const base=f.c.mv[n];let m=base;if(m.rnd){m=m.rnd[(R()*m.rnd.length)|0];txt(f.x,f.y-92,m.nm,f.c.col)}if(base.en)f.m=Math.min(100,f.m+base.en);f.mv=m;f.mn=n;f.mf=0;f.st='atk';f.hd=false;f.hit=false;f.vx=0;if(n==='s1')f.cd[0]=(base.door&&f.dr&&f.dr.t>0)?base.cd2:base.cd;if(n==='s2')f.cd[1]=base.cd;if(n==='s3')f.cd[2]=base.cd;sfx(260,.06,'square',.06,200)}
+function go(f,n){const base=(f.duo&&f.c.mv[n+'D'])||f.c.mv[n];let m=base;if(m.rnd){m=m.rnd[(R()*m.rnd.length)|0];txt(f.x,f.y-92,m.nm,f.c.col)}if(base.en)f.m=Math.min(100,f.m+base.en);f.mv=m;f.mn=n;f.mf=0;f.st='atk';f.hd=false;f.hit=false;f.vx=0;if(n==='s1')f.cd[0]=(base.door&&f.dr&&f.dr.t>0)?base.cd2:base.cd;if(n==='s2')f.cd[1]=base.cd;if(n==='s3')f.cd[2]=base.cd;sfx(260,.06,'square',.06,200)}
 function dmg(a,d,m,px,py){
  if(d.st==='ko')return 0;
  const ccI=d.c.id==='tohka_x';
@@ -45,9 +45,9 @@ function dmg(a,d,m,px,py){
  if(d.st==='gd'&&d.c.id==='qiaoling'&&d.gt<=9&&front&&d.y>=GY-1){a.st='hit';a.hs=26;a.mv=null;a.vx=-a.face*3;a.fl=3;a.hit=a.hd=true;d.fl=2;d.m=Math.min(100,d.m+12);d.inv=10;G.hs=8;G.sh=Math.max(G.sh,5);fxp(px,py,16,'#ffffff',4,16);txt(px,py-18,'PARRY!','#ffd0ec');sfx(1200,.1,'triangle',.12,300);G.sp.push({n:'q_burst',x:px,y:py,w:46,l:14,ml:14,rot:0});return 1}
  if((d.st==='gd'||d.st==='bk')&&front&&d.y>=GY-1&&!m.ub){d.st='bk';d.bs=ccI?0:m.bs;d.vx=a.face*(m.kb[0]*.6+1);d.hp=Math.max(1,d.hp-Math.round(m.d*.08));d.fl=2;a.hit=a.hd=true;G.hs=Math.min(m.hsp,5);fxp(px,py,8,'#9cc8ff',2,14);txt(px,py-14,'GUARD','#9cc8ff');a.m=Math.min(100,a.m+5);d.m=Math.min(100,d.m+3);sfx(180,.08,'triangle',.12);return 1}
  d.st==='hit'||d.hs>0||(ccI&&a.cmbT>0)?a.cmb++:a.cmb=1;a.cmbT=100;
- const s=SCL[Math.min(a.cmb-1,7)],dm=Math.round(m.d*s*(a.sync>0?1.25:1)*(a.c.id==='tianchen'&&d.mark>0?1.15:1)*(d.shr>0?.6:1)*(a.pw>0?1.7:1));d.hp-=dm;if(a.pw>0){a.pw=0;a.pwT=0;txt(a.x,a.y-92,'POWER ×1.7','#ffe27a')}d.dmgT=36;
+ const s=SCL[Math.min(a.cmb-1,7)],dm=Math.round(m.d*s*(a.sync>0?1.25:1)*(a.c.id==='tianchen'&&d.mark>0?1.15:1)*(d.shr>0?.6:1)*(a.pw>0?1.7:1)*(a.lnk>0?1.25:1)*(a.duo?1.1:1));d.hp-=dm;if(a.pw>0){a.pw=0;a.pwT=0;txt(a.x,a.y-92,'POWER ×1.7','#ffe27a')}d.dmgT=36;
  if(ccI){if(G.t-(d.ccL||-99)>50){d.ccL=G.t;txt(d.x,d.y-96,'MIỄN KHỐNG CHẾ','#e6b0ff')}}else{d.st='hit';d.hs=Math.round(m.hs*Math.max(.55,s));d.mv=null;d.vx=a.face*m.kb[0];if(m.kb[1]<0){d.vy=m.kb[1];d.y-=1}else if(d.y<GY)d.vy=-2;d.fl=m.rehit?1:4}
- a.hit=a.hd=true;a.m=Math.min(100,a.m+dm*.12);d.m=Math.min(100,d.m+dm*.08);if(a.c.tf===1)a.tg=Math.min(100,a.tg+dm*.15);if(d.c.tf===1)d.tg=Math.min(100,d.tg+dm*.1);
+ a.hit=a.hd=true;a.m=Math.min(100,a.m+dm*.12*(a.duo?1.4:1));d.m=Math.min(100,d.m+dm*.08);if(a.c.tf===1)a.tg=Math.min(100,a.tg+dm*.15);if(d.c.tf===1)d.tg=Math.min(100,d.tg+dm*.1);
  G.hs=ccI?Math.min(m.hsp,2):m.hsp;G.sh=Math.max(G.sh,m.sh*2.4);fxp(px,py,14+m.sh*4,a.c.col,3+m.sh,18+m.sh*3,2,.12);fxp(px,py,6,'#fff',4,10,1,0);G.rg.push({x:px,y:py,r:2,c:a.c.col});
  if(m.fx==='slow'&&!ccI)d.sl=m.fxT||200;if(m.fx==='mark'||a.c.id==='tianchen'){d.mark=360;if(a.c.id==='tianchen')d.mk=Math.min(3,(d.mk||0)+1);if(!m.rehit||d.mk<2)txt(d.x,d.y-78,a.c.id==='tianchen'?'DẤU ẤN ×'+d.mk:'LINKED',a.c.col)}
  if(m.fx==='ctl'&&d.mk>0&&!ccI){d.rev=120+d.mk*50;txt(d.x,d.y-94,'ĐẢO HƯỚNG!','#ff5c7c');d.mk=0;d.mark=0}
@@ -111,7 +111,7 @@ function up(f,o){
  const I=G.ph==='fight'?(f.ai?aiIn(f,o):(G.mode==='tr'&&f.idx===1?{}:rd(f.idx))):{};
  if(f.sl>0){f.sl--;if(G.t&1){f.t++;return}}
  for(const k in I)if(I[k]&&!f.prev[k])f.buf[k]=7;for(const k in f.buf)if(f.buf[k]>0)f.buf[k]--;f.prev=I;if(f.lock>0){f.lock--;f.buf.s1=f.buf.s2=f.buf.s3=f.buf.ult=0}if(f.rev>0){f.rev--;const tl=I.l;I.l=I.r;I.r=tl}
- f.t++;if(f.tfT>0&&--f.tfT===0)revert(f);if(f.st==='gd')f.gt++;else f.gt=0;if(f.obs>0)f.obs--;if(f.haste>0){f.haste--;if(f.cd[0]>0)f.cd[0]--;if(f.cd[0]>0)f.cd[0]--;if(f.cd[1]>0)f.cd[1]--;if(f.cd[1]>0)f.cd[1]--;if(f.cd[2]>0)f.cd[2]--}if(f.inv>0)f.inv--;if(f.sync>0)f.sync--;if(f.mark>0)f.mark--;if(f.fl>0)f.fl--;f.cd[0]>0&&f.cd[0]--;f.cd[1]>0&&f.cd[1]--;f.cd[2]>0&&f.cd[2]--;if(f.shr>0)f.shr--;if(f.pwT>0&&--f.pwT===0)f.pw=0;if(f.dr&&f.dr.t>0)f.dr.t--;if(G.t%3===0){f.hi.push(f.x);if(f.hi.length>60)f.hi.shift()}if(f.dmgT>0)f.dmgT--;else if(f.dh>f.hp)f.dh=Math.max(f.hp,f.dh-5);
+ f.t++;f.duo=!!(f.c.duo&&G.f.some(x=>x!==f&&x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko'&&x.c.id===f.c.duo));if(f.duo&&!f.duoP){f.duoP=1;txt(f.x,f.y-100,'LINK · KIRITO × ASUNA','#ffe27a')}else if(!f.duo)f.duoP=0;if(f.lnk>0){f.lnk--;if(G.t%6===0)fxp(f.x,f.y-30,1,'#ffe27a',1.6,14,2,-.05)}if(f.tfT>0&&--f.tfT===0)revert(f);if(f.st==='gd')f.gt++;else f.gt=0;if(f.obs>0)f.obs--;if(f.haste>0){f.haste--;if(f.cd[0]>0)f.cd[0]--;if(f.cd[0]>0)f.cd[0]--;if(f.cd[1]>0)f.cd[1]--;if(f.cd[1]>0)f.cd[1]--;if(f.cd[2]>0)f.cd[2]--}if(f.inv>0)f.inv--;if(f.sync>0)f.sync--;if(f.mark>0)f.mark--;if(f.fl>0)f.fl--;f.cd[0]>0&&f.cd[0]--;f.cd[1]>0&&f.cd[1]--;f.cd[2]>0&&f.cd[2]--;if(f.shr>0)f.shr--;if(f.pwT>0&&--f.pwT===0)f.pw=0;if(f.dr&&f.dr.t>0)f.dr.t--;if(G.t%3===0){f.hi.push(f.x);if(f.hi.length>60)f.hi.shift()}if(f.dmgT>0)f.dmgT--;else if(f.dh>f.hp)f.dh=Math.max(f.hp,f.dh-5);
  if(f.cmbT>0&&--f.cmbT===0)f.cmb=0;
  const gnd=f.y>=GY&&f.vy>=0,b=f.buf,c=f.c;
  if(f.st==='atk'){const m=f.mv,n=++f.mf;if(n===1){if(m.haste){f.haste=m.haste;f.cd=[0,0,0];txt(f.x,f.y-90,'HỒI KỸ NĂNG ×3',f.c.col)}if(m.obs){f.obs=240;txt(f.x,f.y-90,'QUAN SÁT',f.c.col)}}
@@ -265,7 +265,7 @@ function fitAll(){fitVP();hfit()}
 function pwaInit(){
  const hd=document.head,add=(tg,a)=>{const e=document.createElement(tg);for(const k in a)e.setAttribute(k,a[k]);hd.append(e);return e};
  const mk=sz=>{const c=mkC(sz,sz),x=c.getContext('2d'),P=SP.xiaoshi.p,gr=x.createLinearGradient(0,0,sz,sz);gr.addColorStop(0,'#3b2a9a');gr.addColorStop(1,'#120f2a');x.fillStyle=gr;x.fillRect(0,0,sz,sz);if(P.naturalWidth){const w=sz*.8,h=w*1.25;x.drawImage(P,(sz-w)/2,sz*.12,w,h)}return c.toDataURL('image/png')};
- const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 7.2',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
+ const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 7.3',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
  const P=SP.xiaoshi.p;P.complete&&P.naturalWidth?mf():P.addEventListener('load',mf,{once:true});
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   /* ===== TỰ CẬP NHẬT: mỗi lần mở game, khi quay lại app, và mỗi 3 phút đều kiểm tra index.html trên GitHub; có bản mới thì tự tải lại (đợi hết trận) ===== */
@@ -325,7 +325,7 @@ function pxBadge(c,txt,x,y,s,sc,al){const w=pxW(txt,s)+s*4,h=7*s+s*4;c.save();c.
  c.fillStyle='#02010c';c.fillRect(x+4,y+4,w,h);c.fillStyle='#0a0520';c.fillRect(x-2,y-2,w+4,h+4);c.fillStyle='#ffd84c';c.fillRect(x,y,w,h);c.fillStyle='#fff3a8';c.fillRect(x,y,w,2);c.fillStyle='#e0a820';c.fillRect(x,y+h-2,w,2);
  pxRun(c,txt,x+s*2,y+s*2,s,{rows:['#2a0a5e'],en:0,ow:0,out:'#2a0a5e',al:al});c.restore();return w}
 /* ===== LOGO v2: LINK ⛓ CLICK — chữ nghiêng neon + mắt xích đan + con trỏ bấm ===== */
-const GVER='7.2',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
+const GVER='7.3',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
 PXF['/']=['....X','....X','...X.','..X..','.X...','X....','X....'];
 function pxRingS(c,cx,cy,r,th,u,col,y0,y1){c.fillStyle=col;for(let yy=-r;yy<=r;yy++){if(yy<y0||yy>y1)continue;const ho=Math.floor(Math.sqrt(r*r-yy*yy)),ri=r-th,hi=Math.abs(yy)<ri?Math.floor(Math.sqrt(ri*ri-yy*yy)):-1;if(hi<0)c.fillRect(cx-ho*u,cy+yy*u,(ho*2+1)*u,u);else{c.fillRect(cx-ho*u,cy+yy*u,(ho-hi)*u,u);c.fillRect(cx+(hi+1)*u,cy+yy*u,(ho-hi)*u,u)}}}
 function lgChain(c,cx,cy,u,sc,a){c.save();c.globalAlpha=a==null?1:a;if(sc&&sc!==1){c.translate(cx,cy);c.scale(sc,sc);c.translate(-cx,-cy)}
@@ -409,7 +409,7 @@ function hubInit(){const h=$('#hub');
  addEventListener('keydown',e=>{if(INTRO||!$('#title').classList.contains('on'))return;const c=e.code;
   if(c==='ArrowDown'||c==='KeyS')hsel(hi+1);else if(c==='ArrowUp'||c==='KeyW')hsel(hi-1);
   else if(c==='Enter'||c==='Space'||c==='KeyJ'){e.preventDefault();act(HM[hi][0])}})}
-let setBack='title';const GAME_VER='7.2';
+let setBack='title';const GAME_VER='7.3';
 hubInit();pwaInit();
 
 /* ================= v5.3 — SỬA LỖI & NÂNG CẤP CHIÊU CUỐI 5 TƯỚNG ĐẦU =================
@@ -418,6 +418,10 @@ hubInit();pwaInit();
    - y +1         : bản cập nhật (sửa lỗi, cân bằng, thêm tính năng / nhân vật cho anime đã có)
    Muốn thêm bản mới: thêm 1 object lên ĐẦU mảng CHANGELOG + đổi GAME_VER (khai báo trước hubInit). */
 const CHANGELOG=[
+  {v:'7.3',kind:'update',title:'REWORK KIRITO & ASUNA + LINK ĐỒNG ĐỘI',items:[
+ 'Kirito: Star Slash (chém sao nhiều nhịp), Phantom Dash (lướt bóng ảnh), Vertical Arc (chém vòng cung hất tung), ulti Infinite Sword. Hiệu ứng ảnh mới cho đòn thường và toàn bộ chiêu.',
+ 'Asuna: Sacred Slash, Healing Wind (hồi máu cho mình và đồng đội), Holy Lance (xuyên thẳng tầm xa), ulti Stacia.',
+ 'LINK: khi Kirito và Asuna cùng đội (2v2 hoặc 2v1) cả hai được +10% sát thương, nạp nộ nhanh hơn 40%, mở thêm chiêu Dual Arc / Healing Wind · Link (buff +25% sát thương) và ulti đôi: khi một người tung ulti, người kia cùng tung theo.']},
   {v:'7.2',kind:'update',title:'NHẠC NỀN CHO TENSURA, JUJUTSU KAISEN, SHIKANOKO',items:[
  'Thêm nhạc nền riêng cho 3 bộ trước đây chưa có nhạc: Tensura (OP Nameless Story), Jujutsu Kaisen (Ao no Sumika), Shikanoko (Shika-iro Days).',
  'Mỗi bộ dùng một bài cho cả 4 bản đồ của nó. Âm lượng đã chỉnh cho đều với các bài cũ.']},

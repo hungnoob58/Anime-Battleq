@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v13';
+const V='linkclick-v14';
 const ASSETS=[
   "./",
   "index.html",
@@ -25,6 +25,33 @@ const ASSETS=[
   "assets/audio/ts.mp3",
   "assets/audio/jk.mp3",
   "assets/audio/ks.mp3",
+  "assets/fx/sao_kirito_a_0.png",
+  "assets/fx/sao_kirito_a_1.png",
+  "assets/fx/sao_kirito_a_2.png",
+  "assets/fx/sao_kirito_a_4.png",
+  "assets/fx/sao_kirito_s1_0.png",
+  "assets/fx/sao_kirito_s1_1.png",
+  "assets/fx/sao_kirito_s2_0.png",
+  "assets/fx/sao_kirito_s2_1.png",
+  "assets/fx/sao_kirito_s2_2.png",
+  "assets/fx/sao_kirito_s2_3.png",
+  "assets/fx/sao_kirito_s3_0.png",
+  "assets/fx/sao_kirito_s3_1.png",
+  "assets/fx/sao_kirito_s3_2.png",
+  "assets/fx/sao_kirito_s3_3.png",
+  "assets/fx/sao_kirito_ult_0.png",
+  "assets/fx/sao_asuna_a_0.png",
+  "assets/fx/sao_asuna_a_1.png",
+  "assets/fx/sao_asuna_a_2.png",
+  "assets/fx/sao_asuna_a_3.png",
+  "assets/fx/sao_asuna_s1_0.png",
+  "assets/fx/sao_asuna_s1_1.png",
+  "assets/fx/sao_asuna_s1_3.png",
+  "assets/fx/sao_asuna_s2_0.png",
+  "assets/fx/sao_asuna_s2_1.png",
+  "assets/fx/sao_asuna_s3_0.png",
+  "assets/fx/sao_asuna_s3_2.png",
+  "assets/fx/sao_asuna_ult_0.png",
   "assets/fonts/ps2p.woff2",
   "assets/fx/dal_beam.png",
   "assets/fx/dal_ckA.png",
