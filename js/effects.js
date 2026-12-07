@@ -214,6 +214,19 @@ function tsAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id,fc=f.face,t=G.t;if(k[0]==
    const b=n-(su+ac)+6;if(b>=0&&b<24)tsI('ve_pillar',ox,GY+6,230,1-b/24,{bot:true,sy:1.2});if(act&&t%2===0)fxp(ox+(R_()-.5)*100,GY-10,2,'#ffe08a',3,16,2,-.05)}}
  return 1}
 const R_=()=>Math.random();
+
+/* ===== Cánh vàng của dạng LINK SS3 (vẽ sau lưng nhân vật) ===== */
+function ssWings(f){const fc=f.face,t=G.t,air=f.y<GY-4,fl=Math.sin(t*.1+f.idx)*.08+(air?-.2:0),ox=f.x-fc*3,oy=f.y-46;
+ g.save();g.translate(ox,oy);g.scale(-fc,1);
+ for(const w of [{s:.78,a:.6,dx:4,dy:-5,r:.28},{s:1,a:.95,dx:0,dy:0,r:0}]){
+  g.save();g.translate(w.dx,w.dy);
+  for(let k=0;k<8;k++){const ph=.5+k*.2+w.r*.5+fl*(1+k*.15),L=(36-k*2.1)*w.s,dx=Math.sin(ph),dy=-Math.cos(ph),tx=dx*L,ty=dy*L,cxp=tx*.5,cyp=ty*.5-L*.08,nx=-dy,ny=dx,wd=L*.13;
+   const gr=g.createLinearGradient(0,0,tx,ty);gr.addColorStop(0,'#d98a0c');gr.addColorStop(.5,'#ffc83a');gr.addColorStop(1,'#fff2b0');
+   g.globalAlpha=w.a;g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(cxp+nx*wd,cyp+ny*wd,tx,ty);g.quadraticCurveTo(cxp-nx*wd,cyp-ny*wd,0,0);g.fill();
+   g.globalAlpha=w.a*.5;g.strokeStyle='#fffbe0';g.lineWidth=.7;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(cxp,cyp,tx,ty);g.stroke()}
+  g.restore()}
+ g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(10,-8,1,10,-8,22);rg.addColorStop(0,'rgba(255,210,90,.38)');rg.addColorStop(1,'rgba(255,210,90,0)');g.globalAlpha=.8+Math.sin(t*.12)*.15;g.fillStyle=rg;g.beginPath();g.arc(10,-8,22,0,7);g.fill();
+ g.restore()}
 /* ================= SAO 7.3: Kirito + Asuna rework (hiệu ứng ảnh assets/fx/sao_*.png) ================= */
 const SOFX={};for(const k of ["kirito_a_0", "kirito_a_1", "kirito_a_2", "kirito_a_4", "kirito_s1_0", "kirito_s1_1", "kirito_s2_0", "kirito_s2_1", "kirito_s2_2", "kirito_s2_3", "kirito_s3_0", "kirito_s3_1", "kirito_s3_2", "kirito_s3_3", "kirito_ult_0", "asuna_a_0", "asuna_a_1", "asuna_a_2", "asuna_a_3", "asuna_s1_0", "asuna_s1_1", "asuna_s1_3", "asuna_s2_0", "asuna_s2_1", "asuna_s3_0", "asuna_s3_2", "asuna_ult_0"]){const i=new Image();i.src='assets/fx/sao_'+k+'.png';SOFX[k]=i}
 const SAI={kirito:1,asuna:1,kirito_x:1,asuna_x:1};
