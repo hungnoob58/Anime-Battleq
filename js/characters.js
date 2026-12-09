@@ -84,7 +84,7 @@ MV.reg({name:'SWORD ART ONLINE',chars:[
  mv:{a1:M({su:4,d:22,rc:8,nx:'a2'}),a2:M({su:4,d:25,rc:9,kb:[2.2,0],bx:[8,-38,32,14],nx:'a3'}),
  a3:M({su:6,rc:16,d:46,bx:[8,-30,34,18],kb:[4.6,-4.6],hs:24,hsp:6,sh:3,mvx:2.6}),
  s1:M({nm:'SACRED SLASH',su:7,ac:12,rc:16,d:24,rehit:6,bx:[0,-52,86,56],kb:[2,-3],hs:16,hsp:4,sh:2,mvx:5,fin:{d:40,kb:[6,-4],hsp:9,sh:4},cd:70,en:6}),
- s2:M({nm:'HEALING WIND',su:10,ac:6,rc:18,d:20,bx:[-30,-64,120,64],kb:[2,-3],hs:14,hsp:3,sh:1,ev:'sao_heal',cd:200,en:8}),
+ s2:M({nm:'HEALING WIND',su:10,ac:6,rc:18,d:20,bx:[-30,-64,120,64],kb:[2,-3],hs:14,hsp:3,sh:1,ev:'sao_heal',cd:420,en:8}),
  s3:M({nm:'HOLY LANCE',su:12,ac:6,rc:22,d:82,bx:[0,-58,300,40],kb:[8,-5],hs:28,hsp:9,sh:5,mvx:4,cd:140,en:8}),
  ult:M({nm:'STACIA',su:12,ac:40,rc:18,d:11,rehit:3,bx:[-10,-92,180,92],kb:[.5,-1.2],hs:16,hsp:2,mvx:2,fin:{d:110,kb:[9,-7],hsp:14,sh:9}})}}],
 stages:[
@@ -101,8 +101,8 @@ const SPD={xiaoshi:{a:'assets/sprites/xiaoshi_atlas.png',p:'assets/portraits/xia
 SPD.doraemon={a:'assets/sprites/doraemon_atlas.png',p:'assets/portraits/doraemon.jpg',r:6,spa:{"idle": [0, 1, 0], "walk": [2, 3], "run": [2, 4, 3, 5, 6, 7], "jump": [8, 9], "atk1": [10, 11], "atk2": [12, 13], "hurt": [14, 15], "death": [16, 17], "skill": [18], "s1": [19, 20, 21, 22, 23, 24, 25], "s2": [26, 27, 28, 8, 9, 29, 30], "s3": [18, 10, 11, 12, 31, 13, 32, 33], "ult": [34, 35, 36, 37, 38, 39, 40, 41]}};
 SPD.nobita={a:'assets/sprites/nobita_atlas.png',p:'assets/portraits/nobita.jpg',r:6,spa:{"idle": [0, 1, 0], "walk": [2, 3], "run": [2, 4, 3, 5, 6, 7], "jump": [4, 5], "atk1": [8, 9], "atk2": [10, 11], "hurt": [12, 13], "death": [14, 15], "skill": [11], "s1": [16, 17, 8, 9, 10, 18, 11], "s2": [19, 20, 21, 22, 23, 24, 25], "s3": [26, 27, 28, 29, 30, 31, 32], "ult": [33, 34, 35, 36, 37, 38, 39, 40]}};
 SPD.kirito={a:'assets/sprites/kirito_atlas.png',p:'assets/portraits/kirito.png',r:6,spa:{"idle":[5,6,8,6],"walk":[5,6,7,8,9,10],"run":[6,7,9,10],"jump":[12,13],"hurt":[15,16],"death":[17],"skill":[23],"a1":[22,23],"a2":[25,24],"a3":[26,27],"s1":[27,28,29],"s2":[23,26,25],"s3":[24,28,29,27],"ult":[28,30,31,30],"lk":[28,30,31,30]}};
-SPD.kirito_x={a:'assets/sprites/kirito_x_atlas.png',p:'assets/portraits/kirito.png',r:6,spa:{"idle":[5,6,8,6],"walk":[5,6,7,8,9,10],"run":[6,7,9,10],"jump":[12,13],"hurt":[15,16],"death":[17],"skill":[23],"a1":[23,24],"a2":[25,24],"a3":[26,27],"s1":[23,24,25],"s2":[26,27,33],"s3":[25,33,30],"ult":[30,31,32,31],"lk":[31,32,31,32]}};
-SPD.asuna_x={a:'assets/sprites/asuna_x_atlas.png',p:'assets/portraits/asuna.png',r:6,spa:{"idle":[5,6,8,6],"walk":[5,6,7,8,9,10],"run":[6,7,9,10],"jump":[12,13],"hurt":[14,14],"death":[16],"skill":[22],"a1":[22,23],"a2":[24,25],"a3":[26,27],"s1":[22,23,24],"s2":[25,26],"s3":[27,28],"ult":[29,30,29],"lk":[29,30,30,29]}};
+SPD.kirito_x={a:'assets/sprites/kirito_x_atlas.png',p:'assets/portraits/kirito.png',r:6,spa:{"idle":[5,7,9,7],"walk":[5,6,7,8,9,10,11],"run":[6,8,10,8],"jump":[14,15],"hurt":[16,17],"death":[18],"skill":[24],"a1":[19,20],"a2":[21,22],"a3":[23,22],"s1":[24,25,26],"s2":[27,28],"s3":[29,30],"ult":[30,31,31],"lk":[31,30,31]}};
+SPD.asuna_x={a:'assets/sprites/asuna_x_atlas.png',p:'assets/portraits/asuna.png',r:6,spa:{"idle":[4,5,6,5],"walk":[4,5,6,7,8],"run":[5,6,7,8],"jump":[10,12],"hurt":[22,23],"death":[24],"skill":[13],"a1":[13,14],"a2":[15,16],"a3":[17,18],"s1":[17,18,19],"s2":[19,20],"s3":[16,18,19],"ult":[20,21,21],"lk":[21,20,21]}};
 SPD.asuna={a:'assets/sprites/asuna_atlas.png',p:'assets/portraits/asuna.png',r:6,spa:{"idle":[5,6,8,6],"walk":[5,6,7,8,9,10],"run":[6,7,9,10],"jump":[12,13],"hurt":[15,16],"death":[17],"skill":[22],"a1":[21,22],"a2":[23,24],"a3":[25,26],"s1":[25,26,27],"s2":[28,29],"s3":[24,27,26],"ult":[28,29,30,29],"lk":[28,29,30,29]}};
 SPD.rimuru={a:'assets/sprites/rimuru_atlas.png',p:'assets/portraits/rimuru.png',r:3,spa:{"idle":[0,1,2,1],"walk":[3,4],"run":[4,5,6,5],"jump":[9,10],"hurt":[8,13],"death":[20],"skill":[16],"a1":[16,17],"a2":[18],"a3":[14,15],"s1":[16,17,18],"s2":[14,15,7],"s3":[19,18,16,7],"ult":[16,17,14,7,15,7]}};
 SPD.milim={a:'assets/sprites/milim_atlas.png',p:'assets/portraits/milim.png',r:3,spa:{"idle":[0,7,8,7],"walk":[1,2],"run":[2,3,4,3],"jump":[10,11],"hurt":[14,15],"death":[13],"skill":[4],"a1":[3,4],"a2":[9,10],"a3":[11,12],"s1":[4,5,9],"s2":[5,6],"s3":[16,12],"ult":[16,17,17,16]}};
@@ -168,7 +168,7 @@ for(const c of [DAL_CH[0],CHX.tohka_x])for(const k in c.mv){const m=c.mv[k];if(!
   s3:M({nm:'LINK · DUAL ARC',dd:1,su:9,ac:24,rc:18,d:30,rehit:5,fly:true,bx:[-20,-108,150,116],kb:[.6,-6],hs:18,hsp:3,sh:3,ev:'sao_buff',fin:{d:70,kb:[4,-11],hsp:12,sh:7},cd:190,en:9}),
   ult:sc(Kb.mv.ult,1.12),lk:lkv('ETERNAL LINK · STARBURST')}};
  CHX.asuna_x={...Ab,id:'asuna_x',n:'Asuna · LINK SS3',role:'Dạng LINK · cùng Kirito',tab:'LINK SS3',col:'#ffd24a',spd:+(Ab.spd*1.08).toFixed(2),mv:{...Ab.mv,s1:sc(Ab.mv.s1,1.12),
-  s2:M({nm:'HEALING WIND · LINK',dd:1,su:10,ac:6,rc:18,d:24,bx:[-40,-68,140,68],kb:[2,-3],hs:14,hsp:3,sh:1,ev:'sao_heal',lk:1,cd:200,en:8}),
+  s2:M({nm:'HEALING WIND · LINK',dd:1,su:10,ac:6,rc:18,d:24,bx:[-40,-68,140,68],kb:[2,-3],hs:14,hsp:3,sh:1,ev:'sao_heal',lk:1,cd:460,en:8}),
   s3:sc(Ab.mv.s3,1.12),ult:sc(Ab.mv.ult,1.12),lk:lkv('ETERNAL LINK · STACIA')}}}
 MV.reg({name:'DATE A LIVE',chars:DAL_CH,stages:[
 {n:'Thành Phố Shido',k:0,sky:['#1a1250','#6a3aa8'],fl:'#2a2358',gl:'#c8b0ff',env:'mote',bl:16,br:624,L:[['pic',.55]],pic:1},

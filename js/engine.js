@@ -181,7 +181,7 @@ function render(){g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;co
   if(f.mark>0){g.fillStyle='#e090ff';g.fillRect(f.x-4,f.y-78+Math.sin(G.t/6)*2,8,4)}
   if(f.sl>0){g.strokeStyle='#cfe6ff';g.lineWidth=1.5;g.beginPath();g.arc(f.x,f.y-76,5,0,7);g.moveTo(f.x,f.y-76);g.lineTo(f.x,f.y-79);g.stroke()}
   const shk=G.hs>0&&f.st==='hit'?(R()-.5)*3:0;g.globalAlpha=f.st==='atk'&&f.mv.tp&&f.mf<f.mv.su?.25:1;
-  if(f.ss&&f.st!=='ko'){ssWings(f);glow(f.x,f.y-38,46+Math.sin(G.t*.2)*5,f.c.col,.3);glow(f.x,f.y-8,34,'#ffffff',.14)}drawS(f.c,f.x+shk,f.y,f.face,sprF(f),f.fl>0&&f.fl%2===0,f.shr>0?.62:1);g.globalAlpha=1;if(f.sum){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(f.x-19,f.y-88,38,7);g.fillStyle='#3aa0ff';g.fillRect(f.x-18,f.y-87,36*Math.max(0,f.hp/f.c.hp),3);g.fillStyle='#ffd84c';g.fillRect(f.x-18,f.y-84,36*Math.max(0,f.life/720),2)}
+  if(f.ss&&f.st!=='ko'){glow(f.x,f.y-38,40+Math.sin(G.t*.2)*4,f.c.col,.2)}drawS(f.c,f.x+shk,f.y,f.face,sprF(f),f.fl>0&&f.fl%2===0,f.shr>0?.62:1);g.globalAlpha=1;if(f.sum){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(f.x-19,f.y-88,38,7);g.fillStyle='#3aa0ff';g.fillRect(f.x-18,f.y-87,36*Math.max(0,f.hp/f.c.hp),3);g.fillStyle='#ffd84c';g.fillRect(f.x-18,f.y-84,36*Math.max(0,f.life/720),2)}
   if(f.st==='bk'||f.st==='gd'){g.strokeStyle='#9cc8ff';g.globalAlpha=f.st==='bk'?.9:.45;g.lineWidth=2;g.beginPath();f.face>0?g.arc(f.x+8,f.y-34,32,-1.1,1.1):g.arc(f.x-8,f.y-34,32,Math.PI-1.1,Math.PI+1.1);g.stroke();g.globalAlpha=1}
   if(f.st==='atk')atkFx(f);}
  overlay();
@@ -269,7 +269,7 @@ function fitAll(){fitVP();hfit()}
 function pwaInit(){
  const hd=document.head,add=(tg,a)=>{const e=document.createElement(tg);for(const k in a)e.setAttribute(k,a[k]);hd.append(e);return e};
  const mk=sz=>{const c=mkC(sz,sz),x=c.getContext('2d'),P=SP.xiaoshi.p,gr=x.createLinearGradient(0,0,sz,sz);gr.addColorStop(0,'#3b2a9a');gr.addColorStop(1,'#120f2a');x.fillStyle=gr;x.fillRect(0,0,sz,sz);if(P.naturalWidth){const w=sz*.8,h=w*1.25;x.drawImage(P,(sz-w)/2,sz*.12,w,h)}return c.toDataURL('image/png')};
- const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 7.5',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
+ const mf=()=>{try{const a=mk(192),b=mk(512);add('link',{rel:'apple-touch-icon',href:a});const man={name:'Anime Battle — Link Click 7.6',short_name:'Link Click',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#120f2a',theme_color:'#120f2a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]};add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))})}catch(e){}};
  const P=SP.xiaoshi.p;P.complete&&P.naturalWidth?mf():P.addEventListener('load',mf,{once:true});
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   /* ===== TỰ CẬP NHẬT: mỗi lần mở game, khi quay lại app, và mỗi 3 phút đều kiểm tra index.html trên GitHub; có bản mới thì tự tải lại (đợi hết trận) ===== */
@@ -329,7 +329,7 @@ function pxBadge(c,txt,x,y,s,sc,al){const w=pxW(txt,s)+s*4,h=7*s+s*4;c.save();c.
  c.fillStyle='#02010c';c.fillRect(x+4,y+4,w,h);c.fillStyle='#0a0520';c.fillRect(x-2,y-2,w+4,h+4);c.fillStyle='#ffd84c';c.fillRect(x,y,w,h);c.fillStyle='#fff3a8';c.fillRect(x,y,w,2);c.fillStyle='#e0a820';c.fillRect(x,y+h-2,w,2);
  pxRun(c,txt,x+s*2,y+s*2,s,{rows:['#2a0a5e'],en:0,ow:0,out:'#2a0a5e',al:al});c.restore();return w}
 /* ===== LOGO v2: LINK ⛓ CLICK — chữ nghiêng neon + mắt xích đan + con trỏ bấm ===== */
-const GVER='7.5',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
+const GVER='7.6',LOGO_ROWS=['#ffffff','#c9f7ff','#86e9ff','#8ea4ff','#b27cff','#d95cf0','#ff4fb8'];
 PXF['/']=['....X','....X','...X.','..X..','.X...','X....','X....'];
 function pxRingS(c,cx,cy,r,th,u,col,y0,y1){c.fillStyle=col;for(let yy=-r;yy<=r;yy++){if(yy<y0||yy>y1)continue;const ho=Math.floor(Math.sqrt(r*r-yy*yy)),ri=r-th,hi=Math.abs(yy)<ri?Math.floor(Math.sqrt(ri*ri-yy*yy)):-1;if(hi<0)c.fillRect(cx-ho*u,cy+yy*u,(ho*2+1)*u,u);else{c.fillRect(cx-ho*u,cy+yy*u,(ho-hi)*u,u);c.fillRect(cx+(hi+1)*u,cy+yy*u,(ho-hi)*u,u)}}}
 function lgChain(c,cx,cy,u,sc,a){c.save();c.globalAlpha=a==null?1:a;if(sc&&sc!==1){c.translate(cx,cy);c.scale(sc,sc);c.translate(-cx,-cy)}
@@ -413,7 +413,7 @@ function hubInit(){const h=$('#hub');
  addEventListener('keydown',e=>{if(INTRO||!$('#title').classList.contains('on'))return;const c=e.code;
   if(c==='ArrowDown'||c==='KeyS')hsel(hi+1);else if(c==='ArrowUp'||c==='KeyW')hsel(hi-1);
   else if(c==='Enter'||c==='Space'||c==='KeyJ'){e.preventDefault();act(HM[hi][0])}})}
-let setBack='title';const GAME_VER='7.5';
+let setBack='title';const GAME_VER='7.6';
 hubInit();pwaInit();
 
 /* ================= v5.3 — SỬA LỖI & NÂNG CẤP CHIÊU CUỐI 5 TƯỚNG ĐẦU =================
@@ -422,6 +422,9 @@ hubInit();pwaInit();
    - y +1         : bản cập nhật (sửa lỗi, cân bằng, thêm tính năng / nhân vật cho anime đã có)
    Muốn thêm bản mới: thêm 1 object lên ĐẦU mảng CHANGELOG + đổi GAME_VER (khai báo trước hubInit). */
 const CHANGELOG=[
+  {v:'7.6',kind:'update',title:'SS3 CÁNH MỚI · NERF HỒI MÁU ASUNA',items:[
+ 'Dạng LINK SS3 dùng sprite có cánh sẵn: Kirito cánh vàng, Asuna cánh thiên thần. Bỏ cánh vẽ tay cũ.',
+ 'Nerf Healing Wind của Asuna: hồi mình 5% (LINK 8%), đồng đội 8% (LINK 14%) thay vì 10/16/16/26%, hồi chiêu tăng lên 7 giây (LINK 7,7 giây).']},
   {v:'7.5',kind:'update',title:'TINH CHỈNH LINK SS3',items:[
  'Đồng đội đi xuyên qua nhau, không bị đẩy nhau nữa.',
  'Dạng LINK SS3 của Kirito và Asuna luôn có cánh vàng sau lưng (đập nhẹ, nghiêng khi nhảy), hào quang vàng.',

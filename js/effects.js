@@ -215,18 +215,6 @@ function tsAtk(f){const m=f.mv,n=f.mf,k=f.mn,id=f.c.id,fc=f.face,t=G.t;if(k[0]==
  return 1}
 const R_=()=>Math.random();
 
-/* ===== Cánh vàng của dạng LINK SS3 (vẽ sau lưng nhân vật) ===== */
-function ssWings(f){const fc=f.face,t=G.t,air=f.y<GY-4,fl=Math.sin(t*.1+f.idx)*.08+(air?-.2:0),ox=f.x-fc*3,oy=f.y-46;
- g.save();g.translate(ox,oy);g.scale(-fc,1);
- for(const w of [{s:.78,a:.6,dx:4,dy:-5,r:.28},{s:1,a:.95,dx:0,dy:0,r:0}]){
-  g.save();g.translate(w.dx,w.dy);
-  for(let k=0;k<8;k++){const ph=.5+k*.2+w.r*.5+fl*(1+k*.15),L=(36-k*2.1)*w.s,dx=Math.sin(ph),dy=-Math.cos(ph),tx=dx*L,ty=dy*L,cxp=tx*.5,cyp=ty*.5-L*.08,nx=-dy,ny=dx,wd=L*.13;
-   const gr=g.createLinearGradient(0,0,tx,ty);gr.addColorStop(0,'#d98a0c');gr.addColorStop(.5,'#ffc83a');gr.addColorStop(1,'#fff2b0');
-   g.globalAlpha=w.a;g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(cxp+nx*wd,cyp+ny*wd,tx,ty);g.quadraticCurveTo(cxp-nx*wd,cyp-ny*wd,0,0);g.fill();
-   g.globalAlpha=w.a*.5;g.strokeStyle='#fffbe0';g.lineWidth=.7;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(cxp,cyp,tx,ty);g.stroke()}
-  g.restore()}
- g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(10,-8,1,10,-8,22);rg.addColorStop(0,'rgba(255,210,90,.38)');rg.addColorStop(1,'rgba(255,210,90,0)');g.globalAlpha=.8+Math.sin(t*.12)*.15;g.fillStyle=rg;g.beginPath();g.arc(10,-8,22,0,7);g.fill();
- g.restore()}
 /* ================= SAO 7.3: Kirito + Asuna rework (hiệu ứng ảnh assets/fx/sao_*.png) ================= */
 const SOFX={};for(const k of ["kirito_a_0", "kirito_a_1", "kirito_a_2", "kirito_a_4", "kirito_s1_0", "kirito_s1_1", "kirito_s2_0", "kirito_s2_1", "kirito_s2_2", "kirito_s2_3", "kirito_s3_0", "kirito_s3_1", "kirito_s3_2", "kirito_s3_3", "kirito_ult_0", "asuna_a_0", "asuna_a_1", "asuna_a_2", "asuna_a_3", "asuna_s1_0", "asuna_s1_1", "asuna_s1_3", "asuna_s2_0", "asuna_s2_1", "asuna_s3_0", "asuna_s3_2", "asuna_ult_0"]){const i=new Image();i.src='assets/fx/sao_'+k+'.png';SOFX[k]=i}
 const SAI={kirito:1,asuna:1,kirito_x:1,asuna_x:1};
@@ -504,7 +492,7 @@ function dalEv(f,o,m){const E=G.en,col=f.c.col;switch(m.ev){
  case'clone':{const sg=o.x>=f.x?1:-1;[[cl(f.x-f.face*90,24,616),54],[cl(o.x+sg*120,24,616),60],[cl(f.x+f.face*70,24,616),66]].forEach(([x,iv])=>{E.push({k:'c',o:f,x,fc:f.face,t:0,life:200,iv,pre:0,m:EM({d:24,kb:[2,0],hs:12,hsp:3,sh:1,fx:'slow',fxT:50})});fxp(x,GY-40,14,'#ff3050',3,22,2,0)});txt(f.x,f.y-100,'3 PHÂN THÂN BAO VÂY',col);break}
  case'kult':{f._kx=o.x;E.push({k:'a',o:f,x:cl(o.x,60,580),t:0,w:50,a:170,r:120,h:70,tick:24,slow:1,m:EM({d:20,kb:[.5,-1],hs:12,hsp:1,sh:1}),zone:1});E.push({k:'b',o:f,x:o.x,tx:o.x,ty:o.y-34,ang:Math.PI/2,t:0,w:46,a:18,r:46,m:EM({d:130,kb:[6*(o.x>=f.x?1:-1),-8],hs:30,hsp:10,sh:7})});for(const sd of[-1,1])for(let i=0;i<3;i++)G.pj.push({o:f,x:cl(o.x-sd*(240+i*46),-30,WW+30),y:o.y-34,vx:15*sd,w:30,h:11,life:70,m:EM({d:26,kb:[2*sd,-1],hs:12,hsp:3,sh:2,fx:'slow',fxT:60}),t:'tbul',col:col,ph:0,hd:{}});txt(f.x,f.y-100,'HUYẾT NGUYỆT GIÁNG LÂM',col);sfx(180,.3,'sawtooth',.1,-120);break}
  case'lk_ult':{G.sh=14;txt(f.x,f.y-100,'ETERNAL LINK','#ffe27a');sfx(220,.5,'sawtooth',.12,900);break}
- case'sao_heal':{for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko')){const hp=Math.round(x.c.hp*(x===f?(m.lk?.16:.1):(m.lk?.26:.16)));x.hp=Math.min(x.c.hp,x.hp+hp);x.dh=Math.max(x.dh,x.hp);txt(x.x,x.y-86,'+'+hp,'#7dff9a');fxp(x.x,x.y-30,14,'#ffc8e8',3,26,3,-.06);if(m.lk){x.lnk=360;x.haste=Math.max(x.haste||0,240)}}sfx(700,.2,'sine',.1,500);break}
+ case'sao_heal':{for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko')){const hp=Math.round(x.c.hp*(x===f?(m.lk?.08:.05):(m.lk?.14:.08)));x.hp=Math.min(x.c.hp,x.hp+hp);x.dh=Math.max(x.dh,x.hp);txt(x.x,x.y-86,'+'+hp,'#7dff9a');fxp(x.x,x.y-30,14,'#ffc8e8',3,26,3,-.06);if(m.lk){x.lnk=360;x.haste=Math.max(x.haste||0,240)}}sfx(700,.2,'sine',.1,500);break}
  case'sao_buff':{for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko')){x.lnk=360;x.haste=Math.max(x.haste||0,240);txt(x.x,x.y-86,'LINK BUFF ×1.25','#ffe27a');fxp(x.x,x.y-30,14,'#ffe27a',3,26,3,-.06)}break}
  case'duo_ult':{if(f.fromDuo){f.fromDuo=false;break}const pt=G.f.find(x=>x!==f&&x.tm===f.tm&&!x.sum&&x.hp>0&&x.st!=='ko'&&x.c.id===f.c.duo);for(const x of G.f.filter(x=>x.tm===f.tm&&!x.sum&&x.hp>0))x.lnk=360;if(pt&&pt.st!=='hit'&&pt.st!=='bk'){pt.fromDuo=true;go(pt,'ult');pt.inv=40}txt(f.x,f.y-100,'KIRITO × ASUNA','#ffe27a');sfx(300,.3,'sawtooth',.1,200);break}
  case'ndora':{for(const s of G.f)if(s.sum&&s.own===f)s.life=0;const bc=MV.chars().find(c=>c.id==='doraemon');if(!bc)break;const sx=cl(f.x+f.face*80,24,616),S=mkF({...bc,hp:Math.round(bc.hp/3)},sx,f.face,4+f.tm,true);S.sum=1;S.own=f;S.life=720;S.kt=0;S.inv=45;G.f.push(S);G.sp.push({n:'d_ring',x:sx,y:GY-30,w:60,l:20,ml:20,rot:0});fxp(sx,GY-40,22,'#9cd8ff',4,26,2,0);txt(f.x,f.y-100,'ĐÔRÊMON ƠI!','#3aa0ff');break}
