@@ -1,7 +1,7 @@
 /* Service worker: chơi offline + tự cập nhật. Đặt cùng thư mục với index.html, phục vụ qua HTTPS.
    Chiến lược: luôn hỏi mạng trước (kiểm tra bản mới, nếu không đổi thì chỉ tốn vài byte - HTTP 304);
    mạng chậm quá 3,5 giây hoặc mất mạng thì dùng bản đã lưu để chơi offline. */
-const V='linkclick-v17';
+const V='linkclick-v18';
 const ASSETS=[
   "./",
   "index.html",
@@ -25,6 +25,9 @@ const ASSETS=[
   "assets/audio/ts.mp3",
   "assets/audio/jk.mp3",
   "assets/audio/ks.mp3",
+  "js/rpg/rpg-data.js",
+  "js/rpg/rpg-save.js",
+  "js/rpg/rpg-mode.js",
   "assets/fx/sao_kirito_a_0.png",
   "assets/fx/sao_kirito_a_1.png",
   "assets/fx/sao_kirito_a_2.png",
