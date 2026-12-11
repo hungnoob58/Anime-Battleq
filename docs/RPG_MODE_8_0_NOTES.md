@@ -31,3 +31,9 @@
 - Thêm quái: thêm vào `RPG_DATA.enemies` (chọn `kind` vẽ, `ai` bộ chiêu trong `MOVES` ở `rpg-mode.js`).
 - Thêm vật phẩm/nhiệm vụ/khu vực: chỉ sửa `rpg-data.js`.
 - Đổi cân bằng: `RPG_DATA.stat` và `expNeed`.
+
+## 8.1 — Gacha, nhân vật khởi đầu, bảng mã
+- Lần đầu vào RPG: chọn 1 trong 5 nhân vật Link Click (`RPG_DATA.gacha.starters`), tặng 3 vé. Save cũ chưa có `own` được migrate từ `party`.
+- Gacha: `RPG_DATA.gacha` (giá vé, giảm giá x10/x100, tỉ lệ N/R/SSR, pool từng bậc, bảo hiểm 60 lượt, quà nhân vật trùng). Trạng thái `R.own`, `R.gc`, vé là `R.st.ticket`. Hạ boss lần đầu tặng thêm vé.
+- Chỉ nhân vật đã sở hữu mới chọn được trong Đội hình.
+- Bảng mã (`js/rpg/rpg-cheat.js`): PC gõ `code`, điện thoại (hoặc chuột kéo) vẽ chữ W; chỉ mở ở màn menu, không mở khi đang đánh. Mã `Shido` đặt vàng RPG ở mức tối đa (`goldCap`). Tắt tính năng này bằng cách bỏ thẻ script trong `index.html`.

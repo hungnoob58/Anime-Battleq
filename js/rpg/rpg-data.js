@@ -2,7 +2,7 @@
 /* ===== RPG MODE 8.0 — DATA/CONFIG (không có logic) =====
  Mọi con số cân bằng RPG nằm ở đây. Không đụng tới chỉ số chế độ đối kháng. */
 const RPG_DATA={
- ver:1,maxLv:60,
+ ver:1,maxLv:60,goldCap:999999999,
  expNeed:lv=>Math.round(28*Math.pow(lv,1.55)),          // EXP cần để lên cấp lv -> lv+1
  stat:{hpPerLv:.06,atkPerLv:3,defPerLv:1.2,critBase:.05,critCap:.4,spdCap:1.25,defK:150,drCap:.6},
  rarity:[{n:'Thường',c:'#c8c8d4'},{n:'Hiếm',c:'#4aa8ff'},{n:'Sử Thi',c:'#b27cff'},{n:'Huyền Thoại',c:'#ffd24a'}],
@@ -20,6 +20,7 @@ const RPG_DATA={
   x_amulet:{n:'Bùa May Mắn',t:'x',r:1,s:{crit:.04},val:100,d:'Tăng tỉ lệ chí mạng.'},
   x_boots:{n:'Giày Tuyết',t:'x',r:2,s:{spd:.08,def:4},val:380,d:'Đi trên băng không trượt.'},
   x_crown:{n:'Vương Miện Ma',t:'x',r:3,s:{crit:.08,atk:12},val:1400,d:'Của kẻ từng cai trị tháp.'},
+  ticket:{n:'Vé Triệu Hồi',t:'ticket',r:2,val:0,d:'Dùng để quay Gacha nhân vật.'},
   potion:{n:'Thuốc Hồi Phục',t:'potion',r:0,val:15,d:'Hồi 40% HP cho cả đội (dùng giữa các đợt).'},
   stone:{n:'Đá Nâng Cấp',t:'stone',r:1,val:40,d:'Nâng trang bị thêm +1 (tối đa +5).'},
   m_core:{n:'Lõi Ma Vật',t:'mat',r:0,val:8,d:'Nguyên liệu từ Ma Vật.'},
@@ -39,10 +40,10 @@ const RPG_DATA={
  },
  /* boss: bản đầu — chief làm đầy đủ; knight/queen/lord dùng khung chung, cơ chế riêng ở milestone M5 */
  bosses:{
-  chief:{n:'Thủ Lĩnh Ma Thú',kind:'chief',ai:'boss',col:'#d4863a',hp:1700,spd:1.5,atk:1.5,exp:220,gold:[120,160],first:[['m_horn',1],['w_soul',1],['stone',2],['potion',3]],drops:[['m_horn',.6],['stone',.5],['w_club',.2],['potion',.5]]},
-  knight:{n:'Kỵ Sĩ Diệt Vong',kind:'brute',ai:'boss',col:'#8a8aa8',hp:3200,spd:1.5,atk:1.7,exp:520,gold:[260,340],first:[['a_knight',1],['stone',3],['potion',4]],drops:[['m_boss',.6],['a_knight',.15],['stone',.5]]},
-  queen:{n:'Nữ Hoàng Băng Giá',kind:'wraith',ai:'boss',col:'#9ad8ff',hp:4600,spd:1.6,atk:1.8,exp:900,gold:[420,520],first:[['w_ice',1],['stone',4],['potion',5]],drops:[['m_boss',.7],['w_ice',.15],['stone',.6]]},
-  lord:{n:'Ma Vương Hắc Ám',kind:'chief',ai:'boss',col:'#7a3acf',hp:7200,spd:1.7,atk:2.0,exp:1800,gold:[800,1000],first:[['a_dark',1],['x_crown',1],['stone',6],['potion',6]],drops:[['m_boss',.8],['w_void',.1],['a_dark',.1],['x_crown',.1],['stone',.7]]}
+  chief:{n:'Thủ Lĩnh Ma Thú',kind:'chief',ai:'boss',col:'#d4863a',hp:1700,spd:1.5,atk:1.5,exp:220,gold:[120,160],first:[['ticket',3],['m_horn',1],['w_soul',1],['stone',2],['potion',3]],drops:[['m_horn',.6],['stone',.5],['w_club',.2],['potion',.5]]},
+  knight:{n:'Kỵ Sĩ Diệt Vong',kind:'brute',ai:'boss',col:'#8a8aa8',hp:3200,spd:1.5,atk:1.7,exp:520,gold:[260,340],first:[['ticket',5],['a_knight',1],['stone',3],['potion',4]],drops:[['m_boss',.6],['a_knight',.15],['stone',.5]]},
+  queen:{n:'Nữ Hoàng Băng Giá',kind:'wraith',ai:'boss',col:'#9ad8ff',hp:4600,spd:1.6,atk:1.8,exp:900,gold:[420,520],first:[['ticket',8],['w_ice',1],['stone',4],['potion',5]],drops:[['m_boss',.7],['w_ice',.15],['stone',.6]]},
+  lord:{n:'Ma Vương Hắc Ám',kind:'chief',ai:'boss',col:'#7a3acf',hp:7200,spd:1.7,atk:2.0,exp:1800,gold:[800,1000],first:[['ticket',12],['a_dark',1],['x_crown',1],['stone',6],['potion',6]],drops:[['m_boss',.8],['w_void',.1],['a_dark',.1],['x_crown',.1],['stone',.7]]}
  },
  zones:[
   {id:'forest',n:'Rừng Linh Hồn',lv:[1,15],stage:'Thung Lũng Gió',need:null,boss:'chief',
@@ -58,6 +59,11 @@ const RPG_DATA={
    desc:'Tháp tối nhiều tầng, ngai Ma Vương ở đỉnh.',reward:'Giáp Hắc Ám, Vương Miện Ma, Lưỡi Hư Vô',
    waves:[['fighter','wraith'],['beast','wraith'],['fighter','mage'],['wraith','wraith'],['fighter','fighter']]}
  ],
+ /* GACHA: nhân vật khởi đầu chọn 1 trong 5 nhân vật Link Click (ver 1); còn lại quay bằng vé (mua bằng vàng) */
+ gacha:{starters:['xiaoshi','luguang','qiaoling','tianchen','tianxi'],ticketPrice:300,tenOff:.1,pityHard:60,
+  tiers:{N:{n:'N',c:'#c8c8d4',rate:55,dup:{stone:1,gold:20},pool:['xiaoshi','luguang','qiaoling','tianchen','tianxi']},
+   R:{n:'R',c:'#4aa8ff',rate:36,dup:{stone:3,gold:80},pool:['doraemon','nobita','kirito','asuna','yuji','megumi','torako','anko','meme','neko']},
+   SSR:{n:'SSR',c:'#ffd24a',rate:9,dup:{stone:8,gold:300},pool:['rimuru','milim','veldora','gojo','tohka','kurumi','noko']}}},
  quests:[
   {id:'q_kill10',n:'Dọn Rừng',d:'Hạ 10 quái ở bất kỳ khu vực nào.',t:'kill',n_:10,rw:{gold:80,items:[['potion',2]]}},
   {id:'q_mat5',n:'Thu Thập Lõi',d:'Nhặt 5 Lõi Ma Vật.',t:'item',item:'m_core',n_:5,rw:{gold:60,items:[['stone',1]]}},
