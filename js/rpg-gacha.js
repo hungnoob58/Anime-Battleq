@@ -11,9 +11,9 @@ const RPG_GACHA=(function(){
   tiers:{
    N:{n:'N',c:'#94A3B8',rate:50,dup:{stone:1,gold:20},pool:['xiaoshi','luguang','qiaoling','tianchen','tianxi']},
    R:{n:'R',c:'#3B82F6',rate:30,dup:{stone:3,gold:80},pool:['doraemon','nobita','megumi','torako','anko','meme','neko']},
-   SR:{n:'SR',c:'#A855F7',rate:14,dup:{stone:5,gold:160},pool:['kirito','asuna','yuji','kurumi','noko']},
-   SSR:{n:'SSR',c:'#FACC15',rate:5,dup:{stone:8,gold:300},pool:['tohka','milim','veldora']},
-   UR:{n:'UR',c:'#F43F5E',c2:'#38BDF8',rate:1,dup:{stone:15,gold:800},pool:['rimuru','gojo'],up:['rimuru']}
+   SR:{n:'SR',c:'#A855F7',rate:14,dup:{stone:5,gold:160},pool:['kirito','asuna','yuji','veldora','noko']},
+   SSR:{n:'SSR',c:'#FACC15',rate:5,dup:{stone:8,gold:300},pool:['rimuru','milim','kurumi']},
+   UR:{n:'UR',c:'#F43F5E',c2:'#38BDF8',rate:1,dup:{stone:15,gold:800},pool:['tohka','gojo'],up:['rimuru']}
   },
   pity:{ssrSoft:65,ssrHard:80,urHard:150,urUp:.5},
   urLightning:.15   // 15% khi kết quả THẬT là UR: sao leo tới SSR rồi sét đánh vỡ khung lên UR (không bao giờ hiện bậc cao hơn thực tế)
