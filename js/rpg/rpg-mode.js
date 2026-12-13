@@ -4,6 +4,8 @@
  → phần thưởng → quay lại bản đồ. Không dùng engine đối kháng. */
 (function(){
 const D=RPG_DATA,GT=D.gacha;let R=RPG_SAVE.load();
+if(typeof RPG_GACHA==='undefined'){const u='js/rpg/rpg-gacha.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
+const GG=()=>typeof RPG_GACHA!=='undefined'?RPG_GACHA:null;
 const $e=id=>document.getElementById(id),rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const roster=()=>MV.chars().filter(c=>!String(c.id).startsWith('rpg_'));
 const cfind=id=>roster().find(c=>c.id===id);
@@ -183,17 +185,22 @@ function questUI(){scr('rpgQ',`<h2>NHIỆM VỤ</h2><div class="pn">${D.quests.m
   return`<div class="it"><span><b>${q.n}</b>${q.daily?' <small>(ngày)</small>':q.side?' <small>(phụ)</small>':' <small>(chính)</small>'} — ${q.d}<br><small>Khu: ${q.z==='*'?'mọi nơi':zone(q.z).n} · Tiến độ ${s.p}/${q.n_} · Thưởng ${fmt(q.rw.gold)} vàng${q.rw.items.map(([i,n])=>', '+D.items[i].n+' x'+n).join('')}</small></span>${st}</div>`}).join('')}</div><small style="text-align:center">Nhận và trả nhiệm vụ bằng cách nói chuyện với NPC ở điểm xuất phát mỗi khu vực.</small><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 function startUI(){scr('rpgS',`<h2>CHỌN NHÂN VẬT KHỞI ĐẦU</h2><small style="text-align:center">Chọn 1 trong 5 nhân vật của Link Click. Các nhân vật khác nhận qua Gacha. Tặng kèm 3 Vé Triệu Hồi.</small>
  <div class="row">${GT.starters.map(id=>{const c=cfind(id);return`<div class="cd" data-a="sp" data-id="${id}">${portrait(id)}<br>${c.n}<br><small>${D.classes[D.charClass[id]].n}</small></div>`}).join('')}</div>`)}
-function pull(n){if((R.st.ticket||0)<n)return null;R.st.ticket-=n;const out=[];let hasR=false;
- for(let i=0;i<n;i++){R.gc.pity++;R.gc.total++;const x=Math.random()*100;let acc=0,t='N';for(const k of['SSR','R','N']){acc+=GT.tiers[k].rate;if(x<acc){t=k;break}}
-  if(R.gc.pity>=GT.pityHard)t='SSR';if(n>=10&&i===n-1&&!hasR&&t==='N')t='R';if(t!=='N')hasR=true;if(t==='SSR')R.gc.pity=0;
-  const id=pick(GT.tiers[t].pool),isNew=!R.own.includes(id);if(isNew){R.own.push(id);mem(id)}else{const dp=GT.tiers[t].dup;R.st.stone=(R.st.stone||0)+dp.stone;addG(dp.gold)}
-  out.push({id,t,isNew})}save();return out}
-function gachaUI(res){const tk=R.st.ticket||0,P=GT.ticketPrice,p10=Math.round(P*10*(1-GT.tenOff)),p100=Math.round(P*100*(1-GT.tenOff)),names=k=>GT.tiers[k].pool.map(i=>cfind(i).n).join(', ');
- scr('rpgG',`<h2>GACHA TRIỆU HỒI</h2><div class="pn"><div class="gold">Vàng: ${fmt(R.gold)} · Vé: ${tk} · Bảo hiểm SSR: ${R.gc.pity}/${GT.pityHard} · Đã quay: ${R.gc.total}</div>
+function pull(n){const G=GG();if(!G||(R.st.ticket||0)<n)return null;R.st.ticket-=n;
+ const out=G.pull(R,n);
+ for(const r of out){r.isNew=!R.own.includes(r.id);if(r.isNew){R.own.push(r.id);mem(r.id)}else{const dp=G.cfg.tiers[r.t].dup;R.st.stone=(R.st.stone||0)+dp.stone;addG(dp.gold)}}
+ save();return out}
+function gachaUI(res){const G=GG();
+ if(!G){scr('rpgG','<h2>GACHA TRIỆU HỒI</h2><div class="pn">Không tải được js/rpg/rpg-gacha.js.</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>');return}
+ const C=G.cfg,TT=C.tiers,PI=C.pity,gc=R.gc,tk=R.st.ticket||0,P=GT.ticketPrice,p10=Math.round(P*10*(1-GT.tenOff)),p100=Math.round(P*100*(1-GT.tenOff));
+ const nm=i=>(cfind(i)||{n:i}).n,names=k=>TT[k].pool.map(nm).join(', ');
+ const bar=(lab,v,mx,col)=>`<div class="it"><span>${lab} <b>${v}/${mx}</b></span><div class="bar" style="width:55%"><i style="width:${Math.min(100,v/mx*100)}%;background:${col}"></i></div></div>`;
+ scr('rpgG',`<h2>GACHA TRIỆU HỒI</h2><div class="pn"><div class="gold">Vàng: ${fmt(R.gold)} · Vé: ${tk} · Đã quay: ${gc.total||0}</div>
+  ${bar('Bảo hiểm SSR+',gc.pity||0,PI.ssrHard,TT.SSR.c)}${bar('Bảo hiểm UR',gc.pityUR||0,PI.urHard,TT.UR.c)}${gc.upG?'<small>Lần UR tới chắc chắn là nhân vật UP.</small>':''}
   <div class="row" style="margin-top:6px"><button class="rb" data-a="buy" data-n="1" ${R.gold>=P?'':'disabled'}>MUA 1 VÉ (${fmt(P)})</button><button class="rb" data-a="buy" data-n="10" ${R.gold>=p10?'':'disabled'}>MUA 10 VÉ (${fmt(p10)})</button><button class="rb" data-a="buy" data-n="100" ${R.gold>=p100?'':'disabled'}>MUA 100 VÉ (${fmt(p100)})</button></div>
-  <div class="row"><button class="rb" data-a="pull" data-n="1" ${tk>=1?'':'disabled'} style="box-shadow:0 0 0 3px #ffd24a">QUAY x1</button><button class="rb" data-a="pull" data-n="10" ${tk>=10?'':'disabled'} style="box-shadow:0 0 0 3px #ffd24a">QUAY x10 (chắc chắn có R+)</button></div></div>
- ${res?`<div class="pn"><h3>KẾT QUẢ</h3><div class="row">${res.map(r=>`<div class="cd" style="box-shadow:0 0 0 3px ${GT.tiers[r.t].c}">${portrait(r.id)}<br>${cfind(r.id).n}<br><b style="color:${GT.tiers[r.t].c}">${r.t}</b> <small>${r.isNew?'MỚI!':'trùng → +'+GT.tiers[r.t].dup.stone+' đá'}</small></div>`).join('')}</div></div>`:''}
- <div class="pn"><h3>TỈ LỆ</h3><div class="it"><span><b style="color:${GT.tiers.SSR.c}">SSR ${GT.tiers.SSR.rate}%</b><br><small>${names('SSR')}</small></span></div><div class="it"><span><b style="color:${GT.tiers.R.c}">R ${GT.tiers.R.rate}%</b><br><small>${names('R')}</small></span></div><div class="it"><span><b style="color:${GT.tiers.N.c}">N ${GT.tiers.N.rate}%</b><br><small>${names('N')}</small></span></div><small>Nhân vật trùng đổi thành Đá Nâng Cấp + vàng. Chắc chắn ra SSR sau ${GT.pityHard} lần chưa có.</small></div>
+  <div class="row"><button class="rb" data-a="pull" data-n="1" ${tk>=1?'':'disabled'} style="box-shadow:0 0 0 3px #ffd24a">QUAY x1</button><button class="rb" data-a="pull" data-n="10" ${tk>=10?'':'disabled'} style="box-shadow:0 0 0 3px #ffd24a">QUAY x10 (chắc chắn có SR+)</button></div></div>
+ ${res?`<div class="pn"><h3>KẾT QUẢ</h3><div class="row">${res.map(r=>`<div class="cd" style="box-shadow:0 0 0 3px ${TT[r.t].c}">${portrait(r.id)}<br>${nm(r.id)}<br><b style="color:${TT[r.t].c}">${r.t}</b> <small>${r.isNew?'MỚI!':'trùng → +'+TT[r.t].dup.stone+' đá'}</small></div>`).join('')}</div></div>`:''}
+ <div class="pn"><h3>TỈ LỆ</h3>${C.order.map(k=>`<div class="it"><span><b style="color:${TT[k].c}">${k} ${TT[k].rate}%</b>${TT[k].up?' <small>(UP: '+TT[k].up.map(nm).join(', ')+')</small>':''}<br><small>${names(k)}</small></span></div>`).join('')}
+  <small>Quay x10 chắc chắn có SR trở lên. Tỉ lệ SSR tăng dần từ lượt ${PI.ssrSoft}, chắc chắn SSR+ ở lượt ${PI.ssrHard}. UR chắc chắn sau ${PI.urHard} lượt; ra UR thì ${Math.round(PI.urUp*100)}% là nhân vật UP, nếu trượt thì UR kế tiếp chắc chắn là nhân vật UP. Nhân vật trùng đổi thành Đá Nâng Cấp + vàng.</small></div>
  <div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 /* ---------- điều khiển UI ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.closest('#rpg0,#rpgT,#rpgM,#rpgC,#rpgQ,#rpgB,#rpgS,#rpgG'))return;const a=b.dataset.a;if(b.disabled)return;sfx(520,.05,'square',.05);
@@ -210,7 +217,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='sell'){const u=+b.dataset.u,x=eqById(u);if(x){R.eq=R.eq.filter(y=>y.u!==u);addG(Math.round(D.items[x.id].val/2));save()}charUI()}
  else if(a==='sellm'){const i=b.dataset.id;addG(Math.round(D.items[i].val/2*(R.mat[i]||0)));R.mat[i]=0;save();charUI()}
  else if(a==='buy'){const n=+b.dataset.n,P=GT.ticketPrice,cost=n===1?P:Math.round(P*n*(1-GT.tenOff));if(R.gold>=cost){R.gold-=cost;R.st.ticket=(R.st.ticket||0)+n;save()}gachaUI()}
- else if(a==='pull'){gachaUI(pull(+b.dataset.n))}
+ else if(a==='pull'){const r=pull(+b.dataset.n);if(!r){gachaUI();return}GG().play(r,{name:id=>(cfind(id)||{n:id}).n,done:()=>gachaUI(r)})}
  else if(a==='resume'){backToWorld()}
  else if(a==='respawn'){enterZone(b.dataset.z,null)}});
 /* ---------- vào từ Hub + nạp lại sau cheat ---------- */
