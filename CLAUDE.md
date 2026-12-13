@@ -88,4 +88,5 @@
 * **Tinh chỉnh 7.5:** đồng đội không đẩy nhau (điều kiện `a2.tm!==b2.tm` ở vòng tách thân trong `step()`); dạng LINK SS3 vẽ cánh vàng bằng `ssWings(f)` (`js/effects.js`, gọi trong `render()` trước `drawS`); sprite đứng chờ của Kirito/Asuna dùng khung đi bộ (dáng nghiêng) thay vì khung đứng nhìn thẳng ra màn hình.
 * **7.6:** dạng LINK SS3 dùng sprite có cánh sẵn (Kirito cánh vàng từ sheet IMG_3221, Asuna cánh thiên thần từ IMG_3222) → `assets/sprites/{kirito,asuna}_x_atlas.png`; đã bỏ `ssWings()` vẽ tay. Nền các sheet này gần đen (~#050B18) nên cắt bằng flood-fill + bỏ vùng nền kín lớn; khung hiệu ứng lớn dùng alpha theo độ sáng. Nerf Healing Wind của Asuna: hồi mình/đồng đội 5%/8% (LINK 8%/14%), hồi chiêu 420 (LINK 460).
 * **8.0 RPG MODE (bản thử):** xem `docs/RPG_MODE_8_0_NOTES.md` (cấu trúc `js/rpg/*`, hook engine, phần đã làm và phần chưa). Mọi cân bằng RPG ở `js/rpg/rpg-data.js`; save riêng `ab_rpg_save`.
+* **8.2 RPG MODE làm lại đúng PDF thiết kế (top-down + trận bàn cờ):** xem `docs/RPG_MODE_8_0_NOTES.md`. Không dùng engine đối kháng; chỉ chạm Hub + guard `!G` trong engine. Module ở `js/rpg/` (data, save, art, world, battle, mode, cheat).
 
