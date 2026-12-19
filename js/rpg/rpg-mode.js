@@ -3,23 +3,23 @@
  Luồng: Hub → RPG (chọn nhân vật đầu / màn hình) → bản đồ top-down (rpg-world) → chạm quái/Boss → trận bàn cờ (rpg-battle)
  → phần thưởng → quay lại bản đồ. Không dùng engine đối kháng. */
 (function(){
-const D=RPG_DATA,GT=D.gacha;let R=RPG_SAVE.load();
+const D=RPG_DATA,GT=D.gacha;const R=RPG_SAVE.load(),loadR=()=>{const n=RPG_SAVE.load();for(const k of Object.keys(R))delete R[k];Object.assign(R,n);return R};
 if(typeof RPG_GACHA==='undefined'){const u='js/rpg/rpg-gacha.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 const GG=()=>typeof RPG_GACHA!=='undefined'?RPG_GACHA:null;
 const $e=id=>document.getElementById(id),rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const roster=()=>MV.chars().filter(c=>!String(c.id).startsWith('rpg_'));
 const cfind=id=>roster().find(c=>c.id===id);
-const mem=id=>{const m=R.mem[id]||(R.mem[id]={lv:1,exp:0,eq:{w:null,a:null,x:null}});if(m.hpF==null){m.hpF=1;m.mpF=1}return m};
+const mem=id=>{const m=R.mem[id]||(R.mem[id]={lv:1,exp:0,eq:{w:null,a:null,b:null,x:null}});if(m.hpF==null){m.hpF=1;m.mpF=1}if(m.eq.b===undefined){m.eq.b=null;const xi=m.eq.x&&eqById(m.eq.x);if(xi&&D.items[xi.id].t==='b'){m.eq.b=m.eq.x;m.eq.x=null}}return m};
 const save=()=>RPG_SAVE.save(R);
 const addG=n=>{R.gold=Math.min(D.goldCap,R.gold+n)},fmt=n=>Number(n).toLocaleString('vi-VN'),tierOf=id=>Object.keys(GT.tiers).find(k=>GT.tiers[k].pool.includes(id));
 const zone=id=>D.zones.find(z=>z.id===id);
 /* ---------- vật phẩm ---------- */
 function give(id,n){n=n||1;const it=D.items[id];if(!it)return;
- if(it.t==='w'||it.t==='a'||it.t==='x'){for(let i=0;i<n;i++)R.eq.push({u:R.uid++,id,up:0})}else if(it.t==='mat'){R.mat[id]=(R.mat[id]||0)+n;qAdd('item',id,n)}else R.st[id]=(R.st[id]||0)+n}
+ if(it.t==='w'||it.t==='a'||it.t==='b'||it.t==='x'){for(let i=0;i<n;i++)R.eq.push({u:R.uid++,id,up:0})}else if(it.t==='mat'){R.mat[id]=(R.mat[id]||0)+n;qAdd('item',id,n)}else R.st[id]=(R.st[id]||0)+n}
 const eqById=u=>R.eq.find(x=>x.u===u);
 const istat=x=>{const b=D.items[x.id].s||{},k=1+.15*(x.up||0),o={};for(const s in b)o[s]=b[s]*k;return o};
-function stats(id){const c=cfind(id),m=mem(id),S=D.stat;let atk=100+S.atkPerLv*(m.lv-1),def=S.defPerLv*(m.lv-1),hp=0,spd=0,crit=S.critBase;
- for(const sl of['w','a','x']){const x=m.eq[sl]&&eqById(m.eq[sl]);if(!x)continue;const s=istat(x);atk+=s.atk||0;def+=s.def||0;hp+=s.hp||0;spd+=s.spd||0;crit+=s.crit||0}
+function stats(id,ov){const c=cfind(id),m=mem(id),S=D.stat;let atk=100+S.atkPerLv*(m.lv-1),def=S.defPerLv*(m.lv-1),hp=0,spd=0,crit=S.critBase;
+ for(const sl of['w','a','b','x']){const eqm=ov||m.eq,x=eqm[sl]&&eqById(eqm[sl]);if(!x)continue;const s=istat(x);atk+=s.atk||0;def+=s.def||0;hp+=s.hp||0;spd+=s.spd||0;crit+=s.crit||0}
  crit=Math.min(S.critCap,crit);const hb=c.hp*(1+S.hpPerLv*(m.lv-1))+hp,dr=Math.min(S.drCap,def/(def+S.defK));
  return{lv:m.lv,atk:Math.round(atk),def:Math.round(def),dr,hp:Math.round(hb/(1-dr)),spd:+Math.min(c.spd*S.spdCap,c.spd*(1+spd)).toFixed(2),crit}}
 /* ---------- đơn vị chiến đấu từ nhân vật ---------- */
@@ -72,7 +72,8 @@ const css=document.createElement('style');css.textContent=`
 #rpgMenu{top:50%;transform:translate(-50%,-50%);width:min(320px,90vw);text-align:center}#rpgMenu .rb{display:block;width:100%;margin:6px 0}
 #rpgTurn{position:absolute;left:0;top:22px;right:0;padding:4px 8px;color:#cfc4ff;font:12px 'Segoe UI',Arial,sans-serif;display:flex;gap:5px;flex-wrap:wrap;align-items:center;pointer-events:none}
 #rpgTurn .tk{background:#0d0a33dd;box-shadow:0 0 0 2px #4535b0;padding:2px 6px}#rpgTurn .tk.a{box-shadow:0 0 0 2px #3a8ae8}#rpgTurn .tk.e{box-shadow:0 0 0 2px #e85a5a}#rpgTurn .tk.cur{background:#ffd24a;color:#150a2a;font-weight:700}
-#rpgAct{position:absolute;left:0;right:0;bottom:0;height:170px;background:#0d0a33f2;box-shadow:0 -3px 0 #4535b0;padding:6px 10px;color:#cfc4ff;font:12px 'Segoe UI',Arial,sans-serif;overflow:auto}#rpgAct .msg{color:#ffd24a;min-height:16px}#rpgAct .inf{margin:2px 0}`;
+#rpgAct{position:absolute;left:0;right:0;bottom:0;height:170px;background:#0d0a33f2;box-shadow:0 -3px 0 #4535b0;padding:6px 10px;color:#cfc4ff;font:12px 'Segoe UI',Arial,sans-serif;overflow:auto}#rpgAct .msg{color:#ffd24a;min-height:16px}#rpgAct .inf{margin:2px 0}.bcs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.bc{background:#0d0a33;box-shadow:0 0 0 2px #4535b0;padding:4px 6px;min-width:96px;font-size:11px;box-sizing:border-box}.bc.cur{box-shadow:0 0 0 2px #fff}.bc.full{box-shadow:0 0 0 2px #ffd24a,0 0 10px #ffd24a;animation:bcg .8s infinite alternate}.bc.ko{opacity:.35}.bb{height:5px;background:#1a1450;margin-top:2px}.bb i{display:block;height:100%}@keyframes bcg{to{box-shadow:0 0 0 2px #fff6a8,0 0 16px #ffd24a}}
+`;
 document.head.appendChild(css);
 function mkScreens(){if($e('rpgW'))return;
  const w=document.createElement('div');w.className='scr';w.id='rpgW';w.innerHTML='<canvas id="rpgCv"></canvas><div id="rpgHud"></div><div id="rpgZone"></div><div id="rpgTop"><canvas id="rpgMM"></canvas><div id="rpgQT"></div></div><div id="rpgPad"><span></span><button data-d="ArrowUp">▲</button><span></span><button data-d="ArrowLeft">◄</button><span></span><button data-d="ArrowRight">►</button><span></span><button data-d="ArrowDown">▼</button><span></span></div><div id="rpgAB"><button id="rpgMenuBtn">MENU</button><button id="rpgAct1">A</button></div><div id="rpgDlg"></div><div id="rpgMenu"></div>';
@@ -95,23 +96,25 @@ function hud(){const e=$e('rpgHud');if(!e||!R.party.length)return;
  const q=D.quests.filter(q=>R.q[q.id]&&R.q[q.id].a&&!R.q[q.id].claim);$e('rpgQT').innerHTML=q.length?'<b style="color:#ffd24a">Nhiệm vụ</b><br>'+q.map(x=>{const s=R.q[x.id];return`${s.done?'✔ ':'• '}${x.n} ${s.p}/${x.n_}`}).join('<br>'):'<small>Chưa nhận nhiệm vụ. Nói chuyện với NPC.</small>'}
 setInterval(()=>{const w=$e('rpgW');if(w&&w.classList.contains('on'))hud()},700);
 /* ---------- phần thưởng / kết quả trận ---------- */
+const dpsHTML=al=>{const mx=Math.max(1,...al.map(a=>a.dmg||0));return'<div class="pn"><h3>SÁT THƯƠNG GÂY RA</h3>'+al.slice().sort((a,b)=>(b.dmg||0)-(a.dmg||0)).map(a=>`<div class="it"><span style="min-width:110px">${cfind(a.id).n}</span><div class="bar" style="flex:1"><i style="width:${Math.round((a.dmg||0)/mx*100)}%;background:${TIER_C[tierI(a.id)]}"></i></div><b>${fmt(a.dmg||0)}</b>${a.heal?` <small style="color:#5adf6a">+${fmt(a.heal)} hồi</small>`:''}</div>`).join('')+'</div>'};
 function afterFight(r,ctx){const z=ctx.z;
  for(const a of r.allies){const m=mem(a.id),u=a;const hpMax=allyUnit(a.id).hpMax;m.hpF=Math.max(0,Math.min(1,a.hp/hpMax));m.mpF=Math.max(0,Math.min(1,a.mp/allyUnit(a.id).mpMax))}
  if(r.fled){RPGW.remove&&0;if(ctx.mob)ctx.mob.imm=4;save();backToWorld();toast('Đã chạy thoát!');return}
  if(!r.win){for(const id of R.party){const m=mem(id);m.hpF=.5;m.mpF=.5}const lost=Math.floor(R.gold*.1);R.gold-=lost;R.pos=null;save();
-  scr('rpgB',`<div class="pn"><h3 style="color:#ff7a7a">THẤT BẠI</h3><div>Đội đã gục. Bạn được đưa về điểm xuất phát với 50% HP/MP${lost?`, mất ${fmt(lost)} vàng`:''}.</div></div><div class="row"><button class="rb" data-a="respawn" data-z="${z.id}">VỀ ĐIỂM XUẤT PHÁT</button></div>`);return}
+  scr('rpgB',`<div class="pn"><h3 style="color:#ff7a7a">THẤT BẠI</h3><div>Đội đã gục. Bạn được đưa về điểm xuất phát với 50% HP/MP${lost?`, mất ${fmt(lost)} vàng`:''}.</div></div>${dpsHTML(r.allies)}<div class="row"><button class="rb" data-a="respawn" data-z="${z.id}">VỀ ĐIỂM XUẤT PHÁT</button></div>`);return}
  const out={exp:0,gold:0,items:{},lv:{}};let boss=false;
- for(const dd of r.dead){const d=D.enemies[dd.eid]||D.bosses[dd.eid];out.exp+=Math.round(d.exp*(1+.08*dd.lv));drop(d,out);R.kills++;qAdd('kill',dd.eid,1);
+ for(const dd of r.dead){(R.seen=R.seen||{})[dd.eid]=1;const d=D.enemies[dd.eid]||D.bosses[dd.eid];out.exp+=Math.round(d.exp*(1+.08*dd.lv));drop(d,out);R.kills++;qAdd('kill',dd.eid,1);
   if(dd.boss){boss=true;qAdd('boss',dd.eid,1);const zs=R.zone[z.id]||(R.zone[z.id]={open:1,clear:0});if(!zs.clear){zs.clear=1;for(const[i,n]of d.first){give(i,n);out.items[i]=(out.items[i]||0)+n}const nx=D.zones.find(q=>q.need===z.id);if(nx)R.zone[nx.id]=R.zone[nx.id]||{open:1,clear:0}}}}
  R.party.forEach(id=>{const up=addExp(id,out.exp);if(up.length)out.lv[id]=up});
  if(ctx.mob)RPGW.remove(ctx.mob);if(boss){const b=RPGW.m.objs.find(o=>o.t==='boss');b&&RPGW.remove(b)}
  save();
- scr('rpgB',`<div class="pn"><h3>${boss?'HẠ BOSS!':'CHIẾN THẮNG!'}</h3><div>+${out.exp} EXP (mỗi nhân vật) · <span class="gold">+${fmt(out.gold)} vàng</span></div>${Object.keys(out.items).length?'<div>Nhận: '+Object.entries(out.items).map(([i,n])=>iname(D.items[i])+' x'+n).join(', ')+'</div>':''}${Object.entries(out.lv).map(([id,l])=>`<div style="color:#5adf6a">${cfind(id).n} lên cấp ${l[l.length-1]}!</div>`).join('')}</div>${boss?'<div class="pn"><b>Cổng sang vùng tiếp theo đã mở khóa!</b></div>':''}<div class="row"><button class="rb" data-a="resume">TIẾP TỤC KHÁM PHÁ</button></div>`)}
+ scr('rpgB',`<div class="pn"><h3>${boss?'HẠ BOSS!':'CHIẾN THẮNG!'}</h3><div>+${out.exp} EXP (mỗi nhân vật) · <span class="gold">+${fmt(out.gold)} vàng</span></div>${Object.keys(out.items).length?'<div>Nhận: '+Object.entries(out.items).map(([i,n])=>iname(D.items[i])+' x'+n).join(', ')+'</div>':''}${Object.entries(out.lv).map(([id,l])=>`<div style="color:#5adf6a">${cfind(id).n} lên cấp ${l[l.length-1]}!</div>`).join('')}</div>${boss?'<div class="pn"><b>Cổng sang vùng tiếp theo đã mở khóa!</b></div>':''}${dpsHTML(r.allies)}<div class="row"><button class="rb" data-a="resume">TIẾP TỤC KHÁM PHÁ</button></div>`)}
 function toast2(t){const e=$e('rpgZone');if(!e)return;e.textContent=t;e.style.opacity=1;setTimeout(()=>{e.style.opacity=0},2200)}
 const toast=t=>toast2(t);
 function startFight(group,lv,ctx){closeDlg();const z=ctx.z,boss=!!ctx.boss;mkScreens();
  let en=group.map(id=>enemyDef(id,lv));if(boss){const b=en[0];en=[b,...(b.minion?[enemyDef(b.minion,Math.max(1,lv-4)),enemyDef(b.minion,Math.max(1,lv-4))].map(e=>({...e,isMinion:1})):[])]}
- RPGB.start({allies:R.party.map(allyUnit),enemies:en,theme:z.theme,name:`${z.n} — ${boss?'BOSS '+en[0].name:'Gặp quái'}`,noflee:boss,onEnd:r=>afterFight(r,ctx)})}
+ const ex=Math.max(0,R.party.length-3);if(ex){if(boss)en[0]={...en[0],hp:Math.round(en[0].hp*(1+.25*ex)),atk:Math.round(en[0].atk*(1+.08*ex))};else for(let i=0;i<ex&&en.length<6;i++)en.push({...en[i%en.length]})}
+ RPGB.start({canSkip:!boss&&group.every(id=>R.seen&&R.seen[id]),allies:R.party.map(allyUnit),formation:R.form,onForm:f=>{R.form=f;save()},enemies:en,theme:z.theme,name:`${z.n} — ${boss?'BOSS '+en[0].name:'Gặp quái'}`,noflee:boss,onEnd:r=>afterFight(r,ctx)})}
 /* ---------- móc nối bản đồ ---------- */
 const H={
  enter(z){hud();toast2(`${z.n}  (Lv.${z.lv[0]}–${z.lv[1]})`);RPGW.leader=R.party[0];R.pos={zone:z.id,x:RPGW.p.x,y:RPGW.p.y};save()},
@@ -120,7 +123,7 @@ const H={
  mob(o){const z=RPGW.z;startFight(o.grp,o.lv,{z,mob:o})},
  boss(o){const z=RPGW.z,b=D.bosses[z.boss];dlg('Hang ổ '+b.n,`Khí tức mạnh mẽ tỏa ra từ phía trước... Khiêu chiến <b>${b.n}</b> (Lv.${z.lv[1]})? Boss có đòn cảnh báo ô đỏ — hãy né hoặc đổi chỗ đồng đội.`,[{t:'Khiêu chiến',f:()=>startFight([z.boss],z.lv[1],{z,boss:1})},{t:'Chưa sẵn sàng',f:()=>RPGW.resume()}])},
  chest(o){if(R.opened[o.id]){dlg('Rương','Rương đã trống.',[{t:'Đóng',f:endTalk}]);return}R.opened[o.id]=1;o.open=1;const z=RPGW.z,g=rnd(20,50)*Math.max(1,Math.round(z.lv[0]/3+1));addG(g);const got=[`${fmt(g)} vàng`];
-  const roll=Math.random();let it=roll<.5?'potion':roll<.7?'stone':roll<.82?'m_core':roll<.9?'ticket':pick(['w_rust','a_leather','x_ring','w_soul','a_forest']);give(it,1);got.push(D.items[it].n);save();dlg('Rương','Bạn nhận được: '+got.join(', ')+'.',[{t:'Đóng',f:endTalk}])},
+  const roll=Math.random();let it=roll<.5?'potion':roll<.7?'stone':roll<.82?'m_core':roll<.9?'ticket':pick(['w_rust','a_leather','x_ring','w_soul','a_forest','b_cloth']);give(it,1);got.push(D.items[it].n);save();dlg('Rương','Bạn nhận được: '+got.join(', ')+'.',[{t:'Đóng',f:endTalk}])},
  gate(g){const z=RPGW.z;if(g.back){const pz=g.to;R.zone[pz]=R.zone[pz]||{open:1,clear:1};save();enterZone(pz,'end');return}
   const nz=zone(g.to);if(!R.zone[z.id].clear){dlg('Cổng dịch chuyển','Cổng bị phong ấn. Hãy đánh bại '+D.bosses[z.boss].n+' trước.',[{t:'Đóng',f:()=>{RPGW.respawnStep&&0;backStep()}}]);return}
   if(!zoneOpen(nz)){dlg('Cổng dịch chuyển','Sức mạnh chưa đủ. '+zoneWhy(nz)+'.',[{t:'Đóng',f:()=>backStep()}]);return}
@@ -152,19 +155,17 @@ function worldMenu(){const m=$e('rpgMenu');m.style.display='block';
   if(k==='pot'){if(R.st.potion>0){R.st.potion--;R.party.forEach(id=>{const q=mem(id);q.hpF=Math.min(1,q.hpF+.4);q.mpF=Math.min(1,(q.mpF==null?1:q.mpF)+.4)});save();hud();worldMenu()}return}
   m.style.display='none';R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y}:R.pos;save();
   if(k==='hub'){RPGW.stop();R.fromWorld=false;show('title');return}
-  RPGW.stop();R.fromWorld=true;({team,char:charUI,quest:questUI,gacha:gachaUI})[k]()})}
+  RPGW.stop();R.fromWorld=true;({team,char:charOpen,quest:questUI,gacha:gachaUI})[k]()})}
 /* ---------- màn hình RPG ---------- */
 const lvName=id=>`${cfind(id).n} Lv.${mem(id).lv}`;
 function home(){if(!R.own.length){startUI();return}const p=R.party;
  scr('rpg0',`<h2>RPG MODE</h2><div class="pn"><div class="gold">Vàng: ${fmt(R.gold)} · Vé: ${R.st.ticket||0} · Thuốc: ${R.st.potion||0} · Đá nâng cấp: ${R.st.stone||0} · Quái đã hạ: ${R.kills}</div>
- <div class="row" style="margin-top:8px">${p.length?p.map((id,i)=>`<div class="cd">${portrait(id)}<br>${cfind(id).n}<br><small>${D.classes[D.charClass[id]||'fighter'].n} · Lv.${mem(id).lv}</small></div>`).join(''):'<div>Chưa có đội hình. Chọn tối đa 3 nhân vật.</div>'}</div></div>
+ <div class="row" style="margin-top:8px">${p.length?p.map((id,i)=>`<div class="cd">${portrait(id)}<br>${cfind(id).n}<br><small>${D.classes[D.charClass[id]||'fighter'].n} · Lv.${mem(id).lv}</small></div>`).join(''):'<div>Chưa có đội hình. Chọn tối đa 5 nhân vật.</div>'}</div></div>
  <div class="row"><button class="rb" data-a="go" style="box-shadow:0 0 0 3px #5aff8a">${R.pos?'TIẾP TỤC KHÁM PHÁ':'BẮT ĐẦU KHÁM PHÁ'}</button><button class="rb" data-a="map">BẢN ĐỒ THẾ GIỚI</button><button class="rb" data-a="team">ĐỘI HÌNH</button><button class="rb" data-a="char">NHÂN VẬT & TÚI ĐỒ</button><button class="rb" data-a="quest">NHIỆM VỤ</button><button class="rb" data-a="gacha" style="box-shadow:0 0 0 3px #ffd24a">GACHA</button><button class="rb" data-a="hub">&lt; VỀ HUB</button></div>
  <small style="text-align:center">Khám phá bản đồ nhìn từ trên xuống, chạm quái để vào trận bàn cờ theo lượt. Tiến trình RPG lưu riêng, không ảnh hưởng chế độ đối kháng.</small>`)}
-let tsel=[];
-function team(){tsel=R.party.slice();teamUI()}
-function teamUI(){scr('rpgT',`<h2>CHỌN ĐỘI HÌNH (TỐI ĐA 3)</h2><small style="text-align:center">Sở hữu ${R.own.length}/${roster().length} nhân vật — quay Gacha để có thêm. Mỗi người có lớp và kỹ năng riêng cho trận bàn cờ.</small>
- <div class="row">${roster().filter(c=>R.own.includes(c.id)).map(c=>{const i=tsel.indexOf(c.id);return`<div class="cd ${i>=0?'on':''}" data-a="tp" data-id="${c.id}">${portrait(c.id)}<br>${c.n}<br><small>${D.classes[D.charClass[c.id]||'fighter'].n} · Lv.${(R.mem[c.id]||{lv:1}).lv}${i>=0?' · #'+(i+1):''}</small></div>`}).join('')}</div>
- <div class="row"><button class="rb" data-a="tok" ${tsel.length?'':'disabled'}>XÁC NHẬN</button><button class="rb" data-a="back">HỦY</button></div>`)}
+const TIER_C={N:'#94A3B8',R:'#3B82F6',SR:'#A855F7',SSR:'#FACC15',UR:'#F43F5E'},tierI=id=>tierOf(id)||'N';
+const UI=()=>window.RPG_UI,wait=()=>toast('Đang tải giao diện, thử lại sau giây lát…');
+const team=()=>UI()?UI().team():wait(),teamUI=()=>UI()?UI().teamUI():wait(),charUI=()=>UI()?UI().charUI():wait(),charOpen=()=>UI()?UI().charOpen():wait();
 function map(){if(!R.party.length){team();return}
  if(window.CW_MAP_OK){
   const PIN={forest:[32.2,68.3],ruins:[65.9,51],ice:[38.1,14.4],tower:[79.6,12.1]};
@@ -175,18 +176,6 @@ function map(){if(!R.party.length){team();return}
  scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="row">${D.zones.map(z=>{const o=!z.need||zoneOpen(z),zs=R.zone[z.id]||{},b=D.bosses[z.boss];
   return`<div class="pn z"><h3>${z.n}</h3><div>Cấp đề xuất: ${z.lv[0]}–${z.lv[1]}</div><small>${z.desc}</small><div>Boss: <b>${b.n}</b></div><div>Thưởng: ${z.reward}</div><div>${zs.clear?'<span style="color:#5adf6a">ĐÃ HẠ BOSS</span>':o?'<span style="color:#ffd24a">ĐÃ MỞ</span>':'<span style="color:#ff7a7a">KHÓA</span> — '+zoneWhy(z)}</div>
   <button class="rb" data-a="enter" data-z="${z.id}" ${o?'':'disabled'}>ĐI TỚI</button></div>`}).join('')}</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
-let cmem=null;
-function charUI(){if(!R.party.length){team();return}if(!cmem||!R.party.includes(cmem))cmem=R.party[0];
- const id=cmem,m=mem(id),s=stats(id),need=D.expNeed(m.lv),c=cfind(id),cl=D.classes[D.charClass[id]||'fighter'],slotName={w:'Vũ khí',a:'Giáp',x:'Phụ kiện'},kit=kitFor(id);
- const eqHTML=['w','a','x'].map(sl=>{const x=m.eq[sl]&&eqById(m.eq[sl]);return`<div class="it"><span>${slotName[sl]}: ${x?iname(D.items[x.id],x.up):'<small>trống</small>'}</span>${x?`<button class="rb" data-a="unq" data-sl="${sl}">THÁO</button>`:''}</div>`}).join('');
- const inv=R.eq.filter(x=>!Object.values(m.eq).includes(x.u)).map(x=>{const it=D.items[x.id],st=istat(x);return`<div class="it"><span>${iname(it,x.up)} <small>[${slotName[it.t]}] ${Object.entries(st).map(([k,v])=>k+' '+(k==='crit'||k==='spd'?'+'+Math.round(v*100)+'%':'+'+Math.round(v))).join(', ')}</small></span><span><button class="rb" data-a="eq" data-u="${x.u}">TRANG BỊ</button><button class="rb" data-a="upg" data-u="${x.u}" ${(R.st.stone>0&&(x.up||0)<5&&R.gold>=it.val)?'':'disabled'}>+1</button><button class="rb" data-a="sell" data-u="${x.u}">BÁN ${Math.round(it.val/2)}</button></span></div>`}).join('')||'<small>Túi trống</small>';
- const mats=Object.entries(R.mat).filter(([k,v])=>v>0).map(([k,v])=>`<div class="it"><span>${iname(D.items[k])} x${v}</span><button class="rb" data-a="sellm" data-id="${k}">BÁN HẾT ${Math.round(D.items[k].val/2*v)}</button></div>`).join('')||'<small>Không có nguyên liệu</small>';
- scr('rpgC',`<h2>NHÂN VẬT & TÚI ĐỒ</h2><div class="row">${R.party.map(i=>`<button class="rb" data-a="cm" data-id="${i}" ${i===id?'style="box-shadow:0 0 0 3px #ffd24a"':''}>${cfind(i).n}</button>`).join('')}</div>
- <div class="row"><div class="pn"><h3>${c.n}</h3><div>${cl.n} · Cấp ${m.lv} / ${D.maxLv}${m.lv>=D.maxLv?' (tối đa)':` · EXP ${m.exp}/${need}`}</div><div class="bar"><i style="width:${m.lv>=D.maxLv?100:Math.min(100,m.exp/need*100)}%"></i></div>
- <div class="it"><span>HP</span><b>${Math.round(s.hp*.5*cl.hp)}</b></div><div class="it"><span>MP</span><b>${cl.mp+2*(m.lv-1)}</b></div><div class="it"><span>ATK</span><b>${Math.round(s.atk*.5*cl.a)}</b></div><div class="it"><span>DEF</span><b>${Math.round(s.def*.8)}</b></div><div class="it"><span>SPD</span><b>${s.spd}</b></div><div class="it"><span>CRIT</span><b>${Math.round(s.crit*100)}%</b></div>
- <h3 style="margin-top:8px">Kỹ năng</h3>${kit.map(a=>`<div class="it"><span><b>${a.name}</b> <small>${a.t==='heal'?'hồi':a.t==='guard'?'đỡ':a.t==='buff'?'buff':'tầm '+(a.rng||0)+(a.area?' · vùng':'')+' · x'+a.m}</small></span><small>${a.mp?a.mp+' MP':a.en?'Tuyệt kỹ (NL 100)':'miễn phí'}</small></div>`).join('')}
- <h3 style="margin-top:8px">Trang bị</h3>${eqHTML}</div>
- <div class="pn"><h3>Túi đồ</h3><div class="gold">Vàng ${fmt(R.gold)} · Thuốc ${R.st.potion||0} · Đá ${R.st.stone||0} · Vé ${R.st.ticket||0}</div>${inv}<h3 style="margin-top:8px">Nguyên liệu</h3>${mats}</div></div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 function questUI(){scr('rpgQ',`<h2>NHIỆM VỤ</h2><div class="pn">${D.quests.map(q=>{const s=R.q[q.id]||{a:0,p:0,done:0,claim:0},st=s.claim?'<small>ĐÃ NHẬN</small>':s.done?'<span style="color:#5adf6a">XONG — trả cho NPC</span>':s.a?'<small>Đang làm</small>':'<small>Chưa nhận</small>';
   return`<div class="it"><span><b>${q.n}</b>${q.daily?' <small>(ngày)</small>':q.side?' <small>(phụ)</small>':' <small>(chính)</small>'} — ${q.d}<br><small>Khu: ${q.z==='*'?'mọi nơi':zone(q.z).n} · Tiến độ ${s.p}/${q.n_} · Thưởng ${fmt(q.rw.gold)} vàng${q.rw.items.map(([i,n])=>', '+D.items[i].n+' x'+n).join('')}</small></span>${st}</div>`}).join('')}</div><small style="text-align:center">Nhận và trả nhiệm vụ bằng cách nói chuyện với NPC ở điểm xuất phát mỗi khu vực.</small><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 function startUI(){scr('rpgS',`<h2>CHỌN NHÂN VẬT KHỞI ĐẦU</h2><small style="text-align:center">Chọn 1 trong 5 nhân vật của Link Click. Các nhân vật khác nhận qua Gacha. Tặng kèm 3 Vé Triệu Hồi.</small>
@@ -210,24 +199,18 @@ function gachaUI(res){const G=GG();
  <div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 /* ---------- điều khiển UI ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.closest('#rpg0,#rpgT,#rpgM,#rpgC,#rpgQ,#rpgB,#rpgS,#rpgG'))return;const a=b.dataset.a;if(b.disabled)return;sfx(520,.05,'square',.05);
- if(a==='back')bk();else if(a==='hub'){save();RPGW.stop();show('title')}else if(a==='map')map();else if(a==='team')team();else if(a==='char')charUI();else if(a==='quest')questUI();else if(a==='gacha')gachaUI();
+ if(a==='back')bk();else if(a==='hub'){save();RPGW.stop();show('title')}else if(a==='map')map();else if(a==='team')team();else if(a==='char')charOpen();else if(a==='quest')questUI();else if(a==='gacha')gachaUI();
  else if(a==='go'){if(!R.party.length){team();return}const z=R.pos&&zone(R.pos.zone)&&zoneOpen(zone(R.pos.zone))?R.pos.zone:'forest';enterZone(z,R.pos)}
  else if(a==='enter'){R.pos=null;enterZone(b.dataset.z,null)}
- else if(a==='tp'){const i=tsel.indexOf(b.dataset.id);if(i>=0)tsel.splice(i,1);else if(tsel.length<3)tsel.push(b.dataset.id);teamUI()}
- else if(a==='tok'){R.party=tsel.slice();R.party.forEach(mem);save();bk()}
  else if(a==='sp'){const id=b.dataset.id;R.own=[id];R.party=[id];mem(id);R.st.ticket=(R.st.ticket||0)+3;save();home()}
- else if(a==='cm'){cmem=b.dataset.id;charUI()}
- else if(a==='eq'){const x=eqById(+b.dataset.u),sl=D.items[x.id].t;mem(cmem).eq[sl]=x.u;save();charUI()}
- else if(a==='unq'){mem(cmem).eq[b.dataset.sl]=null;save();charUI()}
- else if(a==='upg'){const x=eqById(+b.dataset.u),it=D.items[x.id];if(R.st.stone>0&&(x.up||0)<5&&R.gold>=it.val){R.st.stone--;R.gold-=it.val;x.up=(x.up||0)+1;save()}charUI()}
- else if(a==='sell'){const u=+b.dataset.u,x=eqById(u);if(x){R.eq=R.eq.filter(y=>y.u!==u);addG(Math.round(D.items[x.id].val/2));save()}charUI()}
- else if(a==='sellm'){const i=b.dataset.id;addG(Math.round(D.items[i].val/2*(R.mat[i]||0)));R.mat[i]=0;save();charUI()}
  else if(a==='buy'){const n=+b.dataset.n,P=GT.ticketPrice,cost=n===1?P:Math.round(P*n*(1-GT.tenOff));if(R.gold>=cost){R.gold-=cost;R.st.ticket=(R.st.ticket||0)+n;save()}gachaUI()}
  else if(a==='pull'){const r=pull(+b.dataset.n);if(!r){gachaUI();return}GG().play(r,{name:id=>(cfind(id)||{n:id}).n,done:()=>gachaUI(r)})}
  else if(a==='resume'){backToWorld()}
  else if(a==='respawn'){enterZone(b.dataset.z,null)}});
 /* ---------- vào từ Hub + nạp lại sau cheat ---------- */
-window.rpgOpen=function(){mkScreens();R=RPG_SAVE.load();R.fromWorld=false;ensureDaily();RPGW.stop();RPGB.stop();home()};
+window.rpgOpen=function(){mkScreens();loadR();R.fromWorld=false;ensureDaily();RPGW.stop();RPGB.stop();home()};
 const SCRF={rpg0:()=>home(),rpgT:()=>teamUI(),rpgM:()=>map(),rpgC:()=>charUI(),rpgQ:()=>questUI(),rpgG:()=>gachaUI(),rpgS:()=>startUI()};
-window.rpgReload=function(){const fb=R.fromWorld;R=RPG_SAVE.load();R.fromWorld=fb;const e=document.querySelector('.scr.on');if(e&&SCRF[e.id])SCRF[e.id]();else hud()};
+window.rpgReload=function(){const fb=R.fromWorld;loadR();R.fromWorld=fb;const e=document.querySelector('.scr.on');if(e&&SCRF[e.id])SCRF[e.id]();else hud()};
+window.RPG_CTX={D,GT,R,mem,stats,cfind,roster,kitFor,tierOf,portrait,scr,iname,rar,fmt,eqById,istat,save,addG,bk};
+if(typeof RPG_UI==='undefined'){const u='js/rpg/rpg-ui-genshin.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 })();
