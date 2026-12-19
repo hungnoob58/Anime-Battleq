@@ -93,6 +93,15 @@
   art.onerror = () => console.warn('[ChaosWars] chưa có ' + BASE + 'hub-bg.webp — giữ Hub cũ');
   art.src = BASE + 'hub-bg.webp';
 
+
+  /* ---------- 3b. Ảnh phụ cho các màn RPG ---------- */
+  const mapArt = new Image();
+  mapArt.onload = () => { window.CW_MAP_OK = true; };
+  mapArt.src = BASE + 'world-map.webp';
+  const forest = new Image();
+  forest.onload = () => { try { HS.c2 = null; } catch (e) {} };   // ngừng vẽ nền thành phố cũ (#sbg) khi đã có nền rừng
+  forest.src = BASE + 'forest-bg.webp';
+
   /* ---------- 4. Màn logo mở đầu (sau video intro) ---------- */
   const origLogoRun = window.logoRun;
   window.logoRun = function (done) {

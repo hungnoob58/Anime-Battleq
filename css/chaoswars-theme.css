@@ -1,0 +1,85 @@
+/* Anime Battle: ChaosWars — THEME rừng xanh + viền vàng cho mọi màn phụ & RPG.
+   Đặt SAU <style> trong index.html; selector có tiền tố "body" để thắng CSS do rpg-mode.js chèn lúc chạy. */
+:root{--bg:#0d1f17;--ink:#f3ecd2;--pri:#d6a93a;--acc:#ffe27a;--pan:#10372a;
+  --cw-gold:#d6a93a;--cw-gold2:#ffe27a;--cw-deep:#04140d;--cw-g1:#2f8a60;--cw-g2:#1a5a3d;--cw-panel:rgba(10,42,31,.93);
+  --cw-serif:Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif}
+body{color:var(--ink)}
+body #sbg{display:none!important}
+body .scr:not(#title):not(#rpgW):not(#rpgBT):not(#intro):not(#logo){
+  background:linear-gradient(rgba(4,18,12,.52),rgba(4,18,12,.70)),url(../assets/chaoswars/forest-bg.webp) center/cover no-repeat,#0d1f17}
+
+/* ---- tiêu đề ---- */
+body h2,body .rw h2{font-family:var(--cw-serif);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#f7dd8c;
+  background:linear-gradient(#1f6247,#0f3a2a);border:3px solid var(--cw-gold);border-radius:10px;padding:.32em 1.6em;
+  text-shadow:0 2px 0 #1a0f02,0 0 12px rgba(255,214,90,.35);
+  box-shadow:inset 0 0 0 2px #0a251b,0 4px 0 var(--cw-deep),0 8px 18px rgba(0,0,0,.45);align-self:center}
+body h2::after{display:none!important}
+body .rw h2{font-size:clamp(14px,2.3vw,24px)}
+body .rw h3{font-family:var(--cw-serif);color:var(--cw-gold2);letter-spacing:.04em;padding-bottom:3px;border-bottom:1px solid rgba(214,169,58,.45);text-shadow:1px 1px 0 var(--cw-deep)}
+body h1{color:#f7dd8c;text-shadow:0 3px 0 #1a0f02,0 0 18px rgba(255,214,90,.4);font-family:var(--cw-serif)}
+
+/* ---- nút ---- */
+body .btn,body .rb{font-family:var(--cw-serif);font-weight:700;letter-spacing:.04em;color:#f6e7ad;text-shadow:0 1px 0 var(--cw-deep);
+  background:linear-gradient(var(--cw-g1),var(--cw-g2));border:2px solid var(--cw-gold);border-radius:8px;
+  box-shadow:inset 0 0 0 2px #0e3a28,0 3px 0 var(--cw-deep);transition:background .12s,transform .08s,box-shadow .12s}
+body .btn:hover,body .btn:active,body .btn:focus-visible,body .rb:hover,body .rb:focus-visible{
+  background:linear-gradient(#f3c862,#b9801f);color:#3a2207;text-shadow:none;transform:translateY(-1px);
+  box-shadow:inset 0 0 0 2px #fff3b0,0 0 16px rgba(255,214,90,.6),0 3px 0 var(--cw-deep)}
+body .btn[disabled],body .rb[disabled],body .btn.off{opacity:.42;filter:grayscale(.6);transform:none;cursor:default}
+body .btn.on,body .btn.sel{background:linear-gradient(#f3c862,#b9801f);color:#3a2207}
+
+/* ---- panel / thẻ ---- */
+body .pnl,body .rw .pn{background:var(--cw-panel);border:3px solid #c99a3a;border-radius:10px;color:#eadfb8;
+  box-shadow:inset 0 0 0 2px #072017,inset 0 0 0 4px rgba(214,169,58,.32),0 6px 18px rgba(0,0,0,.5)}
+body .card,body .rw .cd,body .pc{background:linear-gradient(#134a36,#0c2f22);border:3px solid #c99a3a;border-radius:10px;color:var(--ink);
+  box-shadow:inset 0 0 0 2px #072017,0 4px 0 var(--cw-deep)}
+body .card:hover,body .rw .cd:hover,body .pc:hover,body .rw .cd.on,body .pc.on,body .card.on{border-color:var(--cw-gold2);
+  box-shadow:inset 0 0 0 2px #072017,0 0 18px rgba(255,226,122,.65),0 4px 0 var(--cw-deep)}
+body .rw .cd img{border-radius:6px;background:#0c2f22}
+body .rw{color:#eadfb8}
+body .rw .it{border-bottom:1px dashed rgba(214,169,58,.35)}
+body .rw .gold,body .gold{color:var(--cw-gold2)}
+body .rw .bar{background:#06201a;box-shadow:0 0 0 2px #c99a3a;border-radius:3px}
+body .rw .row{gap:12px}
+
+/* ---- tier list / nhật ký / bách khoa / thiết lập ---- */
+body .tr,body .ti,body .lge,body #lgr,body #simp{background:rgba(8,36,26,.9);border-color:#c99a3a;color:var(--ink)}
+body input[type=range],body input[type=checkbox]{accent-color:#d6a93a}
+body select,body input[type=text]{background:#0c2f22;color:var(--ink);border:2px solid #c99a3a;border-radius:6px}
+body #pvc{background:linear-gradient(#0d2e22,#18553b)}
+body #pvn{color:var(--cw-gold2)}
+
+/* ---- RPG: HUD trên bản đồ, hội thoại, menu, trận đánh ---- */
+body #rpgHud,body #rpgQT,body #rpgZone,body #rpgDlg,body #rpgMenu,body #rpgAct,body #rpgTurn .tk{background:rgba(10,42,31,.92);color:#eadfb8;
+  box-shadow:0 0 0 2px #c99a3a,3px 3px 0 2px var(--cw-deep);border-radius:6px}
+body #rpgZone,body #rpgDlg b,body #rpgAct .msg{color:var(--cw-gold2)}
+body #rpgDlg,body #rpgMenu{box-shadow:0 0 0 3px var(--cw-gold),5px 5px 0 3px var(--cw-deep);border-radius:10px;font-family:var(--cw-serif)}
+body #rpgMM{box-shadow:0 0 0 2px #c99a3a;border-radius:4px}
+body #rpgAct{box-shadow:0 -3px 0 #c99a3a;border-radius:0}
+body #rpgTurn .tk.cur{background:var(--cw-gold2);color:#1a0f02}
+body #rpgPad button{background:rgba(10,42,31,.85);box-shadow:0 0 0 2px #c99a3a;border-radius:8px}
+body #rpgAB button{background:linear-gradient(#f3c862,#b9801f);color:#3a2207;box-shadow:0 0 0 3px #fff3b0}
+body #rpgAB #rpgMenuBtn{background:linear-gradient(var(--cw-g1),var(--cw-g2));color:#f6e7ad;box-shadow:0 0 0 3px var(--cw-gold)}
+
+/* ---- Bản đồ thế giới (ảnh đảo + pin động) ---- */
+body .rw .wmap{position:relative;width:min(100%,calc((100vh - 190px)*2.2));aspect-ratio:1272/578;margin:0 auto;
+  background:url(../assets/chaoswars/world-map.webp) center/100% 100% no-repeat,#17506e;border:4px solid var(--cw-gold);border-radius:12px;
+  box-shadow:inset 0 0 0 3px #0a251b,0 8px 22px rgba(0,0,0,.55);overflow:hidden}
+body .wpin{position:absolute;transform:translate(-50%,-50%);width:22%;min-width:150px;padding:6px 8px 8px;text-align:center;
+  background:linear-gradient(#154d38,#0b2c20);border:2px solid var(--cw-gold);border-radius:10px;
+  box-shadow:inset 0 0 0 2px #072017,0 4px 0 var(--cw-deep),0 6px 14px rgba(0,0,0,.5);font-family:var(--cw-serif);color:#f3ecd2}
+body .wpin .wn{display:block;font-weight:700;font-size:clamp(10px,1.35vw,16px);color:#f7dd8c;text-shadow:1px 1px 0 var(--cw-deep)}
+body .wpin .wn::before{content:'';display:inline-block;width:.8em;height:1em;margin-right:.35em;vertical-align:-.12em;border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg) scale(.85);background:#d6a93a;box-shadow:inset 0 0 0 .22em #3a2a0a}
+body .wpin .wl{display:block;font-size:clamp(8px,1vw,12px);opacity:.85}
+body .wpin .ws{display:inline-block;margin:4px 0 2px;padding:1px 8px;font-size:clamp(8px,1vw,12px);font-weight:700;border-radius:5px;background:#0a251b}
+body .wpin .ws.lock{color:#ff9b9b}body .wpin .ws.open{color:#6dff9a;box-shadow:0 0 0 1px #6dff9a}body .wpin .ws.clr{color:#ffe27a;box-shadow:0 0 0 1px #ffe27a}
+body .wpin .rb{display:block;margin:3px auto 0;padding:3px 14px;font-size:clamp(8px,1vw,12px)}
+body .wpin.locked{filter:saturate(.7)}
+body .rw .wdesc{text-align:center;font-size:12px;opacity:.8}
+
+/* ---- vá: .row của màn Settings (viền tím gạch) làm hỏng .row của RPG; chỉnh cỡ chữ RPG ---- */
+body .rw .row{border:0;padding:0;font-size:13px}
+body .scr:not(#rpgW):not(#rpgBT) .row{border-bottom-color:rgba(214,169,58,.35)}
+body .rw{font-size:13px}
+body .rw .pn>div:not(.it):not(.bar):not(.row){font-size:13px}

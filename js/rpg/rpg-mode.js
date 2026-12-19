@@ -166,6 +166,12 @@ function teamUI(){scr('rpgT',`<h2>CHỌN ĐỘI HÌNH (TỐI ĐA 3)</h2><small s
  <div class="row">${roster().filter(c=>R.own.includes(c.id)).map(c=>{const i=tsel.indexOf(c.id);return`<div class="cd ${i>=0?'on':''}" data-a="tp" data-id="${c.id}">${portrait(c.id)}<br>${c.n}<br><small>${D.classes[D.charClass[c.id]||'fighter'].n} · Lv.${(R.mem[c.id]||{lv:1}).lv}${i>=0?' · #'+(i+1):''}</small></div>`}).join('')}</div>
  <div class="row"><button class="rb" data-a="tok" ${tsel.length?'':'disabled'}>XÁC NHẬN</button><button class="rb" data-a="back">HỦY</button></div>`)}
 function map(){if(!R.party.length){team();return}
+ if(window.CW_MAP_OK){
+  const PIN={forest:[32.2,68.3],ruins:[65.9,51],ice:[38.1,14.4],tower:[79.6,12.1]};
+  scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="wmap">${D.zones.map(z=>{const o=!z.need||zoneOpen(z),zs=R.zone[z.id]||{},b=D.bosses[z.boss],p=PIN[z.id]||[50,50];
+   return`<div class="wpin ${o?'':'locked'}" style="left:${p[0]}%;top:${p[1]}%" title="${o?'Boss: '+b.n:zoneWhy(z)}"><span class="wn">${z.n}</span><span class="wl">Lv ${z.lv[0]}–${z.lv[1]} · Boss: ${b.n}</span>
+   ${zs.clear?'<span class="ws clr">ĐÃ HẠ BOSS</span>':o?'<span class="ws open">ĐÃ MỞ</span>':'<span class="ws lock">&#128274; KHÓA</span>'}<button class="rb" data-a="enter" data-z="${z.id}" ${o?'':'disabled'}>ĐI TỚI</button></div>`}).join('')}</div>
+  <div class="wdesc">Khu khóa cần hạ boss khu trước và đạt cấp đề xuất — di chuột vào bảng khu để xem điều kiện.</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`);return}
  scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="row">${D.zones.map(z=>{const o=!z.need||zoneOpen(z),zs=R.zone[z.id]||{},b=D.bosses[z.boss];
   return`<div class="pn z"><h3>${z.n}</h3><div>Cấp đề xuất: ${z.lv[0]}–${z.lv[1]}</div><small>${z.desc}</small><div>Boss: <b>${b.n}</b></div><div>Thưởng: ${z.reward}</div><div>${zs.clear?'<span style="color:#5adf6a">ĐÃ HẠ BOSS</span>':o?'<span style="color:#ffd24a">ĐÃ MỞ</span>':'<span style="color:#ff7a7a">KHÓA</span> — '+zoneWhy(z)}</div>
   <button class="rb" data-a="enter" data-z="${z.id}" ${o?'':'disabled'}>ĐI TỚI</button></div>`}).join('')}</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
