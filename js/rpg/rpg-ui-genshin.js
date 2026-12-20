@@ -66,7 +66,7 @@ function charUI(){if(!R.party.length){team();return}if(!cmem||!R.party.includes(
  else{
   const tabs=[['stat','CHỈ SỐ'],['skill','KỸ NĂNG'],['bag','TÚI ĐỒ']].map(([k,l])=>`<button class="rb gs-chip${ctab===k?' on':''}" data-a="ct" data-t="${k}">${l}</button>`).join('');
   let body;
-  if(ctab==='skill')body=kit.map(a=>`<div class="it"><span><b>${a.name}</b> <small>${a.t==='heal'?'hồi':a.t==='guard'?'đỡ':a.t==='buff'?'buff':'tầm '+(a.rng||0)+(a.area?' · vùng':'')+' · x'+a.m}</small></span><small>${a.mp?a.mp+' MP':a.en?'Tuyệt kỹ (NL 100)':'miễn phí'}</small></div>`).join('');
+  if(ctab==='skill')body=kit.map(a=>`<div class="it"><span><b>${a.name}</b> <small>${a.t==='heal'?'hồi':a.t==='guard'?'đỡ':a.t==='buff'?'buff':'tầm '+(a.rng||0)+(a.area?' · vùng':'')+' · x'+a.m+(a.hits>1?'×'+a.hits:'')+(a.fx?' · '+({slow:'làm chậm',mark:'đánh dấu',ctl:'khống chế',lock:'khóa chân'})[a.fx]:'')}</small></span><small>${a.mp?a.mp+' MP':a.en?'Tuyệt kỹ (NL 100)':'miễn phí'}</small></div>`).join('');
   else if(ctab==='bag'){const mats=Object.entries(R.mat).filter(([k,v])=>v>0).map(([k,v])=>`<div class="it"><span>${iname(D.items[k])} x${v}</span><button class="rb" data-a="sellm" data-id="${k}">BÁN HẾT ${Math.round(D.items[k].val/2*v)}</button></div>`).join('')||'<small>Không có nguyên liệu</small>';
    body=`<div class="gold">Vàng ${fmt(R.gold)} · Thuốc ${R.st.potion||0} · Đá ${R.st.stone||0} · Vé ${R.st.ticket||0}</div><h3>Nguyên liệu</h3>${mats}<small>Muốn đổi trang bị: bấm ô Vũ khí / Giáp / Phụ kiện ở bên trái.</small>`}
   else body=`<div class="gs-st gs-st2">${STAT_ROWS.map(([k,l])=>`<span>${l}<b>${sh[k]}</b></span>`).join('')}</div><small>Bấm vào một ô trang bị để xem danh sách và so sánh chỉ số.</small>`;

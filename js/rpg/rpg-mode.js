@@ -25,6 +25,7 @@ function stats(id,ov){const c=cfind(id),m=mem(id),S=D.stat;let atk=100+S.atkPerL
 /* ---------- đơn vị chiến đấu từ nhân vật ---------- */
 const mvName=(c,k,d)=>{const m=c.mv&&c.mv[k];return m&&m.nm?m.nm:d};
 function kitFor(id){const c=cfind(id),CL=D.classes[D.charClass[id]||'fighter'];
+ if(typeof RPGKits!=='undefined'&&c.mv)return RPGKits.make(c,CL);
  return CL.k.map(a=>({...a,name:a.k==='atk'?'Đánh thường':a.t==='guard'?'Phòng thủ':a.t==='heal'?(a.all?'Hồi phục toàn đội':'Hồi phục'):a.t==='buff'?'Cường hóa đội':mvName(c,a.k,a.k.toUpperCase())}))}
 function allyUnit(id){const c=cfind(id),s=stats(id),m=mem(id),cls=D.charClass[id]||'fighter',CL=D.classes[cls],hpMax=Math.round(s.hp*.5*CL.hp),mpMax=CL.mp+2*(m.lv-1),kit=kitFor(id);
  return{id,name:c.n,lv:m.lv,cls,col:c.col,hpMax,hp:Math.max(1,Math.round(hpMax*(m.hpF||1))),mpMax,mp:Math.round(mpMax*(m.mpF==null?1:m.mpF)),atk:Math.round(s.atk*.5*CL.a),def:Math.round(s.def*.8),spd:s.spd,mov:CL.mov,rng:kit[0].rng,kit,crit:s.crit}}
@@ -212,5 +213,6 @@ window.rpgOpen=function(){mkScreens();loadR();R.fromWorld=false;ensureDaily();RP
 const SCRF={rpg0:()=>home(),rpgT:()=>teamUI(),rpgM:()=>map(),rpgC:()=>charUI(),rpgQ:()=>questUI(),rpgG:()=>gachaUI(),rpgS:()=>startUI()};
 window.rpgReload=function(){const fb=R.fromWorld;loadR();R.fromWorld=fb;const e=document.querySelector('.scr.on');if(e&&SCRF[e.id])SCRF[e.id]();else hud()};
 window.RPG_CTX={D,GT,R,mem,stats,cfind,roster,kitFor,tierOf,portrait,scr,iname,rar,fmt,eqById,istat,save,addG,bk};
+if(typeof RPGKits==='undefined'){const u='js/rpg/rpg-kits.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 if(typeof RPG_UI==='undefined'){const u='js/rpg/rpg-ui-genshin.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 })();
