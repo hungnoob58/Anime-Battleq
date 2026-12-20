@@ -130,17 +130,17 @@ const RPGTiles=(function(){
  /* ---------- bake bản đồ ---------- */
  let last=null;
  const isP=v=>v===3||v===4||v===7,isL=v=>v===2||v===4;
- function bake(z,m,ts){const th=z.theme,n=document.createElement('canvas');n.width=m.w*N;n.height=m.h*N;const g=n.getContext('2d');g.imageSmoothingEnabled=false;
+ function bake(z,m,ts){if(m.big&&m.cache&&m.cache.bk){last={m,list:m.cache.list,th:z.theme,ts};return m.cache.bk}const th0=z.theme,n=document.createElement('canvas');n.width=m.w*N;n.height=m.h*N;const g=n.getContext('2d');g.imageSmoothingEnabled=false;
   const typ=(x,y)=>x<0||y<0||x>=m.w||y>=m.h?1:m.T[y][x],list=[];
-  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const t=m.T[y][x];let c;
+  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const t=m.T[y][x],th=m.TH?m.TH[y][x]:th0;let c;
    if(t===2||t===4){const mk=(isL(typ(x,y-1))?1:0)|(isL(typ(x+1,y))?2:0)|(isL(typ(x,y+1))?4:0)|(isL(typ(x-1,y))?8:0);
-    list.push({x,y,m:mk,b:t===4?1:0,rn:t===4&&!isP(typ(x,y-1))?1:0,rs:t===4&&!isP(typ(x,y+1))?1:0});continue}
+    list.push({x,y,th,m:mk,b:t===4?1:0,rn:t===4&&!isP(typ(x,y-1))?1:0,rs:t===4&&!isP(typ(x,y+1))?1:0});continue}
    if(t===0)c=groundC(th,x,y);
    else if(t===1){const h=hv(x,y),deep=th==='forest'&&h<55;
     const base=th==='ruins'?(h<40?null:groundC(th,x,y)):groundC(th,x,y,deep);
     const key=th==='forest'?(h<55?'oak':h<78?'bush':'rock'):th==='ruins'?(h<40?'wall':h<65?'wall2':h<85?'col':'fence'):th==='ice'?(h<50?'pine':h<80?'spike':'srock'):(h<45?'crystal':h<75?'pillar':'torch');
     c=memo('o|'+th+key+(base?hv(x,y):'n'),()=>{const o=document.createElement('canvas');o.width=o.height=N;const og=o.getContext('2d');if(base)og.drawImage(base,0,0);og.drawImage(spr(key),0,0);return o})}
-   else if(t===3){const vil=!!z.village&&x<=13;let mk=0,dg=0;
+   else if(t===3){const vil=m.vil?m.vil(x,y):(!!z.village&&x<=13);let mk=0,dg=0;
     if(!isP(typ(x,y-1)))mk|=1;if(!isP(typ(x+1,y)))mk|=2;if(!isP(typ(x,y+1)))mk|=4;if(!isP(typ(x-1,y)))mk|=8;
     if(!(mk&1)&&!(mk&2)&&!isP(typ(x+1,y-1)))dg|=1;if(!(mk&4)&&!(mk&2)&&!isP(typ(x+1,y+1)))dg|=2;if(!(mk&4)&&!(mk&8)&&!isP(typ(x-1,y+1)))dg|=4;if(!(mk&1)&&!(mk&8)&&!isP(typ(x-1,y-1)))dg|=8;
     c=pathC(th,vil,mk,dg)}
@@ -148,11 +148,12 @@ const RPGTiles=(function(){
    else if(t===8||t===9){c=memo('d|'+t,()=>{const o=document.createElement('canvas');o.width=o.height=N;const og=o.getContext('2d');og.drawImage(pathC('forest',true,0,0),0,0);og.drawImage(spr(t===8?'fountain':'sign'),0,0);return o})}
    else c=groundC(th,x,y);
    g.drawImage(c,x*N,y*N)}
+  if(m.big){m.cache.bk=n;m.cache.list=list;last={m,list,th:th0,ts};return n}
   const out=document.createElement('canvas');out.width=m.w*ts;out.height=m.h*ts;const og=out.getContext('2d');og.imageSmoothingEnabled=false;og.drawImage(n,0,0,out.width,out.height);
-  last={m,list,th,ts};return out}
+  last={m,list,th:th0,ts};return out}
  /* nước / dung nham / cầu vẽ đè theo frame (chỉ ô nhìn thấy) */
- function anim(g,Wd,ox,oy){const L=last;if(!L||L.m!==Wd.m)return;const f=Math.floor(Wd.t*1000/280)%3,ts=L.ts,cw=g.canvas.width,ch=g.canvas.height;g.imageSmoothingEnabled=false;
-  for(const a of L.list){const X=ox+a.x*ts,Y=oy+a.y*ts;if(X>cw||Y>ch||X<-ts||Y<-ts)continue;g.drawImage(liquidC(L.th,f,a.m,a.rn,a.rs,a.b),X,Y,ts,ts)}}
+ function anim(g,Wd,ox,oy){const L=last;if(!L||L.m!==Wd.m)return;const f=Math.floor(Wd.t*1000/280)%3,ts=Wd.ts||L.ts,cw=g.canvas.width,ch=g.canvas.height;g.imageSmoothingEnabled=false;
+  for(const a of L.list){const X=ox+a.x*ts,Y=oy+a.y*ts;if(X>cw||Y>ch||X<-ts||Y<-ts)continue;g.drawImage(liquidC(a.th||L.th,f,a.m,a.rn,a.rs,a.b),X,Y,ts,ts)}}
  const pickTs=(w,h)=>N*Math.max(2,Math.min(4,Math.round(Math.min(w/14,h/9)/N)));
  function chest(g,open,X,Y,ts,t){g.imageSmoothingEnabled=false;if(!open){g.fillStyle='rgba(255,230,120,'+(.18+.12*Math.sin(t*5))+')';g.beginPath();g.arc(X+ts/2,Y+ts*.6,ts*.55,0,7);g.fill()}g.drawImage(spr('chest',open?1:0),X,Y,ts,ts)}
  function portal(g,on,X,Y,ts,t){g.imageSmoothingEnabled=false;const s=ts*1.5,cx=X+ts/2,cy=Y+ts/2;if(on){g.fillStyle='rgba(90,223,255,'+(.2+.12*Math.sin(t*4))+')';g.beginPath();g.arc(cx,cy,s*.62,0,7);g.fill()}g.drawImage(spr('portal',on?1:0),cx-s/2,cy-s/2,s,s)}

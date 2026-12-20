@@ -107,7 +107,7 @@ function afterFight(r,ctx){const z=ctx.z;
  for(const dd of r.dead){(R.seen=R.seen||{})[dd.eid]=1;const d=D.enemies[dd.eid]||D.bosses[dd.eid];out.exp+=Math.round(d.exp*(1+.08*dd.lv));drop(d,out);R.kills++;qAdd('kill',dd.eid,1);
   if(dd.boss){boss=true;qAdd('boss',dd.eid,1);const zs=R.zone[z.id]||(R.zone[z.id]={open:1,clear:0});if(!zs.clear){zs.clear=1;for(const[i,n]of d.first){give(i,n);out.items[i]=(out.items[i]||0)+n}const nx=D.zones.find(q=>q.need===z.id);if(nx)R.zone[nx.id]=R.zone[nx.id]||{open:1,clear:0}}}}
  R.party.forEach(id=>{const up=addExp(id,out.exp);if(up.length)out.lv[id]=up});
- if(ctx.mob)RPGW.remove(ctx.mob);if(boss){const b=RPGW.m.objs.find(o=>o.t==='boss');b&&RPGW.remove(b)}
+ if(ctx.mob)RPGW.remove(ctx.mob);if(boss){const b=RPGW.m.objs.find(o=>o.t==='boss'&&(!o.zone||o.zone===z.id));b&&RPGW.remove(b)}
  save();
  scr('rpgB',`<div class="pn"><h3>${boss?'HẠ BOSS!':'CHIẾN THẮNG!'}</h3><div>+${out.exp} EXP (mỗi nhân vật) · <span class="gold">+${fmt(out.gold)} vàng</span></div>${Object.keys(out.items).length?'<div>Nhận: '+Object.entries(out.items).map(([i,n])=>iname(D.items[i])+' x'+n).join(', ')+'</div>':''}${Object.entries(out.lv).map(([id,l])=>`<div style="color:#5adf6a">${cfind(id).n} lên cấp ${l[l.length-1]}!</div>`).join('')}</div>${boss?'<div class="pn"><b>Cổng sang vùng tiếp theo đã mở khóa!</b></div>':''}${dpsHTML(r.allies)}<div class="row"><button class="rb" data-a="resume">TIẾP TỤC KHÁM PHÁ</button></div>`)}
 function toast2(t){const e=$e('rpgZone');if(!e)return;e.textContent=t;e.style.opacity=1;setTimeout(()=>{e.style.opacity=0},2200)}
@@ -118,8 +118,8 @@ function startFight(group,lv,ctx){closeDlg();const z=ctx.z,boss=!!ctx.boss;mkScr
  RPGB.start({canSkip:!boss&&group.every(id=>R.seen&&R.seen[id]),allies:R.party.map(allyUnit),formation:R.form,onForm:f=>{R.form=f;save()},enemies:en,theme:z.theme,name:`${z.n} — ${boss?'BOSS '+en[0].name:'Gặp quái'}`,noflee:boss,onEnd:r=>afterFight(r,ctx)})}
 /* ---------- móc nối bản đồ ---------- */
 const H={
- enter(z){hud();toast2(`${z.n}  (Lv.${z.lv[0]}–${z.lv[1]})`);RPGW.leader=R.party[0];R.pos={zone:z.id,x:RPGW.p.x,y:RPGW.p.y};save()},
- step(p){if(!H.n)H.n=0;if(++H.n%8===0){R.pos={zone:RPGW.z.id,x:p.x,y:p.y};save()}},
+ enter(z){hud();toast2(`${z.n}  (Lv.${z.lv[0]}–${z.lv[1]})`);RPGW.leader=R.party[0];R.pos={zone:z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1};save()},
+ step(p){if(!H.n)H.n=0;if(++H.n%8===0){R.pos={zone:RPGW.z.id,x:p.x,y:p.y,cw:1};save()}},
  mark(o){if(o.id!=='elder')return null;const zid=RPGW.z.id,qs=zoneQuests(zid);if(qs.some(q=>{const s=R.q[q.id];return s&&s.a&&s.done&&!s.claim}))return'?';if(qs.some(q=>!(R.q[q.id]&&R.q[q.id].a)&&(q.z!=='*'||true)&&!(q.daily&&R.q[q.id]&&R.q[q.id].claim)&&(q.t!=='boss'||true)))return'!';return null},
  mob(o){const z=RPGW.z;startFight(o.grp,o.lv,{z,mob:o})},
  boss(o){const z=RPGW.z,b=D.bosses[z.boss];dlg('Hang ổ '+b.n,`Khí tức mạnh mẽ tỏa ra từ phía trước... Khiêu chiến <b>${b.n}</b> (Lv.${z.lv[1]})? Boss có đòn cảnh báo ô đỏ — hãy né hoặc đổi chỗ đồng đội.`,[{t:'Khiêu chiến',f:()=>startFight([z.boss],z.lv[1],{z,boss:1})},{t:'Chưa sẵn sàng',f:()=>RPGW.resume()}])},
@@ -130,6 +130,15 @@ const H={
   if(!zoneOpen(nz)){dlg('Cổng dịch chuyển','Sức mạnh chưa đủ. '+zoneWhy(nz)+'.',[{t:'Đóng',f:()=>backStep()}]);return}
   R.zone[nz.id]=R.zone[nz.id]||{open:1,clear:0};R.pos=null;save();enterZone(nz.id,null)},
  menu(){worldMenu()},
+ /* ---- Đại lục liền mạch: Kết Giới biên giới + Cổng Dịch Chuyển ---- */
+ canPass:zid=>{const zz=zone(zid);return!zz||zoneOpen(zz)},
+ wpNear(o){R.wp=R.wp||{};if(!R.wp[o.id]){R.wp[o.id]=1;save();toast2('Đã kích hoạt Cổng Dịch Chuyển!')}},
+ barrier(o){const nz=zone(o.to);if(zoneOpen(nz)){RPGW.openBarrier(o.to);toast2('Kết giới tan biến!');RPGW.resume();return}
+  dlg('Kết Giới Phong Ấn','Một lớp kết giới ma thuật chặn lối sang <b>'+nz.n+'</b>. '+zoneWhy(nz)+'.',[{t:'Đóng',f:endTalk}])},
+ wp(o){R.wp=R.wp||{};if(!R.wp[o.id]){R.wp[o.id]=1;save()}
+  const to=RPGW.m.objs.filter(q=>q.t==='wp'&&q.id!==o.id&&R.wp[q.id]&&H.canPass(q.zone)),
+   ch=to.map(q=>({t:'► '+q.n.replace('Cổng Dịch Chuyển · ',''),f:()=>RPGW.teleport(q.x,q.y+1)}));ch.push({t:'Đóng',f:endTalk});
+  dlg(o.n,to.length?'Vòng tròn ma pháp đang xoay. Chọn nơi muốn dịch chuyển tới:':'Cổng đã kích hoạt. Hãy khám phá thêm để mở khóa các Cổng khác.',ch)},
  npc(o){npcTalk(o)}};
 function backStep(){const p=RPGW.p;p.x=p.px=p.ox=Math.max(1,p.x-2);p.mv=0;RPGW.resume()}
 function enterZone(zid,pos){mkScreens();RPGW.on=H;ensureDaily();R.zone[zid]=R.zone[zid]||{open:1,clear:0};RPGW.start(zid,pos,R);hud()}
@@ -154,7 +163,7 @@ function worldMenu(){const m=$e('rpgMenu');m.style.display='block';
  m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;
   if(k==='go'){m.style.display='none';RPGW.resume();return}
   if(k==='pot'){if(R.st.potion>0){R.st.potion--;R.party.forEach(id=>{const q=mem(id);q.hpF=Math.min(1,q.hpF+.4);q.mpF=Math.min(1,(q.mpF==null?1:q.mpF)+.4)});save();hud();worldMenu()}return}
-  m.style.display='none';R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y}:R.pos;save();
+  m.style.display='none';R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1}:R.pos;save();
   if(k==='hub'){RPGW.stop();R.fromWorld=false;show('title');return}
   RPGW.stop();R.fromWorld=true;({team,char:charOpen,quest:questUI,gacha:gachaUI})[k]()})}
 /* ---------- màn hình RPG ---------- */
