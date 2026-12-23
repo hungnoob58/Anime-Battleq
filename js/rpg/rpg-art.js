@@ -41,7 +41,7 @@ const RPGArt=(function(){
    g.fillStyle='#ffb040';g.fillRect(lean-8,-112+y,8,6);g.fillRect(lean+6,-112+y,8,6);g.fillStyle=c;g.fillRect(lean+36,-92+y+at*8,16,48);g.strokeRect(lean+36,-92+y+at*8,16,48)}
   g.restore()}
  /* nhân vật: dùng khung đứng của sprite có sẵn (SP[id]); h = chiều cao vẽ (px), (x,y)=chân */
- function chibi(g,id,x,y,h,flip,alpha){const A=typeof SP!=='undefined'&&SP[id];if(!A||!A.a)return false;const L=(A.spa&&A.spa.idle)||[0];let i=L[0],s,cw,ch,sx,sy,fx,fy;
+ function chibi(g,id,x,y,h,flip,alpha){if(typeof RPG_HEROES!=='undefined'&&RPG_HEROES.has(id))return RPG_HEROES.draw(g,id,x,y,h,flip,alpha);const A=typeof SP!=='undefined'&&SP[id];if(!A||!A.a)return false;const L=(A.spa&&A.spa.idle)||[0];let i=L[0],s,cw,ch,sx,sy,fx,fy;
   if(A.k){cw=ch=128;sx=(i%8)*128;sy=(i>>3)*128;s=h/100;fx=64;fy=122}else{cw=320;ch=180;sx=(i%8)*320;sy=Math.floor(i/8)*180;s=h/150;fx=112;fy=170}
   g.save();g.globalAlpha=alpha==null?1:alpha;g.translate(x,y);if(flip)g.scale(-1,1);g.imageSmoothingEnabled=true;g.drawImage(A.a,sx,sy,cw,ch,-fx*s,-fy*s,cw*s,ch*s);g.restore();return true}
  /* hash ngẫu nhiên có seed cho họa tiết ô */
