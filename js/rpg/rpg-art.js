@@ -7,7 +7,7 @@ const RPGArt=(function(){
  const mix=(c,t,k)=>{const a=hex(c),b=hex(t);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('')};
  const eye=(g,x,y,r,col)=>{g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle=col||OL;g.beginPath();g.arc(x+r*.25,y,r*.5,0,7);g.fill()};
  /* vẽ quái ở gốc (0,0)=chân, quay mặt sang phải. p={bob,lean,atk,flash,dead} */
- function mon(g,kind,col,p){p=p||{};const bob=p.bob||0,lean=p.lean||0,at=p.atk||0,c=p.flash?mix(col,'#ffffff',.65):col,dk=mix(c,'#000000',.45),lt=mix(c,'#ffffff',.3);
+ function mon(g,kind,col,p){p=p||{};if(typeof RPG_MONSTERS!=='undefined'&&RPG_MONSTERS.has(kind)){RPG_MONSTERS.draw(g,kind,p);return}const bob=p.bob||0,lean=p.lean||0,at=p.atk||0,c=p.flash?mix(col,'#ffffff',.65):col,dk=mix(c,'#000000',.45),lt=mix(c,'#ffffff',.3);
   g.save();g.lineWidth=3;g.strokeStyle=OL;g.lineJoin='round';if(p.dead){g.rotate(-1.45);g.translate(30,0);g.globalAlpha=.85}
   const blob=(rx,ry,y)=>{g.fillStyle=c;g.beginPath();g.ellipse(lean,y+bob,rx,ry,0,0,7);g.fill();g.stroke();g.fillStyle=lt;g.beginPath();g.ellipse(lean-rx*.25,y+bob-ry*.35,rx*.45,ry*.3,0,0,7);g.fill()};
   if(kind==='slime'){blob(46+at*8,36-at*4,-36);eye(g,lean+8,-44+bob,7);eye(g,lean+26,-44+bob,7);g.fillStyle=OL;g.beginPath();g.ellipse(lean+17+at*4,-28+bob,9,4+at*5,0,0,7);g.fill()}

@@ -84,6 +84,7 @@ const RPG_HEROES=(function(){
    rows.forEach(([y,a,b],i)=>{for(let x=a;x<=b;x++){if(bat&&((i===3&&x===2)||(i===5&&x===3)))continue;P(x,y-(bat?1:0),'wing');P(23-x,y-(bat?1:0),'wing')}});
    if(!bat){R(0,10,2,3,'wing');R(22,10,2,3,'wing')}}
   if(X.tail){R(2,17,4,2,'tail');P(1,16,'tail');P(2,15,'tail')}
+  if(X.pack){R(17,11,5,9,'pack');P(17,11,null)}
   if(hs===2||hs===6)R(5,5,14,12,'hair'),P(5,16,null),P(18,16,null),P(5,15,null),P(18,15,null);
   if(hs===3){R(3,6,3,9,'hair');R(18,6,3,9,'hair');P(4,6,'acc');P(19,6,'acc')}
   if(hs===4){R(18,5,3,9,'hair');P(18,5,'acc')}
@@ -115,6 +116,7 @@ const RPG_HEROES=(function(){
   if(hs===8||ht==='helm'||ht==='miner')R(6,4,12,1,'skin');
   if(!X.robot){R(8,7,2,3,'eye');P(8,7,'eyeh');R(14,7,2,3,'eye');P(14,7,'eyeh');P(11,10,'mouth');P(12,10,'mouth');if(X.blush){P(8,10,'blush');P(15,10,'blush')}}
   else{R(7,6,10,3,'lens');R(7,5,10,1,'metal');P(8,10,'metal');P(15,10,'metal');R(10,10,4,1,'dark');P(11,0,'metal');P(12,0,'lens')}
+  if(X.beard){R(8,10,8,3,'beard');P(8,12,null);P(15,12,null);P(9,9,'beard');P(14,9,'beard')}
   /* --- tóc trước --- */
   if(hs!==8&&!X.robot&&ht!=='hood'){R(6,2,12,3,'hair');P(6,2,null);P(17,2,null);R(6,5,2,3,'hair');R(16,5,2,3,'hair');pat(BAN[hs]||BAN[0],5)}
   if(ht==='hood'&&!X.robot){R(8,5,8,1,'hair')}
@@ -167,19 +169,21 @@ const RPG_HEROES=(function(){
    case'flask':R(18,14,4,5,'w1');R(19,12,2,2,'glass');P(19,11,'wood');break;
    case'tray':R(15,14,8,1,'metal');R(18,12,3,2,'w1');break;
    case'fist':R(5,16,3,3,'w1');R(16,16,3,3,'w1');break;
+   case'orb':R(18,10,4,4,'w1');P(19,11,'w2');R(19,14,2,3,'string');break;
   }
   if(X.spark){[[2,3],[21,5],[1,14],[22,17],[3,21]].forEach(p=>P(p[0],p[1],'spark'))}
   return g}
  function pal(s,tier){const X=s.x||{},o=s.o,h=s.h||[],w=s.w||[];
   const p={skin:s.sk,hair:s.hr,eye:s.ey||'#2a2a4a',eyeh:'#ffffff',mouth:'#a8504a',blush:'#ff9a9a',top:o[1],trim:o[2]||o[1],belt:o[3]||'#6b4423',inner:o[2]||o[1],pa:s.pa,bt:s.bt,
    metal:'#b9c3d3',gold:'#f2c14e',wood:'#8a5a36',dark:'#2a2230',glass:'#9ae8ff',lens:'#58f0ff',string:'#e8e0c8',hat:h[1]||'#888',hat2:h[2]||'#ccc',w1:w[1]||'#c8d0dc',w2:w[2]||'#ffffff',
-   cape:X.cape||'#444',wing:X.wings?X.wings[1]:'#fff',tail:X.tail||'#888',scarf:X.scarf||'#d83a3a',glove:X.glove||'#9aa4b4',slime:'#58d868',bunnyb:'#f4f0e8',spark:TIERC[tier]};
+   cape:X.cape||'#444',wing:X.wings?X.wings[1]:'#fff',tail:X.tail||'#888',scarf:X.scarf||'#d83a3a',glove:X.glove||'#9aa4b4',slime:'#58d868',bunnyb:'#f4f0e8',beard:X.beard||'#eee',pack:X.pack||'#8a5a30',spark:TIERC[tier]};
   if(s.h&&s.h[0]==='helm')p.metal=h[1];if(s.h&&s.h[0]==='miner')p.hat=h[1];
   if(X.robot){p.metal=s.hr;p.skin='#6a7282'}
   if(o[0]==='armor'&&!X.robot&&h[0]!=='helm')p.metal=o[1];
   return p}
  const cache={},portCache={};
- function sprite(id){if(cache[id])return cache[id];const hd=ALL[id];if(!hd)return null;const s=hd.sp,G=grid(s),pl=pal(s,hd.t),cv=document.createElement('canvas');cv.width=cv.height=26;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+ function sprite(id){if(cache[id])return cache[id];const hd=ALL[id];if(!hd)return null;return cache[id]=render(hd)}
+ function render(hd){const s=hd.sp,G=grid(s),pl=pal(s,hd.t),cv=document.createElement('canvas');cv.width=cv.height=26;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
   const at=(x,y)=>{if(x<0||y<0||x>=24||y>=24)return null;const v=G[y][x];return v&&NOSH[v]!==undefined?'skin':v};
   for(let y=0;y<24;y++)for(let x=0;x<24;x++){const m=G[y][x];if(!m)continue;const c=pl[m]||'#f0f';let col=c;
    if(NOSH[m]===undefined){const up=at(x,y-1),lf=at(x-1,y),dn=at(x,y+1),rt=at(x+1,y);
@@ -191,7 +195,7 @@ const RPG_HEROES=(function(){
   g.fillStyle=INK;ink.forEach(p=>g.fillRect(p[0],p[1],1,1));
   /* tia sáng bậc cao (ngoài viền) */
   if(hd.t==='SSR'||hd.t==='UR'){const sp=hd.t==='UR'?[[1,2],[24,4],[0,13],[25,16],[2,24],[23,24],[12,0],[0,6]]:[[1,3],[24,6],[0,15],[25,19]];sp.forEach((p,i)=>{g.fillStyle=i%2&&hd.t==='UR'?'#38BDF8':TIERC[hd.t];g.fillRect(p[0],p[1],1,1)})}
-  return cache[id]=cv}
+  return cv}
  /* vẽ vào canvas bất kỳ: (x,y) = giữa chân. h = chiều cao mong muốn, scale nguyên để giữ pixel sắc nét */
  function draw(g,id,x,y,h,flip,alpha){const cv=sprite(id);if(!cv)return false;const s=Math.max(1,Math.round(h/22)),w=26*s,bob=Math.round(Math.sin(performance.now()/1000*4)*s*.5);
   g.save();g.globalAlpha=alpha==null?1:alpha;g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));if(flip)g.scale(-1,1);g.drawImage(cv,-w/2,-w+s+bob,w,w);g.restore();return true}
@@ -199,6 +203,23 @@ const RPG_HEROES=(function(){
  function portrait(id){if(portCache[id])return portCache[id];const hd=ALL[id],cv=sprite(id);if(!cv)return'';const S=6,c=document.createElement('canvas');c.width=c.height=26*S;const g=c.getContext('2d');
   const gr=g.createRadialGradient(c.width/2,c.height*.55,6,c.width/2,c.height*.55,c.width*.62);gr.addColorStop(0,TIERC[hd.t]+'99');gr.addColorStop(1,TIERC[hd.t]+'00');g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);
   g.imageSmoothingEnabled=false;g.drawImage(cv,0,0,c.width,c.height);return portCache[id]=c.toDataURL('image/png')}
+
+ /* ================= 10 NPC THẾ GIỚI MỞ (NPC01–NPC10) — cùng bộ vẽ 26×26 ================= */
+ const NPCS={},NPC_CACHE={};
+ const NP=(look,id,n,sp)=>{NPCS[look]={id,n,t:'N',sp}};
+ NP('elder','NPC01','Trưởng Làng Eldrin',{sk:S2,hr:'#e8e8f0',hs:0,ey:'#4a3a8a',h:['wiz','#7a3ab8','#f2c14e'],o:['robe','#7a3ab8','#f4f4f4','#f2c14e'],pa:'#4a2a7a',bt:'#3a2a4a',w:['staff','#58e8ff','#ffffff'],x:{beard:'#f4f4fa'}});
+ NP('shop','NPC02','Thương Nhân Lữ Hành',{sk:S1,hr:'#8a4a2a',hs:0,ey:'#2a3a1a',h:['feather','#d83a3a','#f4f4f4'],o:['coat','#3a9a4a','#e8e0c0','#5a3a1a'],pa:'#4a4a3a',bt:'#4a3020',w:['flask','#ff4a5a'],x:{pack:'#8a5a30'}});
+ NP('npc03','NPC03','Thợ Rèn Vũ Khí',{sk:S3,hr:'#2a2a2a',hs:0,ey:'#1a1a1a',h:['band','#f4f4f4'],o:['vest','#5a3a2a','#8a5a3a','#3a2a1a'],pa:'#3a3a4a',bt:'#2a1a10',w:['hammer','#9aa4b4'],x:{glove:'#6a4a2a'}});
+ NP('npc04','NPC04','Nữ Tu Sĩ Đền Thờ',{sk:S1,hr:'#58b8f0',hs:2,ey:'#2a6aa8',h:['tiara','#f2c14e','#58e8a0'],o:['robe','#f4f8ff','#4aa0e8','#f2c14e'],pa:'#e0e8f0',bt:'#a08050',w:['staff','#58e8a0','#ffffff'],x:{blush:1}});
+ NP('npc05','NPC05','Nhà Chiêm Tinh Gacha',{sk:S1,hr:'#a84ad8',hs:2,ey:'#e8e0ff',h:['wiz','#2a3a9a','#f2c14e'],o:['mage','#2a3a9a','#f2c14e','#f2c14e'],pa:'#1a2a6a',bt:'#1a1a3a',w:['orb','#58e8ff','#ffffff'],x:{blush:1,spark:1}});
+ NP('npc06','NPC06','Vệ Binh Biên Giới',{sk:S2,hr:'#e8c860',hs:0,ey:'#2a2a3a',h:['helm','#9aa4b4','#c83a3a'],o:['armor','#3a6ac0','#e8e8f0','#4a4a5a'],pa:'#2a3a6a',bt:'#2a2a3a',w:['spear','#c8d0dc']});
+ NP('npc07','NPC07','Hội Trưởng Tiền Thưởng',{sk:S2,hr:'#d82a2a',hs:7,ey:'#2a1a1a',h:['bandana','#1a1a1a'],o:['coat','#a81a1a','#2a2a2a','#2a2a2a'],pa:'#2a2a3a',bt:'#1a1a1a',w:['sword','#d8dce4']});
+ NP('npc08','NPC08','Thiếu Nữ Làng Khởi Nguyên',{sk:S1,hr:'#f0932a',hs:3,ey:'#5a3a1a',o:['dress','#f08a2a','#ffffff','#ffffff','apron'],pa:'#f08a2a',bt:'#6a4a2a',x:{blush:1}});
+ NP('npc09','NPC09','Thuyền Trưởng Bến Cảng',{sk:S3,hr:'#5a3a2a',hs:0,ey:'#1a1a2a',h:['straw','#2a4a9a','#f2c14e'],o:['coat','#2a4a9a','#f2c14e','#f2c14e'],pa:'#2a3a5a',bt:'#2a1a10',w:['wand','#f2c14e','#58e8ff'],x:{beard:'#4a2a1a'}});
+ NP('npc10','NPC10','Nhà Nghiên Cứu Quái Vật',{sk:S1,hr:'#6ad04a',hs:7,ey:'#1a3a0a',h:['goggles','#3a3a3a'],o:['coat','#f4f4f4','#3aa868','#3aa868'],pa:'#3a4a3a',bt:'#3a2a1a',w:['book','#3aa868','#f2c14e'],x:{blush:1}});
+ const npcSprite=k=>NPC_CACHE[k]||(NPCS[k]?(NPC_CACHE[k]=render(NPCS[k])):null);
+ function drawNpc(g,k,x,y,h){const cv=npcSprite(k);if(!cv)return false;const s=Math.max(1,Math.round(h/22)),w=26*s,bob=Math.round(Math.sin(performance.now()/1000*2+k.length)*s*.4);
+  g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));g.drawImage(cv,-w/2,-w+s+bob,w,w);g.restore();return true}
  /* ================= DỮ LIỆU ĐĂNG KÝ ================= */
  const ALL={},ORDER=[];
  L.forEach((h,i)=>{ALL[h.id]=h;ORDER.push(h.id)});
@@ -225,6 +246,6 @@ const RPG_HEROES=(function(){
  /* gacha nạp sau rpg-data: thử lại tới khi RPG_GACHA sẵn sàng (tối đa ~5s) */
  if(typeof RPG_GACHA==='undefined'||!RPG_GACHA.cfg){let n=0;const iv=setInterval(()=>{if((typeof RPG_GACHA!=='undefined'&&RPG_GACHA.cfg)||++n>100){clearInterval(iv);install()}},50)}
  const st=document.createElement('style');st.textContent='.pxh{image-rendering:pixelated}';document.head.appendChild(st);
- return{list:L,all:ALL,chars:()=>chars,get:id=>byId[id],has:id=>!!ALL[id],sprite,draw,portrait,shard,stars,TIERC,ROLE,install,NEED}
+ return{npcSprite,drawNpc,hasNpc:k=>!!NPCS[k],NPCS,list:L,all:ALL,chars:()=>chars,get:id=>byId[id],has:id=>!!ALL[id],sprite,draw,portrait,shard,stars,TIERC,ROLE,install,NEED}
 })();
 window.RPG_HEROES=RPG_HEROES;

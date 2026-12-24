@@ -70,6 +70,15 @@ const RPGContinent=(function(){
   const npc=(id,x,y,n,col,look)=>{T[y][x]=0;objs.push({t:'npc',id,x,y,n,col,look})};
   npc('elder',9,vy-2,'Trưởng Làng','#7a5ac8','elder');npc('shop',14,vy+1,'Chủ Cửa Hàng','#3aa860','shop');npc('inn',9,vy+2,'Chủ Quán Trọ','#d4863a','inn');
   for(const k of['ruins','ice','tower']){const s=KP[k].spawn;npc('elder',s[0]+2,s[1]-2,'Người Dẫn Đường','#7a5ac8','elder');npc('inn',s[0]+2,s[1]+2,'Lửa Trại','#d4863a','inn')}
+  /* NPC03–NPC10: tìm ô trống gần vị trí mong muốn */
+  const occ=new Set(objs.map(o=>o.x+','+o.y));
+  const near=(tx,ty)=>{for(let r=0;r<9;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=tx+dx,y=ty+dy;if(inb(x,y)&&T[y][x]===0&&!occ.has(x+','+y)){occ.add(x+','+y);return[x,y]}}return[tx,ty]};
+  const npc2=(id,look,tx,ty,n,col,extra)=>{const[x,y]=near(tx,ty);objs.push(Object.assign({t:'npc',id,look,x,y,n,col},extra||{}))};
+  npc2('smith','npc03',17,vy-2,'Thợ Rèn Vũ Khí','#8a5a3a');npc2('priest','npc04',13,vy-2,'Nữ Tu Sĩ Đền Thờ','#58b8f0');npc2('astro','npc05',17,vy+2,'Nhà Chiêm Tinh Gacha','#2a3a9a');
+  npc2('bounty','npc07',5,vy+2,'Hội Trưởng Tiền Thưởng','#a81a1a');npc2('girl','npc08',8,vy+4,'Thiếu Nữ Làng Khởi Nguyên','#f08a2a');npc2('sage','npc10',19,vy+3,'Nhà Nghiên Cứu Quái Vật','#3aa868');
+  npc2('captain','npc09',49,106,'Thuyền Trưởng Bến Cảng','#2a4a9a');
+  npc2('guard','npc06',fr-5,102,'Vệ Binh Biên Giới','#3a6ac0',{to:'ruins'});npc2('guard','npc06',44,fiY+5,'Vệ Binh Biên Giới','#3a6ac0',{to:'ice'});
+  npc2('guard','npc06',139,rtY+5,'Vệ Binh Biên Giới','#3a6ac0',{to:'tower'});npc2('guard','npc06',itX-5,32,'Vệ Binh Biên Giới','#3a6ac0',{to:'tower'});
   for(const k in KP){KP[k].wps.forEach((w,i)=>{T[w[1]][w[0]]=0;T[w[1]+1][w[0]]=T[w[1]+1][w[0]]||0;objs.push({t:'wp',id:'wp_'+k+'_'+i,x:w[0],y:w[1],zone:k,n:'Cổng Dịch Chuyển · '+w[2]})});
    const b=KP[k].boss;T[b[1]][b[0]]=0;objs.push({t:'boss',x:b[0],y:b[1],boss:zs[k].boss,zone:k})}
   const barrier=(to,pts)=>pts.forEach((p,i)=>{objs.push({t:'barrier',id:'bar_'+to+'_'+objs.length,x:p[0],y:p[1],to})});

@@ -145,3 +145,6 @@
     logo.src = BASE + 'logo-title.webp';
   };
 })();
+
+/* ---------- 5. Vào RPG thẳng thế giới mở (js/rpg/rpg-entry.js) ---------- */
+(function () { const s = document.createElement('script'); s.src = 'js/rpg/rpg-entry.js'; document.head.appendChild(s); })();

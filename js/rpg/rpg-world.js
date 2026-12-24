@@ -53,6 +53,7 @@ const RPGW=(function(){
  function bake(z,m,ts){if(typeof RPGTiles!=='undefined')return RPGTiles.bake(z,m,ts);const c=document.createElement('canvas');c.width=m.w*ts;c.height=m.h*ts;const g=c.getContext('2d');for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)A.tile(g,z.theme,m.T[y][x],x,y,ts,z.seed);return c}
  /* ---------- vẽ ---------- */
  function npcArt(g,o,x,y,ts,t){const k=o.look;g.save();g.translate(x+ts/2,y+ts);
+  if(typeof RPG_HEROES!=='undefined'&&RPG_HEROES.drawNpc(g,k,0,0,ts*1.4)){g.restore();return}
   if(k==='inn'){g.fillStyle='#4a2c18';g.fillRect(-ts*.3,-ts*.12,ts*.6,ts*.1);g.fillStyle='#ff8a2a';const fl=Math.sin(t*9)*2;g.beginPath();g.moveTo(-ts*.16,-ts*.12);g.quadraticCurveTo(0,-ts*.9-fl,ts*.16,-ts*.12);g.fill();g.fillStyle='#ffe27a';g.beginPath();g.moveTo(-ts*.08,-ts*.12);g.quadraticCurveTo(0,-ts*.55-fl,ts*.08,-ts*.12);g.fill();g.restore();return}
   g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,-2,ts*.28,ts*.1,0,0,7);g.fill();g.fillStyle=o.col;g.beginPath();g.roundRect(-ts*.24,-ts*.62,ts*.48,ts*.55,6);g.fill();g.fillStyle='#f0d0a8';g.beginPath();g.arc(0,-ts*.72,ts*.2,0,7);g.fill();
   if(k==='elder'){g.fillStyle='#fff';g.beginPath();g.moveTo(-ts*.16,-ts*.66);g.lineTo(ts*.16,-ts*.66);g.lineTo(0,-ts*.36);g.fill();g.fillStyle='#e8e0f8';g.fillRect(-ts*.2,-ts*.92,ts*.4,ts*.1)}else if(k==='shop'){g.fillStyle='#fff3c4';g.fillRect(-ts*.14,-ts*.5,ts*.28,ts*.4);g.fillStyle='#b8453a';g.fillRect(-ts*.22,-ts*.92,ts*.44,ts*.12)}

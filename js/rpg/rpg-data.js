@@ -45,31 +45,36 @@ const RPG_DATA={
  charClass:{xiaoshi:'rogue',luguang:'mage',qiaoling:'tank',tianchen:'mage',tianxi:'rogue',doraemon:'support',nobita:'archer',kirito:'fighter',asuna:'support',gojo:'mage',yuji:'fighter',megumi:'mage',tohka:'fighter',kurumi:'archer',rimuru:'mage',milim:'fighter',veldora:'tank',noko:'fighter',torako:'rogue',anko:'archer',meme:'tank',neko:'rogue'},
  /* ===== Quái thường (chỉ cho RPG, không vào roster đối kháng). mov=bước đi, rng=tầm đánh ===== */
  enemies:{
-  slime:{n:'Slime',kind:'slime',col:'#58c8ff',hp:120,atk:24,def:4,spd:1.0,mov:2,rng:1,ai:'melee',exp:10,gold:[3,7],drops:[['m_core',.4],['potion',.06],['w_rust',.04],['a_leather',.04]]},
-  goblin:{n:'Goblin',kind:'goblin',col:'#6fbf4a',hp:100,atk:30,def:6,spd:1.9,mov:3,rng:1,ai:'melee',exp:12,gold:[4,9],drops:[['m_core',.3],['x_ring',.05],['w_club',.04],['potion',.07]]},
-  wolf:{n:'Sói Ma',kind:'wolf',col:'#6a6a98',hp:150,atk:36,def:8,spd:2.1,mov:4,rng:1,ai:'melee',exp:16,gold:[6,12],drops:[['m_fang',.4],['a_leather',.05],['potion',.06]]},
-  skeleton:{n:'Bộ Xương',kind:'skeleton',col:'#e8e0c8',hp:140,atk:34,def:12,spd:1.3,mov:2,rng:1,ai:'melee',exp:18,gold:[7,13],drops:[['m_core',.3],['a_forest',.05],['w_soul',.05],['potion',.07]]},
-  bat:{n:'Dơi Hang',kind:'bat',col:'#8a5ad8',hp:70,atk:22,def:2,spd:2.5,mov:4,rng:1,ai:'melee',exp:10,gold:[3,8],drops:[['m_fang',.3],['potion',.05]]},
-  apprentice:{n:'Ma Pháp Sư Tập Sự',kind:'mage',col:'#c46bff',hp:90,atk:38,def:3,spd:1.4,mov:2,rng:3,ai:'ranged',exp:20,gold:[7,14],drops:[['m_mana',.4],['x_amulet',.04],['potion',.07]]},
-  golem:{n:'Golem Nhỏ',kind:'golem',col:'#9a8a7a',hp:320,atk:44,def:26,spd:.7,mov:1,rng:1,ai:'melee',exp:30,gold:[10,20],drops:[['m_mana',.3],['a_knight',.03],['x_boots',.03],['potion',.1]]}
+  slime:{n:'Slime Xanh Thảo Nguyên',kind:'MN01',col:'#4ec24a',hp:120,atk:24,def:4,spd:1.0,mov:2,rng:1,ai:'melee',exp:10,gold:[3,7],drops:[['m_core',.4],['potion',.06],['w_rust',.04],['a_leather',.04]]},
+  goblin:{n:'Goblin Trinh Sát',kind:'MN03',col:'#6fbf4a',hp:100,atk:30,def:6,spd:1.9,mov:3,rng:1,ai:'melee',exp:12,gold:[4,9],drops:[['m_core',.3],['x_ring',.05],['w_club',.04],['potion',.07]]},
+  archer:{n:'Goblin Cung Thủ',kind:'MN04',col:'#2f7a8a',hp:90,atk:38,def:3,spd:1.4,mov:2,rng:3,ai:'ranged',exp:20,gold:[7,14],drops:[['m_mana',.4],['x_amulet',.04],['potion',.07]]},
+  wolf:{n:'Sói Hoang Rừng Sâu',kind:'MN07',col:'#7a8498',hp:150,atk:36,def:8,spd:2.1,mov:4,rng:1,ai:'melee',exp:16,gold:[6,12],drops:[['m_fang',.4],['a_leather',.05],['potion',.06]]},
+  shroom:{n:'Nấm Độc Đầm Lầy',kind:'MN08',col:'#9a3ac0',hp:200,atk:32,def:10,spd:.9,mov:2,rng:1,ai:'melee',exp:24,gold:[8,15],drops:[['m_mana',.35],['potion',.1]]},
+  bat:{n:'Dơi Hút Máu Đêm',kind:'MN06',col:'#7a3ab8',hp:70,atk:22,def:2,spd:2.5,mov:4,rng:1,ai:'melee',exp:10,gold:[3,8],drops:[['m_fang',.3],['potion',.05]]},
+  skeleton:{n:'Bộ Xương Kiếm Sĩ',kind:'MN05',col:'#e8e4d4',hp:140,atk:34,def:12,spd:1.3,mov:2,rng:1,ai:'melee',exp:18,gold:[7,13],drops:[['m_core',.3],['a_forest',.05],['w_soul',.05],['potion',.07]]},
+  fireslime:{n:'Slime Lửa Núi Lửa',kind:'MN02',col:'#e8402a',hp:200,atk:48,def:10,spd:1.1,mov:2,rng:1,ai:'melee',exp:34,gold:[12,24],drops:[['m_core',.4],['potion',.1]]},
+  imp:{n:'Tiểu Quỷ Lửa (Imp)',kind:'MN09',col:'#e83a2a',hp:190,atk:56,def:12,spd:1.8,mov:3,rng:2,ai:'ranged',exp:36,gold:[14,26],drops:[['m_mana',.35],['x_ring',.05],['potion',.1]]},
+  icesprite:{n:'Tinh Linh Băng Giá',kind:'MN10',col:'#7ad8ff',hp:160,atk:60,def:8,spd:1.5,mov:2,rng:3,ai:'ranged',exp:38,gold:[14,26],drops:[['m_mana',.4],['x_amulet',.05],['potion',.1]]},
+  orc:{n:'Chiến Binh Orc Khổng Lồ',kind:'MN11',col:'#5a9a3a',hp:560,atk:66,def:22,spd:1.0,mov:2,rng:1,ai:'melee',exp:64,gold:[24,40],drops:[['m_core',.4],['a_knight',.05],['potion',.14]]},
+  golem:{n:'Người Đá Golem Cổ Đại',kind:'MN12',col:'#8a96a8',hp:480,atk:56,def:34,spd:.7,mov:1,rng:1,ai:'melee',exp:56,gold:[20,36],drops:[['m_mana',.3],['a_knight',.04],['x_boots',.04],['potion',.12]]}
  },
  /* ===== Boss: telegraph = các ô bị đánh ở LƯỢT SAU của boss -> người chơi có thể né/đổi chỗ =====
   pat: kiểu đòn (slam: 3x3 quanh 1 đồng minh, line: cả hàng của 1 đồng minh, col: cả cột, cross: dấu cộng 5x5). Giai đoạn theo % HP */
  bosses:{
-  chief:{n:'Thủ Lĩnh Ma Thú',kind:'chief',col:'#d4863a',hp:700,atk:34,def:12,spd:1.2,mov:2,rng:1,ai:'boss',exp:260,gold:[120,160],pat:['slam','line'],minion:'slime',first:[['ticket',3],['m_horn',1],['w_soul',1],['stone',2],['potion',3]],drops:[['m_horn',.6],['stone',.5],['w_club',.2],['potion',.5]]},
-  knight:{n:'Kỵ Sĩ Diệt Vong',kind:'brute',col:'#8a8aa8',hp:1100,atk:46,def:24,spd:1.2,mov:2,rng:1,ai:'boss',exp:620,gold:[260,340],pat:['line','col','slam'],minion:'skeleton',first:[['ticket',5],['a_knight',1],['stone',3],['potion',4]],drops:[['m_boss',.6],['a_knight',.15],['stone',.5]]},
-  queen:{n:'Nữ Hoàng Băng Giá',kind:'wraith',col:'#9ad8ff',hp:1500,atk:58,def:24,spd:1.4,mov:2,rng:3,ai:'boss',exp:1050,gold:[420,520],pat:['cross','col','slam'],minion:'bat',first:[['ticket',8],['w_ice',1],['stone',4],['potion',5]],drops:[['m_boss',.7],['w_ice',.15],['stone',.6]]},
-  lord:{n:'Ma Vương Hắc Ám',kind:'chief',col:'#7a3acf',hp:2200,atk:72,def:30,spd:1.5,mov:2,rng:2,ai:'boss',exp:2100,gold:[800,1000],pat:['cross','line','col','slam'],minion:'apprentice',first:[['ticket',12],['a_dark',1],['x_crown',1],['stone',6],['potion',6]],drops:[['m_boss',.8],['w_void',.1],['a_dark',.1],['x_crown',.1],['stone',.7]]}
+  chief:{n:'Vua Slime Hoàng Kim',kind:'MN14',col:'#ffd23a',hp:700,atk:34,def:12,spd:1.2,mov:2,rng:1,ai:'boss',exp:260,gold:[120,160],pat:['slam','line'],minion:'slime',first:[['ticket',3],['m_horn',1],['w_soul',1],['stone',2],['potion',3]],drops:[['m_horn',.6],['stone',.5],['w_club',.2],['potion',.5]]},
+  knight:{n:'Kỵ Sĩ Tử Vong Hắc Ám',kind:'MN13',col:'#6a2ab0',hp:1100,atk:46,def:24,spd:1.2,mov:2,rng:1,ai:'boss',exp:620,gold:[260,340],pat:['line','col','slam'],minion:'skeleton',first:[['ticket',5],['a_knight',1],['stone',3],['potion',4]],drops:[['m_boss',.6],['a_knight',.15],['stone',.5]]},
+  queen:{n:'Hỏa Ngục Ma Vương',kind:'MN15',col:'#d83a2a',hp:1500,atk:58,def:24,spd:1.4,mov:2,rng:3,ai:'boss',exp:1050,gold:[420,520],pat:['cross','col','slam'],minion:'imp',first:[['ticket',8],['w_ice',1],['stone',4],['potion',5]],drops:[['m_boss',.7],['w_ice',.15],['stone',.6]]},
+  lord:{n:'Hắc Long Hỗn Mang',kind:'MN16',col:'#7a3ab8',hp:2200,atk:72,def:30,spd:1.5,mov:2,rng:2,ai:'boss',exp:2100,gold:[800,1000],pat:['cross','line','col','slam'],minion:'fireslime',first:[['ticket',12],['a_dark',1],['x_crown',1],['stone',6],['potion',6]],drops:[['m_boss',.8],['w_void',.1],['a_dark',.1],['x_crown',.1],['stone',.7]]}
  },
  /* ===== Khu vực: bản đồ top-down tạo theo seed (tile). pool = quái xuất hiện ===== */
  zones:[
-  {id:'forest',n:'Rừng Linh Hồn',lv:[1,15],theme:'forest',w:46,h:28,seed:11,need:null,boss:'chief',pool:['slime','goblin','wolf','apprentice'],village:true,
-   desc:'Rừng xanh, làng nhỏ, cầu bắc qua sông và hang ổ Thủ Lĩnh Ma Thú.',reward:'EXP, vàng, Ma Thạch, Sừng Thủ Lĩnh, vé gacha'},
-  {id:'ruins',n:'Thành Phố Đổ Nát',lv:[15,30],theme:'ruins',w:38,h:24,seed:23,need:'forest',boss:'knight',pool:['skeleton','goblin','golem','apprentice'],
+  {id:'forest',n:'Rừng Linh Hồn',lv:[1,15],theme:'forest',w:46,h:28,seed:11,need:null,boss:'chief',pool:['slime','goblin','wolf','archer','shroom'],village:true,
+   desc:'Rừng xanh, làng nhỏ, cầu bắc qua sông và hang ổ Vua Slime Hoàng Kim.',reward:'EXP, vàng, Ma Thạch, Sừng Thủ Lĩnh, vé gacha'},
+  {id:'ruins',n:'Thành Phố Đổ Nát',lv:[15,30],theme:'ruins',w:38,h:24,seed:23,need:'forest',boss:'knight',pool:['skeleton','bat','imp','orc','golem','archer'],
    desc:'Phố đổ nát, tường vỡ và quảng trường cổ.',reward:'Giáp Kỵ Sĩ, Mảnh Lõi Boss'},
-  {id:'ice',n:'Vùng Đất Băng',lv:[30,45],theme:'ice',w:38,h:24,seed:37,need:'ruins',boss:'queen',pool:['wolf','bat','skeleton','apprentice'],
+  {id:'ice',n:'Vùng Đất Băng',lv:[30,45],theme:'ice',w:38,h:24,seed:37,need:'ruins',boss:'queen',pool:['icesprite','wolf','bat','skeleton'],
    desc:'Núi tuyết, hồ băng và pháo đài băng.',reward:'Kiếm Băng Giá, Mảnh Lõi Boss'},
-  {id:'tower',n:'Tháp Ma Vương',lv:[45,60],theme:'tower',w:36,h:24,seed:41,need:'ice',boss:'lord',pool:['skeleton','golem','bat','apprentice','wolf'],
+  {id:'tower',n:'Tháp Ma Vương',lv:[45,60],theme:'tower',w:36,h:24,seed:41,need:'ice',boss:'lord',pool:['fireslime','imp','skeleton','golem','orc'],
    desc:'Tháp tối nhiều tầng, ngai Ma Vương ở đỉnh.',reward:'Giáp Hắc Ám, Vương Miện Ma, Lưỡi Hư Vô'}
  ],
  shop:[['potion',30],['stone',150],['ticket',300],['w_rust',60],['a_leather',70],['x_ring',90]],
@@ -83,10 +88,10 @@ const RPG_DATA={
   {id:'q_slime',n:'Lời Chào Trưởng Làng',d:'Hạ 3 Slime quanh làng.',z:'forest',t:'kill',e:'slime',n_:3,rw:{gold:60,items:[['potion',2]]}},
   {id:'q_core',n:'Tìm Ma Thạch',d:'Nhặt 5 Ma Thạch (rơi từ Slime/Goblin).',z:'forest',t:'item',item:'m_core',n_:5,side:1,rw:{gold:80,items:[['stone',1]]}},
   {id:'q_goblin',n:'Săn Goblin',d:'Hạ 4 Goblin gây rối trong rừng.',z:'forest',t:'kill',e:'goblin',n_:4,rw:{gold:100,items:[['ticket',1],['potion',2]]}},
-  {id:'q_forest',n:'Thủ Lĩnh Ma Thú',d:'Đánh bại Thủ Lĩnh Ma Thú để mở đường sang vùng mới.',z:'forest',t:'boss',boss:'chief',n_:1,rw:{gold:200,items:[['w_soul',1],['stone',2]]}},
-  {id:'q_ruins',n:'Kỵ Sĩ Diệt Vong',d:'Đánh bại Kỵ Sĩ Diệt Vong.',z:'ruins',t:'boss',boss:'knight',n_:1,rw:{gold:420,items:[['a_knight',1],['ticket',2]]}},
-  {id:'q_ice',n:'Nữ Hoàng Băng Giá',d:'Đánh bại Nữ Hoàng Băng Giá.',z:'ice',t:'boss',boss:'queen',n_:1,rw:{gold:720,items:[['w_ice',1],['ticket',3]]}},
-  {id:'q_tower',n:'Ma Vương Hắc Ám',d:'Đánh bại Ma Vương Hắc Ám.',z:'tower',t:'boss',boss:'lord',n_:1,rw:{gold:1500,items:[['x_crown',1],['ticket',5]]}},
+  {id:'q_forest',n:'Vua Slime Hoàng Kim',d:'Đánh bại Vua Slime Hoàng Kim để phá Kết Giới, mở đường sang Thành Phố Đổ Nát.',z:'forest',t:'boss',boss:'chief',n_:1,rw:{gold:200,items:[['w_soul',1],['stone',2]]}},
+  {id:'q_ruins',n:'Kỵ Sĩ Tử Vong Hắc Ám',d:'Đánh bại Kỵ Sĩ Tử Vong Hắc Ám, kẻ gác hẻm núi dung nham.',z:'ruins',t:'boss',boss:'knight',n_:1,rw:{gold:420,items:[['a_knight',1],['ticket',2]]}},
+  {id:'q_ice',n:'Hỏa Ngục Ma Vương',d:'Đánh bại Hỏa Ngục Ma Vương để đoạt Chìa Khóa Ma Vực.',z:'ice',t:'boss',boss:'queen',n_:1,rw:{gold:720,items:[['w_ice',1],['ticket',3]]}},
+  {id:'q_tower',n:'Hắc Long Hỗn Mang',d:'Đánh bại Hắc Long Hỗn Mang để khôi phục trật tự đa vũ trụ.',z:'tower',t:'boss',boss:'lord',n_:1,rw:{gold:1500,items:[['x_crown',1],['ticket',5]]}},
   {id:'d_kill5',n:'Nhiệm vụ ngày: Dọn Dẹp',d:'Hạ 5 quái bất kỳ. Làm mới mỗi ngày, không bắt buộc.',z:'*',t:'kill',e:'*',n_:5,daily:1,rw:{gold:60,items:[['ticket',1]]}}
  ]
 };
