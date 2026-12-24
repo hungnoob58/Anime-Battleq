@@ -57,17 +57,17 @@ const RPG_HEROES=(function(){
  H('CH39','Triệu Hồi Sư Tinh Linh','SR','S',['Gọi Tinh Linh','Lá Chắn Linh','Linh Thú Giáng Thế'],{sk:S1,hr:'#58d078',hs:2,ey:'#1a5a3a',o:['robe','#3aa868','#f4f0c8','#f2c14e'],pa:'#2a7a4a',bt:'#c8a050',w:['book','#3aa868','#f2c14e'],x:{blush:1,spark:1},col:'#3aa868'});
  H('CH40','Thiết Giáp Cơ Khí','SR','T',['Đấm Thép','Giáp Phản Lực','Pháo Đài Di Động'],{sk:'#9aa4b4',hr:'#9aa4b4',hs:8,ey:'#58f0ff',o:['armor','#8a96a8','#f08a2a','#4a5262'],pa:'#5a6272',bt:'#3a4252',w:['shield','#f08a2a','#ffd080'],x:{robot:1},col:'#f08a2a'});
  /* ---- SSR (CH41–47) ---- */
- H('CH41','Tinh Linh Thời Gian','SSR','A',['Kim Giây Bắn','Đồng Hồ Cát','Đảo Ngược Thời Gian'],{sk:S1,hr:'#1a1a2a',hs:3,ey:'#e83a8a',h:['tiara','#e83a8a','#ffffff'],o:['dress','#a82a6a','#2a1a2a','#e83a8a'],pa:'#2a1a2a',bt:'#e83a8a',w:['gun','#e8e8f0','#e83a8a'],x:{blush:1},col:'#e83a8a'});
- H('CH42','Công Chúa Kiếm Đế','SSR','F',['Kiếm Hoàng Gia','Khiên Kiếm','Đế Vương Trảm'],{sk:S1,hr:'#7a3ad0',hs:2,ey:'#4a1a8a',h:['crown','#f2c14e','#58e8ff'],o:['dress','#6a3ab8','#f2c14e','#f2c14e'],pa:'#6a3ab8',bt:'#f2c14e',w:['bsword','#c8a0ff','#ffffff'],x:{blush:1,cape:'#3a1a6a'},col:'#7a3ad0'});
- H('CH43','Lôi Thần Kiếm Khách','SSR','R',['Lôi Kiếm','Thiểm Lôi Bộ','Cửu Thiên Lôi Trảm'],{sk:S2,hr:'#6a4ae8',hs:1,ey:'#ffe030',o:['coat','#3a2a8a','#ffe030','#ffe030'],pa:'#2a1a5a',bt:'#1a1030',w:['katana','#ffe880','#ffffff'],x:{cape:'#5a3ac0'},col:'#6a4ae8'});
- H('CH44','Hỏa Long Ma Đạo Sư','SSR','F',['Long Viêm Quyền','Hơi Thở Rồng','Hỏa Long Thôn Thiên'],{sk:S1,hr:'#ff7aa8',hs:7,ey:'#ff5a2a',h:['horns','#ff8a2a'],o:['robe','#e8582a','#ffc040','#8a2a1a'],pa:'#8a2a1a',bt:'#4a1a0a',w:['bsword','#ff8a2a','#ffe080'],x:{spark:1},col:'#e8582a'});
- H('CH45','Tử Thần Lưỡi Hái Đen','SSR','R',['Lưỡi Hái Tử Vong','Thu Hồn','Phán Quyết Tử Thần'],{sk:S1,hr:'#14141e',hs:2,ey:'#38f0ff',h:['hood','#1a1a28'],o:['coat','#1a1a28','#38f0ff','#38f0ff'],pa:'#101018',bt:'#0a0a12',w:['scythe','#38f0ff','#1a1a28'],x:{spark:1},col:'#38f0ff'});
- H('CH46','Thiên Sứ Cánh Bạc','SSR','S',['Thánh Quang Chữa Lành','Cánh Che Chở','Giáng Thế Thiên Sứ'],{sk:S1,hr:'#fff0a0',hs:2,ey:'#4a6ab8',h:['halo'],o:['dress','#ffffff','#f2c14e','#f2c14e'],pa:'#f4f4f4',bt:'#f2c14e',w:['wand','#f2c14e','#ffffff'],x:{wings:['angel','#f4f8ff'],blush:1},col:'#f2c14e'});
- H('CH47','Ác Ma Vương Huyết Nguyệt','SSR','F',['Huyết Trảm Ma Vương','Vực Máu','Nguyệt Thực Huyết Sát'],{sk:S1,hr:'#c81a2a',hs:7,ey:'#ffe030',h:['horns','#2a1a2a'],o:['armor','#3a1a2a','#c81a2a','#2a1018'],pa:'#2a1018',bt:'#1a0a10',w:['bsword','#c81a2a','#ff8a8a'],x:{wings:['bat','#5a1a2a'],cape:'#5a1a2a'},col:'#c81a2a'});
+ H('CH41','Tinh Linh Thời Gian','SR','A',['Kim Giây Bắn','Đồng Hồ Cát','Đảo Ngược Thời Gian'],{sk:S1,hr:'#1a1a2a',hs:3,ey:'#e83a8a',h:['tiara','#e83a8a','#ffffff'],o:['dress','#a82a6a','#2a1a2a','#e83a8a'],pa:'#2a1a2a',bt:'#e83a8a',w:['gun','#e8e8f0','#e83a8a'],x:{blush:1},col:'#e83a8a'});
+ H('CH42','Công Chúa Kiếm Đế','SR','F',['Kiếm Hoàng Gia','Khiên Kiếm','Đế Vương Trảm'],{sk:S1,hr:'#7a3ad0',hs:2,ey:'#4a1a8a',h:['crown','#f2c14e','#58e8ff'],o:['dress','#6a3ab8','#f2c14e','#f2c14e'],pa:'#6a3ab8',bt:'#f2c14e',w:['bsword','#c8a0ff','#ffffff'],x:{blush:1,cape:'#3a1a6a'},col:'#7a3ad0'});
+ H('CH43','Lôi Thần Kiếm Khách','SR','R',['Lôi Kiếm','Thiểm Lôi Bộ','Cửu Thiên Lôi Trảm'],{sk:S2,hr:'#6a4ae8',hs:1,ey:'#ffe030',o:['coat','#3a2a8a','#ffe030','#ffe030'],pa:'#2a1a5a',bt:'#1a1030',w:['katana','#ffe880','#ffffff'],x:{cape:'#5a3ac0'},col:'#6a4ae8'});
+ H('CH44','Hỏa Long Ma Đạo Sư','SR','F',['Long Viêm Quyền','Hơi Thở Rồng','Hỏa Long Thôn Thiên'],{sk:S1,hr:'#ff7aa8',hs:7,ey:'#ff5a2a',h:['horns','#ff8a2a'],o:['robe','#e8582a','#ffc040','#8a2a1a'],pa:'#8a2a1a',bt:'#4a1a0a',w:['bsword','#ff8a2a','#ffe080'],x:{spark:1},col:'#e8582a'});
+ H('CH45','Tử Thần Lưỡi Hái Đen','SR','R',['Lưỡi Hái Tử Vong','Thu Hồn','Phán Quyết Tử Thần'],{sk:S1,hr:'#14141e',hs:2,ey:'#38f0ff',h:['hood','#1a1a28'],o:['coat','#1a1a28','#38f0ff','#38f0ff'],pa:'#101018',bt:'#0a0a12',w:['scythe','#38f0ff','#1a1a28'],x:{spark:1},col:'#38f0ff'});
+ H('CH46','Thiên Sứ Cánh Bạc','SR','S',['Thánh Quang Chữa Lành','Cánh Che Chở','Giáng Thế Thiên Sứ'],{sk:S1,hr:'#fff0a0',hs:2,ey:'#4a6ab8',h:['halo'],o:['dress','#ffffff','#f2c14e','#f2c14e'],pa:'#f4f4f4',bt:'#f2c14e',w:['wand','#f2c14e','#ffffff'],x:{wings:['angel','#f4f8ff'],blush:1},col:'#f2c14e'});
+ H('CH47','Ác Ma Vương Huyết Nguyệt','SR','F',['Huyết Trảm Ma Vương','Vực Máu','Nguyệt Thực Huyết Sát'],{sk:S1,hr:'#c81a2a',hs:7,ey:'#ffe030',h:['horns','#2a1a2a'],o:['armor','#3a1a2a','#c81a2a','#2a1018'],pa:'#2a1018',bt:'#1a0a10',w:['bsword','#c81a2a','#ff8a8a'],x:{wings:['bat','#5a1a2a'],cape:'#5a1a2a'},col:'#c81a2a'});
  /* ---- UR (CH48–50) ---- */
- H('CH48','Ma Vương Thời Không','UR','F',['Trảm Thời Không','Cổng Dịch Chuyển Ma','Thời Không Hủy Diệt'],{sk:S1,hr:'#14141e',hs:7,ey:'#f2c14e',h:['crown','#f2c14e','#f43f5e'],o:['coat','#1a1424','#f2c14e','#f2c14e'],pa:'#14101c',bt:'#f2c14e',w:['bsword','#f2c14e','#ffffff'],x:{cape:'#5a1a3a',spark:1},col:'#f2c14e'});
- H('CH49','Nữ Thần Sáng Thế','UR','M',['Tia Sáng Khởi Nguyên','Hào Quang Sinh Mệnh','Sáng Thế Kỷ Nguyên'],{sk:S1,hr:'#a8f0ff',hs:2,ey:'#2a8ac8',h:['halo'],o:['dress','#ffffff','#38bdf8','#38bdf8'],pa:'#e8f8ff',bt:'#38bdf8',w:['staff','#38bdf8','#ffffff'],x:{wings:['angel','#d8f4ff'],blush:1,spark:1},col:'#38bdf8'});
- H('CH50','Chiến Thần Hỗn Mang','UR','R',['Hỗn Mang Trảm','Vũ Điệu Song Kiếm','Chaos Ragnarok'],{sk:S2,hr:'#fff0b0',hs:7,ey:'#f43f5e',h:['horns','#f4f4f4'],o:['armor','#1a2a6a','#f2c14e','#f43f5e'],pa:'#14204a',bt:'#f2c14e',w:['twin','#f43f5e','#ffe080'],x:{cape:'#f43f5e',wings:['bat','#38bdf8'],spark:1},col:'#f43f5e'});
+ H('CH48','Ma Vương Thời Không','SR','F',['Trảm Thời Không','Cổng Dịch Chuyển Ma','Thời Không Hủy Diệt'],{sk:S1,hr:'#14141e',hs:7,ey:'#f2c14e',h:['crown','#f2c14e','#f43f5e'],o:['coat','#1a1424','#f2c14e','#f2c14e'],pa:'#14101c',bt:'#f2c14e',w:['bsword','#f2c14e','#ffffff'],x:{cape:'#5a1a3a',spark:1},col:'#f2c14e'});
+ H('CH49','Nữ Thần Sáng Thế','SR','M',['Tia Sáng Khởi Nguyên','Hào Quang Sinh Mệnh','Sáng Thế Kỷ Nguyên'],{sk:S1,hr:'#a8f0ff',hs:2,ey:'#2a8ac8',h:['halo'],o:['dress','#ffffff','#38bdf8','#38bdf8'],pa:'#e8f8ff',bt:'#38bdf8',w:['staff','#38bdf8','#ffffff'],x:{wings:['angel','#d8f4ff'],blush:1,spark:1},col:'#38bdf8'});
+ H('CH50','Chiến Thần Hỗn Mang','SR','R',['Hỗn Mang Trảm','Vũ Điệu Song Kiếm','Chaos Ragnarok'],{sk:S2,hr:'#fff0b0',hs:7,ey:'#f43f5e',h:['horns','#f4f4f4'],o:['armor','#1a2a6a','#f2c14e','#f43f5e'],pa:'#14204a',bt:'#f2c14e',w:['twin','#f43f5e','#ffe080'],x:{cape:'#f43f5e',wings:['bat','#38bdf8'],spark:1},col:'#f43f5e'});
 
  /* ================= BỘ VẼ SPRITE 26×26 ================= */
  const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -229,6 +229,8 @@ const RPG_HEROES=(function(){
  const TIERS={N:[],R:[],SR:[],SSR:[],UR:[]};L.forEach(h=>TIERS[h.t].push(h.id));
  /* sao: 1★→5★ bằng mảnh trùng. Cần 1,2,3,4 mảnh cho mỗi bậc sao. Mỗi sao +12% HP/ATK (xử lý ở stats() của rpg-mode) */
  const NEED=[0,1,2,3,4];
+ /* Tướng PvP trong gacha (id trong characters.js): UR 3 tướng (UP Tohka), SSR 7 tướng. Chỉnh danh sách tại đây. */
+ const PVP_POOL={UR:['tohka','gojo','rimuru'],SSR:['kurumi','milim','veldora','yuji','megumi','kirito','asuna']};
  function shard(m){const st=m.star||1;if(st>=5)return{maxed:true,star:5};m.sh=(m.sh||0)+1;let up=false;
   while((m.star||1)<5&&m.sh>=NEED[(m.star||1)]){m.sh-=NEED[(m.star||1)];m.star=(m.star||1)+1;up=true}
   const st2=m.star||1;return{up,star:st2,have:m.sh,need:st2>=5?0:NEED[st2],maxed:false}}
@@ -238,7 +240,9 @@ const RPG_HEROES=(function(){
   const D=typeof RPG_DATA!=='undefined'?RPG_DATA:null;if(!D)return false;
   for(const c of chars)D.charClass[c.id]=CLS[c.rc];
   const G=typeof RPG_GACHA!=='undefined'?RPG_GACHA:null;
-  if(G&&G.cfg){const T=G.cfg.tiers;for(const t in TIERS)if(T[t])T[t].pool=TIERS[t].slice();if(T.UR)T.UR.up=['CH48'];
+  /* 50 tướng ChaosWars chỉ ở N / R / SR. SSR & UR dành riêng cho tướng PvP (nhân vật anime thật). */
+  if(G&&G.cfg){const T=G.cfg.tiers;['N','R','SR'].forEach(t=>{if(T[t])T[t].pool=TIERS[t].slice()});
+   if(T.SSR)T.SSR.pool=PVP_POOL.SSR.slice();if(T.UR){T.UR.pool=PVP_POOL.UR.slice();T.UR.up=['tohka']}
    if(D.gacha)D.gacha.tiers=T}
   if(D.gacha)D.gacha.starters=['CH01','CH03','CH04','CH05','CH07'];
   return true}

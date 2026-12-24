@@ -21,7 +21,7 @@ function give(id,n){n=n||1;const it=D.items[id];if(!it)return;
  if(it.t==='w'||it.t==='a'||it.t==='b'||it.t==='x'){for(let i=0;i<n;i++)R.eq.push({u:R.uid++,id,up:0})}else if(it.t==='mat'){R.mat[id]=(R.mat[id]||0)+n;qAdd('item',id,n)}else R.st[id]=(R.st[id]||0)+n}
 const eqById=u=>R.eq.find(x=>x.u===u);
 const istat=x=>{const b=D.items[x.id].s||{},k=1+.15*(x.up||0),o={};for(const s in b)o[s]=b[s]*k;return o};
-function stats(id,ov){const c=cfind(id),m=mem(id),S=D.stat;const pm=(c.pw||1)*(1+.12*((m.star||1)-1));let atk=(100+S.atkPerLv*(m.lv-1))*pm,def=S.defPerLv*(m.lv-1),hp=0,spd=0,crit=S.critBase;
+function stats(id,ov){const c=cfind(id),m=mem(id),S=D.stat;const pm=(c.pw||({SR:1.25,SSR:1.45,UR:1.75})[tierOf(id)]||1)*(1+.12*((m.star||1)-1));let atk=(100+S.atkPerLv*(m.lv-1))*pm,def=S.defPerLv*(m.lv-1),hp=0,spd=0,crit=S.critBase;
  for(const sl of['w','a','b','x']){const eqm=ov||m.eq,x=eqm[sl]&&eqById(eqm[sl]);if(!x)continue;const s=istat(x);atk+=s.atk||0;def+=s.def||0;hp+=s.hp||0;spd+=s.spd||0;crit+=s.crit||0}
  crit=Math.min(S.critCap,crit);const hb=c.hp*pm*(1+S.hpPerLv*(m.lv-1))+hp,dr=Math.min(S.drCap,def/(def+S.defK));
  return{lv:m.lv,atk:Math.round(atk),def:Math.round(def),dr,hp:Math.round(hb/(1-dr)),spd:+Math.min(c.spd*S.spdCap,c.spd*(1+spd)).toFixed(2),crit}}
