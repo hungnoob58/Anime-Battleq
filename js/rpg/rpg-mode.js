@@ -13,7 +13,7 @@ const $e=id=>document.getElementById(id),rnd=(a,b)=>a+Math.floor(Math.random()*(
 const roster=()=>MV.chars().filter(c=>!String(c.id).startsWith('rpg_')).concat(typeof RPG_HEROES!=='undefined'?RPG_HEROES.chars():[]);
 const cfind=id=>roster().find(c=>c.id===id);
 const mem=id=>{const m=R.mem[id]||(R.mem[id]={lv:1,exp:0,eq:{w:null,a:null,b:null,x:null}});if(m.hpF==null){m.hpF=1;m.mpF=1}if(m.eq.b===undefined){m.eq.b=null;const xi=m.eq.x&&eqById(m.eq.x);if(xi&&D.items[xi.id].t==='b'){m.eq.b=m.eq.x;m.eq.x=null}}return m};
-const save=()=>RPG_SAVE.save(R);
+const save=()=>{if(typeof RPGW!=='undefined'&&RPGW.packFog)RPGW.packFog(R);RPG_SAVE.save(R)};
 const addG=n=>{R.gold=Math.min(D.goldCap,R.gold+n)},fmt=n=>Number(n).toLocaleString('vi-VN'),tierOf=id=>Object.keys(GT.tiers).find(k=>GT.tiers[k].pool.includes(id));
 const zone=id=>D.zones.find(z=>z.id===id);
 /* ---------- vật phẩm ---------- */
@@ -42,8 +42,9 @@ function qAdd(t,key,n){for(const q of D.quests){const s=R.q[q.id];if(!s||!s.a||s
   if(ok){s.p=Math.min(q.n_,s.p+n);if(s.p>=q.n_)s.done=1}}}
 const zoneQuests=zid=>D.quests.filter(q=>q.z===zid||q.z==='*');
 const maxLv=()=>Math.max(1,...R.party.map(id=>mem(id).lv));
-const zoneOpen=z=>!z.need||(R.zone[z.need]&&R.zone[z.need].clear&&maxLv()>=Math.max(1,z.lv[0]-5));
-const zoneWhy=z=>`Cần hạ boss ${zone(z.need).boss&&D.bosses[zone(z.need).boss].n} và có nhân vật cấp ≥ ${Math.max(1,z.lv[0]-5)}`;
+/* Không còn giới hạn cấp độ: vùng chỉ khóa bởi Kết Giới cốt truyện (hạ boss vùng trước). Cấp đề xuất chỉ để tham khảo. */
+const zoneOpen=z=>!z.need||!!(R.zone[z.need]&&R.zone[z.need].clear);
+const zoneWhy=z=>z.need?`Cần hạ boss ${D.bosses[zone(z.need).boss].n} để phá Kết Giới`:'Vùng mở tự do';
 function addExp(id,exp){const m=mem(id),up=[];m.exp+=exp;while(m.lv<D.maxLv&&m.exp>=D.expNeed(m.lv)){m.exp-=D.expNeed(m.lv);m.lv++;up.push(m.lv)}if(m.lv>=D.maxLv)m.exp=0;return up}
 function drop(d,out){const g=rnd(d.gold[0],d.gold[1]);addG(g);out.gold+=g;for(const[i,ch]of d.drops)if(Math.random()<ch){give(i,1);out.items[i]=(out.items[i]||0)+1}}
 /* ---------- giao diện: CSS + khung màn hình ---------- */
@@ -121,7 +122,7 @@ function startFight(group,lv,ctx){closeDlg();const z=ctx.z,boss=!!ctx.boss;mkScr
  RPGB.start({canSkip:!boss&&group.every(id=>R.seen&&R.seen[id]),allies:R.party.map(allyUnit),formation:R.form,onForm:f=>{R.form=f;save()},enemies:en,theme:z.theme,name:`${z.n} — ${boss?'BOSS '+en[0].name:'Gặp quái'}`,noflee:boss,onEnd:r=>afterFight(r,ctx)})}
 /* ---------- móc nối bản đồ ---------- */
 const H={
- enter(z){hud();toast2(`${z.n}  (Lv.${z.lv[0]}–${z.lv[1]})`);RPGW.leader=R.party[0];R.pos={zone:z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1};save();if(typeof RPG_STORY!=='undefined')RPG_STORY.zoneEnter(z.id)},
+ enter(z){hud();toast2(`${z.n} · Cấp đề xuất ${z.lv[0]}–${z.lv[1]}${maxLv()<z.lv[0]-2?' ⚠ NGUY HIỂM':''}`);RPGW.leader=R.party[0];R.pos={zone:z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1};save();if(typeof RPG_STORY!=='undefined')RPG_STORY.zoneEnter(z.id)},
  step(p){if(!H.n)H.n=0;if(++H.n%8===0){R.pos={zone:RPGW.z.id,x:p.x,y:p.y,cw:1};save()}},
  mark(o){if(o.id!=='elder')return null;const zid=RPGW.z.id,qs=zoneQuests(zid);if(qs.some(q=>{const s=R.q[q.id];return s&&s.a&&s.done&&!s.claim}))return'?';if(qs.some(q=>!(R.q[q.id]&&R.q[q.id].a)&&(q.z!=='*'||true)&&!(q.daily&&R.q[q.id]&&R.q[q.id].claim)&&(q.t!=='boss'||true)))return'!';return null},
  mob(o){const z=RPGW.z;startFight(o.grp,o.lv,{z,mob:o})},
@@ -135,7 +136,7 @@ const H={
  menu(){worldMenu()},
  /* ---- Đại lục liền mạch: Kết Giới biên giới + Cổng Dịch Chuyển ---- */
  canPass:zid=>{const zz=zone(zid);return!zz||zoneOpen(zz)},
- wpNear(o){R.wp=R.wp||{};if(!R.wp[o.id]){R.wp[o.id]=1;save();toast2('Đã kích hoạt Cổng Dịch Chuyển!')}},
+ wpNear(o){R.wp=R.wp||{};if(!R.wp[o.id]){R.wp[o.id]=1;RPGW.reveal&&RPGW.reveal(o.x,o.y,24);save();toast2('Đã kích hoạt Cổng Dịch Chuyển! Bản đồ xung quanh được mở')}},
  barrier(o){const nz=zone(o.to);if(zoneOpen(nz)){RPGW.openBarrier(o.to);toast2('Kết giới tan biến!');RPGW.resume();return}
   dlg('Kết Giới Phong Ấn','Một lớp kết giới ma thuật chặn lối sang <b>'+nz.n+'</b>. '+zoneWhy(nz)+'.',[{t:'Đóng',f:endTalk}])},
  wp(o){R.wp=R.wp||{};if(!R.wp[o.id]){R.wp[o.id]=1;save()}
@@ -149,8 +150,8 @@ function backToWorld(){mkScreens();show('rpgW');RPGW.layout();RPGW.unhold();RPGW
 /* ---------- NPC ---------- */
 /* ---------- NPC chức năng (NPC03–NPC10) ---------- */
 function openUI(fn){closeDlg();R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1}:R.pos;save();RPGW.stop();R.fromWorld=true;fn()}
-const DEX=[['MN01','slime'],['MN02','fireslime'],['MN03','goblin'],['MN04','archer'],['MN05','skeleton'],['MN06','bat'],['MN07','wolf'],['MN08','shroom'],['MN09','imp'],['MN10','icesprite'],['MN11','orc'],['MN12','golem'],['MN13','knight'],['MN14','chief'],['MN15','queen'],['MN16','lord']];
-const DEXRW={4:{gold:200,items:[['stone',2]]},8:{gold:500,items:[['ticket',2],['stone',3]]},12:{gold:1000,items:[['ticket',3],['stone',5]]},16:{gold:3000,items:[['ticket',10],['stone',10]]}};
+const DEX=[['MN01','slime'],['MN02','fireslime'],['MN03','goblin'],['MN04','archer'],['MN05','skeleton'],['MN06','bat'],['MN07','wolf'],['MN08','shroom'],['MN09','imp'],['MN10','icesprite'],['MN11','orc'],['MN12','golem'],['MN13','knight'],['MN14','chief'],['MN15','queen'],['MN16','lord'],['MN17','crab'],['MN18','jelly'],['MN19','scarecrow'],['MN20','bee'],['MN21','frog'],['MN22','snake'],['MN23','scorpion'],['MN25','crabking'],['MN26','scarecrow_lord'],['MN27','frogking'],['MN28','scorpking']];
+const DEXRW={4:{gold:200,items:[['stone',2]]},8:{gold:500,items:[['ticket',2],['stone',3]]},12:{gold:1000,items:[['ticket',3],['stone',5]]},16:{gold:3000,items:[['ticket',10],['stone',10]]},22:{gold:5000,items:[['ticket',12],['stone',15]]},27:{gold:12000,items:[['ticket',30],['stone',40]]}};
 const GIRL_HINTS=['Nghe nói rương ẩn hay nằm sát các rìa bản đồ, nơi ít ai tới.','Cây cầu gỗ phía đông làng… đôi khi có Goblin núp gần đó đấy.','Cổng Dịch Chuyển sáng lên khi bạn tới gần. Nhớ kích hoạt hết nhé!','Thương nhân có bán Vé Triệu Hồi. Tích vàng là mua được anh hùng mới.','Chị Nữ Tu ở đài phun nước chữa lành miễn phí, đừng ngại!'];
 function dexCount(){return DEX.filter(d=>(R.seen||{})[d[1]]).length}
 function wpList(){return RPGW.m.objs.filter(q=>q.t==='wp'&&R.wp&&R.wp[q.id]&&H.canPass(q.zone))}
@@ -167,8 +168,8 @@ function npcExtra(o){const rest=[{t:'Đóng',f:endTalk}];
    dlg(o.n,to.length?'Ha ha! Thuyền của ta đi khắp đại lục. Cháu muốn tới bến nào trong những nơi đã khám phá?':'Chưa nơi nào cháu khám phá có bến cho ta cập cả. Hãy kích hoạt Cổng Dịch Chuyển rồi quay lại nhé!',ch);break}
   case'sage':{const n=dexCount(),cl=R.dexClaim=R.dexClaim||{},ready=Object.keys(DEXRW).filter(k=>n>=+k&&!cl[k]);
    const E=typeof RPG_MONSTERS!=='undefined'?RPG_MONSTERS.ENT:{},list=DEX.map(d=>(R.seen||{})[d[1]]?'✔ '+(E[d[0]]?E[d[0]].n:d[1]):'？？？').join(' · ');
-   if(ready.length){const k=ready[0],rw=DEXRW[k];cl[k]=1;addG(rw.gold);rw.items.forEach(([i,c])=>give(i,c));save();hud();dlg(o.n,`Tuyệt vời! Bách Khoa Quái đạt <b>${n}/16</b>. Thưởng mốc ${k}: <b>${fmt(rw.gold)} vàng</b>, ${rw.items.map(([i,c])=>iname(D.items[i])+' x'+c).join(', ')}.`,[{t:'Cảm ơn',f:endTalk}]);break}
-   dlg(o.n,`Bách Khoa Quái: <b>${n}/16</b>. Hạ quái để mở khóa mục mới (thưởng ở mốc 4 · 8 · 12 · 16).<div style="font-size:11px;margin-top:6px;opacity:.85;line-height:1.5">${list}</div>`,rest);break}
+   if(ready.length){const k=ready[0],rw=DEXRW[k];cl[k]=1;addG(rw.gold);rw.items.forEach(([i,c])=>give(i,c));save();hud();dlg(o.n,`Tuyệt vời! Bách Khoa Quái đạt <b>${n}/${DEX.length}</b>. Thưởng mốc ${k}: <b>${fmt(rw.gold)} vàng</b>, ${rw.items.map(([i,c])=>iname(D.items[i])+' x'+c).join(', ')}.`,[{t:'Cảm ơn',f:endTalk}]);break}
+   dlg(o.n,`Bách Khoa Quái: <b>${n}/${DEX.length}</b>. Hạ quái để mở khóa mục mới (thưởng ở mốc 4 · 8 · 12 · 16 · 22 · 27).<div style="font-size:11px;margin-top:6px;opacity:.85;line-height:1.5">${list}</div>`,rest);break}
   default:questDlg(o)}}
 function npcTalk(o){const z=RPGW.z;
  if(['smith','priest','astro','guard','bounty','girl','captain','sage'].includes(o.id)){npcExtra(o);return}
@@ -186,13 +187,14 @@ function questDlg(o){const z=RPGW.z,qs=zoneQuests(z.id),first=!R.talked;R.talked
 function shopDlg(o){const ch=D.shop.map(([id,p])=>({t:`${D.items[id].n} — ${fmt(p)}`,keep:1,off:R.gold<p,f:()=>{if(R.gold>=p){R.gold-=p;give(id,1);save();hud();shopDlg(o)}}}));ch.push({t:'Thoát',f:endTalk});dlg(o.n,`Chào mừng! Vàng của bạn: <span class="gold">${fmt(R.gold)}</span>`,ch)}
 /* ---------- menu trong bản đồ ---------- */
 function worldMenu(){const m=$e('rpgMenu');m.style.display='block';
- m.innerHTML='<h3 style="color:#ffd24a;margin:0 0 6px">MENU</h3><button class="rb" data-m="go">Tiếp tục</button><button class="rb" data-m="team">Đội hình</button><button class="rb" data-m="char">Nhân vật &amp; Túi đồ</button><button class="rb" data-m="quest">Nhiệm vụ</button><button class="rb" data-m="gacha">Gacha</button><button class="rb" data-m="pot">Dùng thuốc (+40% HP/MP) x'+(R.st.potion||0)+'</button><button class="rb" data-m="hub">Lưu &amp; về Hub</button>';
+ m.innerHTML='<h3 style="color:#ffd24a;margin:0 0 6px">MENU</h3><button class="rb" data-m="go">Tiếp tục</button><button class="rb" data-m="map" style="box-shadow:0 0 0 3px #b36bff">Bản đồ thế giới (M)</button><button class="rb" data-m="team">Đội hình</button><button class="rb" data-m="char">Nhân vật &amp; Túi đồ</button><button class="rb" data-m="quest">Nhiệm vụ</button><button class="rb" data-m="gacha">Gacha</button><button class="rb" data-m="pot">Dùng thuốc (+40% HP/MP) x'+(R.st.potion||0)+'</button><button class="rb" data-m="hub">Lưu &amp; về Hub</button>';
  m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;
   if(k==='go'){m.style.display='none';RPGW.resume();return}
   if(k==='pot'){if(R.st.potion>0){R.st.potion--;R.party.forEach(id=>{const q=mem(id);q.hpF=Math.min(1,q.hpF+.4);q.mpF=Math.min(1,(q.mpF==null?1:q.mpF)+.4)});save();hud();worldMenu()}return}
   m.style.display='none';R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1}:R.pos;save();
   if(k==='hub'){RPGW.stop();R.fromWorld=false;show('title');return}
-  RPGW.stop();R.fromWorld=true;({team,char:charOpen,quest:questUI,gacha:gachaUI})[k]()})}
+  RPGW.stop();R.fromWorld=true;({team,char:charOpen,quest:questUI,gacha:gachaUI,map})[k]()})}
+function openMapFromWorld(){const m=$e('rpgMenu');m.style.display='none';R.pos=RPGW.p?{zone:RPGW.z.id,x:RPGW.p.x,y:RPGW.p.y,cw:1}:R.pos;save();RPGW.stop();R.fromWorld=true;map()}
 /* ---------- màn hình RPG ---------- */
 const lvName=id=>`${cfind(id).n} Lv.${mem(id).lv}`;
 function home(){if(!R.own.length){startUI();return}const p=R.party;
@@ -204,15 +206,31 @@ const TIER_C={N:'#94A3B8',R:'#3B82F6',SR:'#A855F7',SSR:'#FACC15',UR:'#F43F5E'},t
 const UI=()=>window.RPG_UI,wait=()=>toast('Đang tải giao diện, thử lại sau giây lát…');
 const team=()=>UI()?UI().team():wait(),teamUI=()=>UI()?UI().teamUI():wait(),charUI=()=>UI()?UI().charUI():wait(),charOpen=()=>UI()?UI().charOpen():wait();
 function map(){if(!R.party.length){team();return}
- if(window.CW_MAP_OK){
-  const PIN={forest:[32.2,68.3],ruins:[65.9,51],ice:[38.1,14.4],tower:[79.6,12.1]};
-  scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="wmap">${D.zones.map(z=>{const o=!z.need||zoneOpen(z),zs=R.zone[z.id]||{},b=D.bosses[z.boss],p=PIN[z.id]||[50,50];
-   return`<div class="wpin ${o?'':'locked'}" style="left:${p[0]}%;top:${p[1]}%" title="${o?'Boss: '+b.n:zoneWhy(z)}"><span class="wn">${z.n}</span><span class="wl">Lv ${z.lv[0]}–${z.lv[1]} · Boss: ${b.n}</span>
-   ${zs.clear?'<span class="ws clr">ĐÃ HẠ BOSS</span>':o?'<span class="ws open">ĐÃ MỞ</span>':'<span class="ws lock">&#128274; KHÓA</span>'}<button class="rb" data-a="enter" data-z="${z.id}" ${o?'':'disabled'}>ĐI TỚI</button></div>`}).join('')}</div>
-  <div class="wdesc">Khu khóa cần hạ boss khu trước và đạt cấp đề xuất — di chuột vào bảng khu để xem điều kiện.</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`);return}
- scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="row">${D.zones.map(z=>{const o=!z.need||zoneOpen(z),zs=R.zone[z.id]||{},b=D.bosses[z.boss];
-  return`<div class="pn z"><h3>${z.n}</h3><div>Cấp đề xuất: ${z.lv[0]}–${z.lv[1]}</div><small>${z.desc}</small><div>Boss: <b>${b.n}</b></div><div>Thưởng: ${z.reward}</div><div>${zs.clear?'<span style="color:#5adf6a">ĐÃ HẠ BOSS</span>':o?'<span style="color:#ffd24a">ĐÃ MỞ</span>':'<span style="color:#ff7a7a">KHÓA</span> — '+zoneWhy(z)}</div>
-  <button class="rb" data-a="enter" data-z="${z.id}" ${o?'':'disabled'}>ĐI TỚI</button></div>`}).join('')}</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
+ if(!document.getElementById('cwMapCss')){const st=document.createElement('style');st.id='cwMapCss';st.textContent='.wm{position:relative;width:100%;max-width:780px;margin:0 auto}#rpgMapCv{width:100%;display:block;image-rendering:pixelated;border:3px solid #f2c14e;border-radius:10px;background:#0b0e1a;cursor:pointer;touch-action:manipulation}.wmp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#100c34ee;border:2px solid #f2c14e;border-radius:10px;padding:10px 14px;display:none;text-align:center;min-width:230px;z-index:5}.wmp .row{margin-top:8px}.wlist{max-width:780px;margin:8px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}.zr{background:#14123a;border:1px solid #3a3a7a;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.45}';document.head.appendChild(st)}
+ const MD=(RPGW.m&&RPGW.m.big&&RPGW.mapData)?RPGW.mapData():null;
+ const zs=D.zones.map(z=>{const o=zoneOpen(z),st=R.zone[z.id]||{},b=D.bosses[z.boss],pc=MD?MD.pct(z.id):0,warn=maxLv()<z.lv[0]-2;
+  return`<div class="zr"><b>${z.n}</b> <small>Cấp đề xuất ${z.lv[0]}–${z.lv[1]}${warn?' <span style="color:#ff7a7a">⚠ nguy hiểm</span>':''}</small><br><small>Boss: ${b.n} · ${st.clear?'<span style="color:#5adf6a">đã hạ</span>':'chưa hạ'}<br>Khám phá ${pc}% · ${o?(z.need?'Kết Giới đã tan':'Mở tự do'):'<span style="color:#ff7a7a">Kết Giới: '+zoneWhy(z)+'</span>'}</small></div>`}).join('');
+ const nW=MD?MD.m.objs.filter(q=>q.t==='wp').length:0,aW=MD?MD.m.objs.filter(q=>q.t==='wp'&&R.wp&&R.wp[q.id]).length:0;
+ scr('rpgM',`<h2>BẢN ĐỒ THẾ GIỚI</h2><div class="wm"><canvas id="rpgMapCv"></canvas><div class="wmp" id="rpgMapPop"></div></div><small style="display:block;text-align:center;margin:4px">Cổng Dịch Chuyển đã kích hoạt: <b>${aW}/${nW}</b> — bấm vào cổng sáng trên bản đồ để dịch chuyển nhanh. Đi tới đâu, bản đồ mở tới đó.</small><div class="wlist">${zs}</div><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`);
+ if(!MD)return;const cv=document.getElementById('rpgMapCv'),m=MD.m,k=MD.k;cv.width=m.w*k;cv.height=m.h*k;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+ const draw=()=>{const t=performance.now()/1000;g.clearRect(0,0,cv.width,cv.height);g.drawImage(MD.base,0,0);g.drawImage(MD.fog,0,0);
+  const seen=(x,y)=>MD.bits[y*m.w+x];
+  g.textAlign='center';g.font='bold 13px sans-serif';
+  for(const z of D.zones){const c=m.zc[z.id];if(!c)continue;const pc=MD.pct(z.id)>0,tx=c[0]*k,ty=c[1]*k;g.lineWidth=3;g.strokeStyle='#000';g.fillStyle=pc?'#ffe9a0':'#6a7090';const nm=pc?z.n:'？？？';g.strokeText(nm,tx,ty);g.fillText(nm,tx,ty)}
+  for(const o of m.objs){if(o.dead||!seen(o.x,o.y))continue;const x=o.x*k+k/2,y=o.y*k+k/2;
+   if(o.t==='barrier'){g.fillStyle='#ff3b6b';g.fillRect(o.x*k-1,o.y*k-1,k+2,k+2)}
+   else if(o.t==='boss'){g.fillStyle='#ff2a2a';g.beginPath();g.moveTo(x,y-8);g.lineTo(x+7,y);g.lineTo(x,y+8);g.lineTo(x-7,y);g.closePath();g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}
+   else if(o.t==='wp'){const on=R.wp&&R.wp[o.id];g.beginPath();g.arc(x,y,on?7:5,0,7);g.fillStyle=on?'#b36bff':'#555a70';g.fill();g.lineWidth=2;g.strokeStyle=on?'#fff':'#9aa0b8';g.stroke();if(on){g.beginPath();g.arc(x,y,10+Math.sin(t*4)*2,0,7);g.strokeStyle='rgba(179,107,255,.7)';g.stroke()}}}
+  const p=MD.p;g.save();g.translate(p.x*k+k/2,p.y*k+k/2);g.fillStyle=(Math.floor(t*3)%2)?'#fff':'#5aff8a';g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.moveTo(0,-9);g.lineTo(7,7);g.lineTo(0,3);g.lineTo(-7,7);g.closePath();g.fill();g.stroke();g.restore()};
+ draw();const iv=setInterval(()=>{if(!document.getElementById('rpgMapCv')){clearInterval(iv);return}draw()},120);
+ const pop=document.getElementById('rpgMapPop');
+ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*m.w,Y=(e.clientY-r.top)/r.height*m.h;let best=null,bd=1e9;
+  for(const o of m.objs)if(o.t==='wp'&&R.wp&&R.wp[o.id]){const d=Math.hypot(o.x-X,o.y-Y);if(d<bd){bd=d;best=o}}
+  if(!best||bd>9){pop.style.display='none';return}
+  const nm=best.n.replace('Cổng Dịch Chuyển · ','');pop.innerHTML=`Dịch chuyển tới<br><b style="color:#ffd24a">${nm}</b>?<div class="row"><button class="rb" id="mapTpOk">DỊCH CHUYỂN</button><button class="rb" id="mapTpNo">HỦY</button></div>`;pop.style.display='block';
+  document.getElementById('mapTpNo').onclick=()=>pop.style.display='none';
+  document.getElementById('mapTpOk').onclick=()=>{clearInterval(iv);backToWorld();RPGW.teleport(best.x,best.y+1);toast2('Đã dịch chuyển: '+nm)}});
+}
 function questUI(){scr('rpgQ',`<h2>NHIỆM VỤ</h2><div class="pn">${D.quests.map(q=>{const s=R.q[q.id]||{a:0,p:0,done:0,claim:0},st=s.claim?'<small>ĐÃ NHẬN</small>':s.done?'<span style="color:#5adf6a">XONG — trả cho NPC</span>':s.a?'<small>Đang làm</small>':'<small>Chưa nhận</small>';
   return`<div class="it"><span><b>${q.n}</b>${q.daily?' <small>(ngày)</small>':q.side?' <small>(phụ)</small>':' <small>(chính)</small>'} — ${q.d}<br><small>Khu: ${q.z==='*'?'mọi nơi':zone(q.z).n} · Tiến độ ${s.p}/${q.n_} · Thưởng ${fmt(q.rw.gold)} vàng${q.rw.items.map(([i,n])=>', '+D.items[i].n+' x'+n).join('')}</small></span>${st}</div>`}).join('')}</div><small style="text-align:center">Nhận và trả nhiệm vụ bằng cách nói chuyện với NPC ở điểm xuất phát mỗi khu vực.</small><div class="row"><button class="rb" data-a="back">&lt; QUAY LẠI</button></div>`)}
 function startUI(){scr('rpgS',`<h2>CHỌN NHÂN VẬT KHỞI ĐẦU</h2><small style="text-align:center">Chọn 1 trong 5 nhân vật của Link Click. Các nhân vật khác nhận qua Gacha. Tặng kèm 3 Vé Triệu Hồi.</small>
@@ -248,7 +266,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 window.rpgOpen=function(){mkScreens();loadR();R.fromWorld=false;ensureDaily();RPGW.stop();RPGB.stop();home()};
 const SCRF={rpg0:()=>home(),rpgT:()=>teamUI(),rpgM:()=>map(),rpgC:()=>charUI(),rpgQ:()=>questUI(),rpgG:()=>gachaUI(),rpgS:()=>startUI()};
 window.rpgReload=function(){const fb=R.fromWorld;loadR();R.fromWorld=fb;const e=document.querySelector('.scr.on');if(e&&SCRF[e.id])SCRF[e.id]();else hud()};
-window.RPG_CTX={D,GT,R,mem,stats,cfind,roster,kitFor,tierOf,portrait,scr,iname,rar,fmt,eqById,istat,save,addG,bk};
+window.RPG_CTX={D,GT,R,mem,stats,cfind,roster,kitFor,tierOf,portrait,scr,iname,rar,fmt,eqById,istat,save,addG,bk,openMap:openMapFromWorld};
 if(typeof RPGKits==='undefined'){const u='js/rpg/rpg-kits.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 if(typeof RPG_UI==='undefined'){const u='js/rpg/rpg-ui-genshin.js';if(document.readyState==='loading')document.write('<script src="'+u+'"><\/script>');else{const e=document.createElement('script');e.src=u;document.head.appendChild(e)}}
 })();

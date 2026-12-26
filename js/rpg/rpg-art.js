@@ -47,7 +47,9 @@ const RPGArt=(function(){
  /* hash ngẫu nhiên có seed cho họa tiết ô */
  const hs=(x,y,s)=>{let h=(x*374761393+y*668265263+s*982451653)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967295};
  const TH={forest:{g:['#5aa85a','#4f9a52','#63b061'],p:'#c9b27a',o:'#2d6a3a',w:'#3a7ad8',wall:'#8a5a3a'},ruins:{g:['#8c8698','#7c7688','#938da0'],p:'#b8b1a2',o:'#5f596f',w:'#4a6a9a',wall:'#6a5a6a'},
-  ice:{g:['#dfeaf7','#cfe0f2','#e8f1fb'],p:'#b6d4ee',o:'#7aa8d8',w:'#5a98e0',wall:'#8fb0cf'},tower:{g:['#3a2e58','#33284e','#42366a'],p:'#5a4a82',o:'#1c1430',w:'#d4502a',wall:'#2a2040'}};
+  ice:{g:['#dfeaf7','#cfe0f2','#e8f1fb'],p:'#b6d4ee',o:'#7aa8d8',w:'#5a98e0',wall:'#8fb0cf'},tower:{g:['#3a2e58','#33284e','#42366a'],p:'#5a4a82',o:'#1c1430',w:'#d4502a',wall:'#2a2040'},
+  coast:{g:['#e8d49a','#ddc88a','#f0dca8'],p:'#c9a868',o:'#2f8a3a',w:'#2fb4e8',wall:'#b98a5a'},plains:{g:['#86c452','#7bb84a','#92cc5e'],p:'#d8b070',o:'#c9a030',w:'#3a8ad8',wall:'#8a5a3a'},
+  swamp:{g:['#35503f','#2f4a3a','#3d5c48'],p:'#6a4a2a',o:'#1f3a2a',w:'#3a7a4a',wall:'#3a2a1a'},canyon:{g:['#b8603f','#b5573a','#c4694a'],p:'#c9825a',o:'#8a3a24',w:'#d9774a',wall:'#6a2e1e'}};
  /* vẽ 1 ô. t: 0 nền,1 vật cản,2 nước,3 đường,4 cầu,5 tường nhà,6 mái nhà,7 cửa */
  function tile(g,theme,t,x,y,ts,seed){const T=TH[theme]||TH.forest,px=x*ts,py=y*ts,r=hs(x,y,seed);
   const ground=T.g[Math.floor(r*3)%3];g.fillStyle=(t===3||t===4)?T.p:ground;g.fillRect(px,py,ts,ts);

@@ -31,4 +31,6 @@
   const b=e.target.closest&&e.target.closest('#rpgS [data-a="sp"]');if(!b)return;
   try{goWorld()}catch(err){console.warn('rpg-entry:',err)}
  });
+ /* phím M: mở Bản đồ thế giới ngay trong game (như Genshin) */
+ document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&window.RPGW&&RPGW.run&&!RPGW.pause&&window.RPG_CTX&&RPG_CTX.openMap&&!(window.RPG_STORY&&RPG_STORY.isPlaying())){const w=document.getElementById('rpgW');if(w&&w.classList.contains('on')){e.preventDefault();RPG_CTX.openMap()}}});
 })();
