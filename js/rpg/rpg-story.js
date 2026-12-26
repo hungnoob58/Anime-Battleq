@@ -48,6 +48,25 @@ const RPG_STORY=(function(){
    ['narr','Tháp Ma Vương — đại điện đá hắc diện thạch, sông dung nham chảy quanh. Tiếng gầm từ đỉnh tháp làm nền đá rung lên.'],
    ['astro','(giọng vang trong đầu) Các vì sao nói rằng Hắc Long Hỗn Mang chính là nguồn gốc của Vết Nứt. Hạ nó, trật tự đa vũ trụ sẽ trở lại.'],
    ['leader','Dù là rồng hay ma vương… cháu sẽ không lùi bước.']],
+  /* ---------- VÙNG MỞ RỘNG (mở tự do, không Kết Giới) ---------- */
+  in_coast:[
+   ['narr','Gió biển mặn mòi thổi tới. Bãi cát vàng trải dài, sóng bạc đầu vỗ vào rặng dừa.'],
+   ['captain','Ha ha! Lữ khách mới! Ta là thuyền trưởng bến cảng này. Cua Hoàng Đại Dương chiếm mất bến, thuyền không ra khơi được.'],
+   ['leader','Ở đây không có Kết Giới chặn đường sao?'],
+   ['captain','Không! Đại lục này rộng lắm, cháu cứ đi đâu tùy thích — chỉ cần đủ mạnh. Chạm vào Cổng Dịch Chuyển để mở dần bản đồ nhé!']],
+  in_plains:[
+   ['narr','Đồng lúa vàng rực lay trong gió. Những bù nhìn đứng lặng giữa ruộng… cho tới khi chúng quay đầu nhìn bạn.'],
+   ['girl','Cẩn thận ong thợ khổng lồ! Và đừng lại gần bù nhìn khi trăng lên.'],
+   ['leader','Bù nhìn mà biết đi sao?'],
+   ['girl','Từ ngày Vết Nứt mở ra, cái gì cũng có thể xảy ra mà.']],
+  in_swamp:[
+   ['narr','Sương độc phủ kín mặt đầm. Nấm phát sáng chập chờn, ván cầu mục kêu cọt kẹt dưới chân.'],
+   ['sage','Nơi này nguy hiểm hơn cháu nghĩ — ếch và rắn độc đầy rẫy. Nhớ mang thuốc hồi phục!'],
+   ['leader','Cháu sẽ cẩn thận.']],
+  in_canyon:[
+   ['narr','Hẻm núi đỏ rực dưới nắng, những khối đá mesa cao như tháp. Tiếng vo ve của bầy bọ cạp vọng ra từ khe núi.'],
+   ['guard','Dừng lại! Phía tây là cửa hẻm dung nham dẫn tới Tháp Ma Vương, nhưng Kết Giới vẫn niêm phong cho tới khi vùng băng giá được giải phóng.'],
+   ['leader','Vậy cháu sẽ săn Bọ Cạp Chúa trước.']],
   out_tower:[
    ['narr','Hắc Long Hỗn Mang rống lên lần cuối, lõi đỏ tan rã. Vết Nứt trên bầu trời khép lại từng chút một.'],
    ['elder','Cháu đã làm được, {hero}. Các thế giới trở về đúng chỗ của chúng — hoặc ít nhất, giờ chúng ta có thể sống chung với nhau.'],

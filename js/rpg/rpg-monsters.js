@@ -10,10 +10,10 @@ const RPG_MONSTERS=(function(){
   MN01:{n:'Slime Xanh Thảo Nguyên',cls:'Thường',lv:'1–5',sz:104,pal:{b:'#4ec24a',leaf:'#2f9a3a',leaf2:'#7a5a2a'}},
   MN02:{n:'Slime Lửa Núi Lửa',cls:'Thường',lv:'15–20',sz:110,pal:{b:'#e8402a',fl:'#ff9a2a',fl2:'#ffe06a'}},
   MN03:{n:'Goblin Trinh Sát',cls:'Thường',lv:'3–8',sz:112,pal:{b:'#6fbf4a',bd:'#4a8a30',leath:'#8a5a30',wood:'#8a5a36'}},
-  MN04:{n:'Goblin Cung Thủ',cls:'Thường',lv:'6–12',sz:112,pal:{b:'#6fbf4a',bd:'#4a8a30',leath:'#2f7a8a',hood:'#1f5a6a',wood:'#8a5a36'}},
+  MN04:{art:'MN03',v:'archer',n:'Goblin Cung Thủ',cls:'Thường',lv:'6–12',sz:112,pal:{b:'#6fbf4a',bd:'#4a8a30',leath:'#2f7a8a',hood:'#1f5a6a',wood:'#8a5a36'}},
   MN05:{n:'Bộ Xương Kiếm Sĩ',cls:'Thường',lv:'10–16',sz:114,pal:{bone:'#e8e4d4',dark:'#2a2230',metal:'#b9c3d3',gold:'#f2c14e',eye:'#ff4a4a'}},
   MN06:{n:'Dơi Hút Máu Đêm',cls:'Thường',lv:'8–14',sz:104,pal:{b:'#7a3ab8',w:'#5a2a8a',eye:'#ffe030',fang:'#ffffff'}},
-  MN07:{n:'Sói Hoang Rừng Sâu',cls:'Thường',lv:'5–11',sz:108,pal:{b:'#7a8498',bd:'#5a6478',ey:'#ffd030',nose:'#2a2a3a'}},
+  MN07:{flip:1,n:'Sói Hoang Rừng Sâu',cls:'Thường',lv:'5–11',sz:108,pal:{b:'#7a8498',bd:'#5a6478',ey:'#ffd030',nose:'#2a2a3a'}},
   MN08:{n:'Nấm Độc Đầm Lầy',cls:'Thường',lv:'12–18',sz:108,pal:{cap:'#9a3ac0',spot:'#e8f0b0',stem:'#f0e6c8',spore:'#7aff5a'}},
   MN09:{n:'Tiểu Quỷ Lửa (Imp)',cls:'Thường',lv:'18–24',sz:112,pal:{b:'#e83a2a',bd:'#a82018',horn:'#ffd23a',wing:'#7a1a2a',wood:'#8a5a36',metal:'#ffd23a'}},
   MN10:{n:'Tinh Linh Băng Giá',cls:'Thường',lv:'14–20',sz:110,pal:{b:'#7ad8ff',bd:'#4ab0e8',crys:'#e8faff'}},
@@ -22,10 +22,22 @@ const RPG_MONSTERS=(function(){
   MN13:{n:'Kỵ Sĩ Tử Vong Hắc Ám',cls:'Mini-Boss',lv:'30',sz:100,pal:{arm:'#2a2a48',trim:'#4a4a7a',cape:'#6a2ab0',eye:'#38f0ff',blade:'#b58aff',dark:'#14141e'}},
   MN14:{n:'Vua Slime Hoàng Kim',cls:'Boss Vùng 1',lv:'15',sz:96,pal:{b:'#ffd23a',crown:'#f08a2a',gem:'#e83a3a',eye:'#2a2a3a',hl:'#fff6c0'}},
   MN15:{n:'Hỏa Ngục Ma Vương',cls:'Boss Vùng 3',lv:'35',sz:112,pal:{b:'#d83a2a',bd:'#8a1a1a',blk:'#1a1020',horn:'#ffd23a',wing:'#6a1a3a',fire:'#ff8a2a',fire2:'#ffe06a',eye:'#ffe030'}},
-  MN16:{n:'Hắc Long Hỗn Mang',cls:'World Boss',lv:'50',sz:124,pal:{b:'#2a2238',bd:'#1a1424',wing:'#7a3ab8',wing2:'#a868e8',horn:'#ffd23a',core:'#e8202a',eye:'#ffd23a',claw:'#e8e0d0'}}
+  MN16:{n:'Hắc Long Hỗn Mang',cls:'World Boss',lv:'50',sz:124,pal:{b:'#2a2238',bd:'#1a1424',wing:'#7a3ab8',wing2:'#a868e8',horn:'#ffd23a',core:'#e8202a',eye:'#ffd23a',claw:'#e8e0d0'}},
+  /* ---- vùng mở rộng: Bờ Biển · Đồng Lúa · Đầm Lầy · Hẻm Núi Đỏ ---- */
+  MN17:{n:'Cua Cát Càng Đỏ',cls:'Thường',lv:'4–12',sz:104,pal:{b:'#e8643a',bd:'#b8402a',claw:'#f08a5a',ew:'#ffffff',eye:'#1a1a1a'}},
+  MN18:{n:'Sứa Ngọc Dạ Quang',cls:'Thường',lv:'8–18',sz:108,pal:{b:'#c58aff',bd:'#9a5ad8',t:'#e0b8ff',hl:'#ffffff'}},
+  MN19:{n:'Bù Nhìn Lúa Mì',cls:'Thường',lv:'8–16',sz:116,pal:{wood:'#8a5a36',straw:'#e8c860',shirt:'#8a6a4a',patch:'#c8504a',sack:'#d8c08a',hat:'#c8a050',band:'#7a3a2a',eye:'#2a1a0a',dark:'#3a2a1a',metal:'#b9c3d3'}},
+  MN20:{n:'Ong Thợ Khổng Lồ',cls:'Thường',lv:'10–20',sz:104,pal:{b:'#ffd23a',dark:'#2a2230',wingb:'#cfeaff',eye:'#e83a3a'}},
+  MN21:{n:'Ếch Độc Đầm Lầy',cls:'Thường',lv:'22–32',sz:108,pal:{b:'#4ab84a',bd:'#2f8a3a',belly:'#c8f0a0',ew:'#fff6a0',eye:'#2a1a1a',spot:'#b04ad8',dark:'#1f4a2a',gold:'#f2c14e'}},
+  MN22:{n:'Rắn Đầm Lục Độc',cls:'Thường',lv:'24–34',sz:112,pal:{b:'#6a9a3a',bd:'#3a6a28',tongue:'#e83a3a',eye:'#ffe030'}},
+  MN23:{flip:1,n:'Bọ Cạp Hẻm Núi',cls:'Thường',lv:'34–46',sz:108,pal:{b:'#c05a2a',bd:'#8a3a1a',claw:'#e0803a',sting:'#ffd23a',eye:'#1a1a1a'}},
+  MN25:{art:'MN17',v:'king',n:'Cua Hoàng Đại Dương',cls:'Boss Vùng',lv:'18',sz:104,pal:{b:'#f2b13a',bd:'#c07a1a',claw:'#ffd06a',ew:'#ffffff',eye:'#c81a1a',gold:'#f2c14e',gem:'#e83a3a'}},
+  MN26:{art:'MN19',v:'lord',n:'Bù Nhìn Chúa Tể',cls:'Boss Vùng',lv:'22',sz:116,pal:{wood:'#5a3a26',straw:'#d8a030',shirt:'#5a3a5a',patch:'#8a2a2a',sack:'#b89a6a',hat:'#4a2a4a',band:'#c81a1a',eye:'#ffb02a',dark:'#1a1020',metal:'#c8d0dc'}},
+  MN27:{art:'MN21',v:'king',n:'Ếch Hoàng Độc Vương',cls:'Boss Vùng',lv:'38',sz:108,pal:{b:'#7a3ab8',bd:'#4a2a88',belly:'#d8b0ff',ew:'#fff6a0',eye:'#c81a1a',spot:'#7aff5a',dark:'#2a1a4a',gold:'#f2c14e'}},
+  MN28:{flip:1,art:'MN23',v:'king',n:'Bọ Cạp Chúa Hẻm Núi',cls:'Boss Vùng',lv:'50',sz:108,pal:{b:'#2a2a3a',bd:'#14141e',claw:'#6a2a3a',sting:'#ff3a3a',eye:'#ffd23a',gold:'#f2c14e'}}
  };
  /* phóng to cho cân với tướng 26×26 (quái thường ×1.45, tinh anh ×1.5, boss ×1.65) */
- Object.keys(ENT).forEach(k=>{const n=+k.slice(2);ENT[k].sz=Math.round(ENT[k].sz*(n<=10?1.45:n<=12?1.5:1.65))});
+ Object.keys(ENT).forEach(k=>{const n=+k.slice(2);ENT[k].sz=Math.round(ENT[k].sz*((n>=13&&n<=16)||n>=25?1.65:(n===11||n===12)?1.5:1.45))});
  const N=30;
  function mk(){const g=Array.from({length:N},()=>Array(N).fill(null));
   const P=(x,y,m)=>{if(x>=0&&y>=0&&x<N&&y<N)g[y][x]=m},R=(x,y,w,h,m)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)P(x+i,y+j,m)},
@@ -75,15 +87,44 @@ const RPG_MONSTERS=(function(){
    R(26,8,2,20,'blk');T(26,8,24,1,28,1,'fire');T(27,5,26,0,28,2,'fire2')},
   MN16(o){const{P,R,E,T}=o;T(11,12,0,2,2,19,'wing');T(11,12,0,2,8,16,'wing2');T(19,12,29,2,27,19,'wing');T(19,12,29,2,22,16,'wing2');R(0,4,1,10,null);R(11,22,3,5,'b');R(17,22,3,5,'b');R(9,27,6,2,'claw');R(16,27,6,2,'claw');P(10,29,'claw');P(21,29,'claw');
    E(15,17,7,9,'b');T(10,26,15,29,20,26,'bd');E(15,17,3,3,'core');P(15,16,'eye');R(7,13,4,7,'b');R(20,13,4,7,'b');R(6,19,3,2,'claw');R(22,19,3,2,'claw');
-   E(15,7,5,4,'b');R(13,9,5,3,'b');T(10,5,7,0,12,3,'horn');T(20,5,23,0,18,3,'horn');R(11,6,3,2,'eye');R(17,6,3,2,'eye');P(13,11,'claw');P(17,11,'claw');T(7,2,6,0,9,2,'horn')}
+   E(15,7,5,4,'b');R(13,9,5,3,'b');T(10,5,7,0,12,3,'horn');T(20,5,23,0,18,3,'horn');R(11,6,3,2,'eye');R(17,6,3,2,'eye');P(13,11,'claw');P(17,11,'claw');T(7,2,6,0,9,2,'horn')},
+  MN17(o,v){const{P,R,E,T}=o;R(5,22,2,6,'bd');R(9,24,2,5,'bd');R(13,25,2,4,'bd');R(17,25,2,4,'bd');R(21,24,2,5,'bd');R(25,22,2,6,'bd');
+   E(15,19,11,6,'b');R(10,12,1,6,'bd');R(19,12,1,6,'bd');R(9,8,3,3,'ew');P(10,9,'eye');R(18,8,3,3,'ew');P(19,9,'eye');
+   R(6,17,4,2,'b');R(20,17,4,2,'b');R(2,8,2,5,'claw');R(5,8,2,5,'claw');E(4,14,3,3,'claw');R(26,8,2,5,'claw');R(23,8,2,5,'claw');E(25,14,3,3,'claw');R(13,21,5,1,'dark');
+   if(v==='king'){R(11,3,9,2,'gold');P(11,2,'gold');P(15,2,'gold');P(19,2,'gold');P(15,3,'gem')}},
+  MN18(o){const{P,R,E,T}=o;E(15,10,10,8,'b');R(3,17,25,12,null);for(let i=0;i<5;i++){const x=8+Math.round(i*3.5);for(let y=17;y<=28;y++)R(x+(((y>>1)+i)%2?1:0),y,2,1,'t')}
+   R(6,16,19,2,'bd');P(6,16,null);P(24,16,null);R(11,9,2,3,'eye');P(11,9,'eyeh');R(18,9,2,3,'eye');P(18,9,'eyeh');R(14,13,3,1,'dark');P(9,6,'hl');P(10,5,'hl');P(21,7,'hl');P(13,3,'hl')},
+  MN19(o,v){const{P,R,E,T}=o;R(14,17,3,12,'wood');R(12,28,7,2,'straw');R(3,18,24,2,'wood');R(1,17,3,4,'straw');R(26,17,3,4,'straw');
+   R(9,16,13,9,'shirt');R(11,18,3,3,'patch');R(17,21,3,2,'patch');R(9,24,13,2,'straw');P(8,25,'straw');P(22,25,'straw');P(10,26,'straw');P(20,26,'straw');
+   E(15,11,6,6,'sack');R(12,9,2,2,'eye');R(17,9,2,2,'eye');R(12,14,7,1,'dark');P(13,13,'dark');P(15,13,'dark');P(17,13,'dark');
+   R(5,6,21,2,'hat');E(15,5,6,3,'hat');R(9,6,13,1,'band');
+   if(v==='lord'){T(9,5,7,0,11,5,'hat');T(21,5,23,0,19,5,'hat');R(26,4,1,14,'wood');R(21,3,6,2,'metal');P(21,5,'metal')}},
+  MN20(o){const{P,R,E,T}=o;E(7,13,4,6,'wingb');E(23,13,4,6,'wingb');E(15,19,6,7,'b');[17,18,21,22].forEach(y=>{for(let x=0;x<30;x++)if(o.g[y][x]==='b')o.g[y][x]='dark'});E(15,10,5,4,'b');R(12,9,2,3,'eye');R(17,9,2,3,'eye');
+   P(12,5,'dark');P(11,4,'dark');P(18,5,'dark');P(19,4,'dark');P(11,3,'b');P(19,3,'b');T(15,29,13,25,17,25,'dark');P(11,26,'dark');P(19,26,'dark');P(10,27,'dark');P(20,27,'dark')},
+  MN21(o,v){const{P,R,E,T}=o;E(6,24,4,4,'bd');E(24,24,4,4,'bd');R(2,27,5,2,'bd');R(23,27,5,2,'bd');E(15,20,11,8,'b');E(15,23,7,4,'belly');E(15,13,9,6,'b');E(9,8,3,3,'b');E(21,8,3,3,'b');
+   R(8,7,3,3,'ew');R(20,7,3,3,'ew');R(9,8,1,2,'eye');R(21,8,1,2,'eye');R(8,15,15,1,'dark');P(7,14,'dark');P(23,14,'dark');E(11,18,2,2,'spot');E(19,21,2,2,'spot');P(14,12,'spot');P(18,11,'spot');R(9,26,3,3,'bd');R(19,26,3,3,'bd');
+   if(v==='king'){R(11,1,9,2,'gold');P(11,0,'gold');P(15,0,'gold');P(19,0,'gold')}},
+  MN22(o){const{P,R,E,T}=o;E(15,26,10,3,'b');E(15,22,8,3,'b');E(15,18,6,3,'b');R(13,10,5,8,'b');E(15,8,5,4,'b');R(12,7,2,2,'eye');R(17,7,2,2,'eye');R(15,12,1,3,'tongue');P(14,15,'tongue');P(16,15,'tongue');
+   for(let x=8;x<=22;x+=4){P(x,26,'bd');P(x+2,22,'bd')}P(15,18,'bd');P(15,14,'bd');P(15,11,'bd');R(25,26,3,1,'b');P(28,25,'b')},
+  MN23(o,v){const{P,R,E,T}=o;for(let i=0;i<4;i++)R(9+i*3,25,1,4,'bd');E(14,22,8,4,'b');E(6,21,3,3,'b');R(2,19,4,1,'b');E(3,17,3,3,'claw');P(1,15,'claw');R(2,23,4,1,'b');E(3,25,2,2,'claw');
+   E(22,19,3,3,'b');E(25,15,3,3,'b');E(25,11,3,3,'b');E(22,8,3,3,'b');T(19,7,22,4,22,9,'sting');R(5,20,1,1,'eye');R(7,20,1,1,'eye');
+   if(v==='king'){R(2,12,1,1,null);R(4,13,6,1,'gold');P(4,12,'gold');P(6,12,'gold');P(8,12,'gold')}}
  };
- const NOSH={eye:1,eyeh:1,mouth:1};
+ const NOSH={eye:1,eyeh:1,mouth:1,ew:1};
  const mx=(a,b,t)=>{const A=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),B=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
- const cache={},fcache={};
- function build(kind){const e=ENT[kind],o=mk(),art=ART[kind]||ART[kind==='MN04'?'MN03':'MN03'];if(kind==='MN03')art(o,'scout');else if(kind==='MN04')ART.MN03(o,'archer');else art(o);
-  const pal=Object.assign({eye:'#2a1a1a',eyeh:'#ffffff',mouth:'#7a2a2a',dark:'#2a2230',fang:'#ffffff',hl:'#ffffffa0',string:'#e8e0c8',belt:'#4a2a1a',metal:'#b9c3d3',gold:'#f2c14e'},e.pal);
-  if(kind==='MN05'){pal.eye='#ff4a4a'}if(kind==='MN12'||kind==='MN13'){/* mắt phát sáng */}
-  const G=o.g,cv=document.createElement('canvas');cv.width=cv.height=32;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+ /* ---------- hoạt ảnh: 4 khung (chuyển 5 khung/giây) + 1 khung chớp mắt ---------- */
+ const ANIM={MN01:{t:'squash',ym:20,amt:2},MN02:{t:'squash',ym:21,amt:2},MN14:{t:'squash',ym:20,amt:2},MN08:{t:'squash',ym:16,amt:1},MN10:{t:'squash',ym:14,amt:2},MN18:{t:'squash',ym:12,amt:2},MN21:{t:'squash',ym:21,amt:2},
+  MN06:{t:'flap',w:['w']},MN09:{t:'flap',w:['wing']},MN15:{t:'flap',w:['wing']},MN16:{t:'flap',w:['wing','wing2']},MN20:{t:'flap',w:['wingb']},MN22:{t:'sway',ym:19}};
+ const cp=g=>g.map(r=>r.slice());
+ function squash(g,ym,dir,amt){for(let k=0;k<amt;k++){if(dir>0){for(let y=ym;y>=1;y--)g[y]=g[y-1].slice();g[0]=Array(N).fill(null)}else{for(let y=0;y<ym;y++)g[y]=g[y+1].slice()}}}
+ function wings(g,mats,dy){const px=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(mats.includes(g[y][x])){px.push([x,y,g[y][x]]);g[y][x]=null}
+  px.forEach(([x,y,m])=>{const Y=y+dy;if(Y>=0&&Y<N&&!g[Y][x])g[Y][x]=m})}
+ function lift(g,side){const x0=side==='L'?0:15,x1=side==='L'?15:N;for(let x=x0;x<x1;x++){for(let y=22;y<N;y++)g[y-1][x]=g[y][x];g[N-1][x]=null}}
+ function sway(g,ym,d){for(let y=0;y<=ym;y++){const r=g[y].slice(),n=Array(N).fill(null);for(let x=0;x<N;x++){const X=x+d;if(X>=0&&X<N)n[X]=r[x]}g[y]=n}}
+ function blink(g){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(g[y][x]==='eye'||g[y][x]==='eyeh'||g[y][x]==='ew'){let m=null;for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0],[0,-2],[0,2]]){const q=(g[y+dy]||[])[x+dx];if(q&&q!=='eye'&&q!=='eyeh'&&q!=='ew'){m=q;break}}g[y][x]=m||'dark'}}
+ function flipH(g){return g.map(r=>r.slice().reverse())}
+ function gridFor(kind){const e=ENT[kind],o=mk();ART[e.art||kind](o,e.v);return e.flip?flipH(o.g):o.g}
+ function renderGrid(G,pal){const cv=document.createElement('canvas');cv.width=cv.height=32;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
   const at=(x,y)=>(x<0||y<0||x>=N||y>=N)?null:(G[y][x]&&NOSH[G[y][x]]?'~':G[y][x]);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const m=G[y][x];if(!m)continue;const c=pal[m]||'#f0f';let col=c;
    if(!NOSH[m]&&c[0]==='#'&&c.length===7){const up=at(x,y-1),lf=at(x-1,y),dn=at(x,y+1),rt=at(x+1,y);if(up!==m&&up!=='~'||lf!==m&&lf!=='~')col=mx(c,'#ffffff',.3);else if(dn!==m&&dn!=='~'||rt!==m&&rt!=='~')col=mx(c,'#1a1030',.34)}
@@ -91,14 +132,27 @@ const RPG_MONSTERS=(function(){
   const d=g.getImageData(0,0,32,32),A=d.data,fil=(x,y)=>x>=0&&y>=0&&x<32&&y<32&&A[(y*32+x)*4+3]>0,ink=[];
   for(let y=0;y<32;y++)for(let x=0;x<32;x++)if(!fil(x,y)&&(fil(x+1,y)||fil(x-1,y)||fil(x,y+1)||fil(x,y-1)))ink.push([x,y]);
   g.fillStyle=INK;ink.forEach(p=>g.fillRect(p[0],p[1],1,1));return cv}
- const sprite=k=>cache[k]||(cache[k]=ENT[k]?build(k):null);
- function flashed(k){if(fcache[k])return fcache[k];const s=sprite(k),c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(255,255,255,.7)';g.fillRect(0,0,32,32);return fcache[k]=c}
- /* vẽ tại gốc toạ độ (giữa chân) giống RPGArt.mon: p={bob,lean,atk,flash,dead} */
- function draw(g,kind,p){p=p||{};const e=ENT[kind],cv=p.flash?flashed(kind):sprite(kind);if(!cv)return false;const sz=e.sz,at=p.atk||0;
+ const cache={},fcache={};
+ function framesOf(kind){if(cache[kind])return cache[kind];const e=ENT[kind];if(!e)return null;
+  const pal=Object.assign({eye:'#2a1a1a',eyeh:'#ffffff',mouth:'#7a2a2a',dark:'#2a2230',fang:'#ffffff',hl:'#ffffff',string:'#e8e0c8',belt:'#4a2a1a',metal:'#b9c3d3',gold:'#f2c14e'},e.pal);
+  if(kind==='MN05')pal.eye='#ff4a4a';
+  const base=gridFor(kind),an=ANIM[kind]||ANIM[e.art]||{t:'walk'},fr=[base];
+  if(an.t==='squash'){fr.push(cp(base));squash(fr[1],an.ym,1,an.amt);fr.push(base);fr.push(cp(base));squash(fr[3],an.ym,-1,an.amt)}
+  else if(an.t==='flap'){fr.push(cp(base));wings(fr[1],an.w,-2);fr.push(base);fr.push(cp(base));wings(fr[3],an.w,2)}
+  else if(an.t==='sway'){fr.push(cp(base));sway(fr[1],an.ym,1);fr.push(base);fr.push(cp(base));sway(fr[3],an.ym,-1)}
+  else{fr.push(cp(base));lift(fr[1],'L');fr.push(base);fr.push(cp(base));lift(fr[3],'R')}
+  const bl=cp(base);blink(bl);fr.push(bl);
+  return cache[kind]=fr.map(G=>renderGrid(G,pal))}
+ function flashed(k,i){const key=k+i;if(fcache[key])return fcache[key];const s=framesOf(k)[i],c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(255,255,255,.7)';g.fillRect(0,0,32,32);return fcache[key]=c}
+ const sprite=k=>{const f=framesOf(k);return f?f[0]:null};
+ /* vẽ tại gốc toạ độ (giữa chân) giống RPGArt.mon: p={bob,lean,atk,flash,dead,ph} — ph = pha riêng của từng con để không đồng bộ */
+ function draw(g,kind,p){p=p||{};const e=ENT[kind],fr=framesOf(kind);if(!fr)return false;const sz=e.sz,at=p.atk||0,now=performance.now()/1000,ph=p.ph||0;
+  let fi=((Math.floor(now*5+ph*3.7)%4)+4)%4;if(at>.05)fi=1;if(p.dead)fi=0;else if(at<=.05&&((now+ph*1.9)%6.3)<.14)fi=4;
+  const cv=p.flash?flashed(kind,fi):fr[fi];
   g.save();if(p.dead){g.rotate(-1.45);g.translate(30,0);g.globalAlpha=.85}
   g.imageSmoothingEnabled=false;g.translate((p.lean||0)+at*10,p.bob||0);
   g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(0,-2,sz*.3,sz*.07,0,0,7);g.fill();
   g.scale(1+at*.08,1-at*.05);g.drawImage(cv,-sz/2,-sz+sz/32*1.5,sz,sz);g.restore();return true}
- return{has:k=>!!ENT[k],ENT,sprite,draw,list:Object.keys(ENT)}
+ return{has:k=>!!ENT[k],ENT,sprite,frames:framesOf,draw,list:Object.keys(ENT)}
 })();
 window.RPG_MONSTERS=RPG_MONSTERS;

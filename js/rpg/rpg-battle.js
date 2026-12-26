@@ -148,7 +148,7 @@ const RPGB=(function(){
    g.globalAlpha=al*.3;g.fillStyle='#000';g.beginPath();g.ellipse(cx,gy,ts*.3,ts*.09,0,0,7);g.fill();g.globalAlpha=al;
    if(u.team==='a'){if(!A.chibi(g,u.id,cx,by,ts*1.3,false,al)){g.fillStyle=u.col;g.beginPath();g.arc(cx,by-ts*.4,ts*.3,0,7);g.fill()}
     if(u.flash>0){g.save();g.globalCompositeOperation='lighter';A.chibi(g,u.id,cx,by,ts*1.3,false,.5*al);g.restore()}}
-   else{g.save();g.globalAlpha=al;g.translate(cx,by);const s=ts/(u.boss?110:140);g.scale(-s,s);A.mon(g,u.kind,u.col,{bob:Math.sin((S.t||0)*4+u.uid)*3,flash:u.flash>0});g.restore()}
+   else{g.save();g.globalAlpha=al;g.translate(cx,by);const s=ts/(u.boss?110:140);g.scale(-s,s);A.mon(g,u.kind,u.col,{bob:Math.sin((S.t||0)*4+u.uid)*3,flash:u.flash>0,ph:u.uid});g.restore()}
    g.globalAlpha=al;
    if(!dead){const bw=ts*.8,bx=cx-bw/2,byy=gy+ts*.05;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(bx,byy,bw,7);g.fillStyle=u.team==='a'?'#5adf6a':'#ff5a5a';g.fillRect(bx,byy,bw*Math.max(0,u.hp/u.hpMax),7);
     if(u.mpMax){g.fillStyle='rgba(0,0,0,.7)';g.fillRect(bx,byy+8,bw,4);g.fillStyle='#4aa8ff';g.fillRect(bx,byy+8,bw*u.mp/u.mpMax,4)}

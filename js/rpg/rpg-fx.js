@@ -37,7 +37,7 @@ const RPGFX=(function(){
   for(const q of S.pt||[]){const p=q.t/q.life;g.globalAlpha=1-p;g.fillStyle=q.c;const s=Math.max(2,ts*.05*q.s);if(q.k==='plus'){g.font='bold '+Math.round(ts*.24)+'px sans-serif';g.textAlign='center';g.fillText('+',X(q.x),Y(q.y))}else g.fillRect(X(q.x)-s/2,Y(q.y)-s/2,s,s)}
   g.restore()};
  /* nền sân đấu: trời + núi xa + mặt đất + hạt khí quyển + lưới ô mờ */
- const SKY={forest:['#7ec8f0','#d8f1ff'],ruins:['#8b7fa8','#e0c8c4'],ice:['#a9d4f5','#f4faff'],tower:['#150c28','#7a2a38']},MTN={forest:'#6fae8a',ruins:'#6d6385',ice:'#c9def2',tower:'#2a1238'};
+ const SKY={forest:['#7ec8f0','#d8f1ff'],ruins:['#8b7fa8','#e0c8c4'],ice:['#a9d4f5','#f4faff'],tower:['#150c28','#7a2a38'],coast:['#5ec4f2','#fdf0c8'],plains:['#8ad0f4','#fff4d0'],swamp:['#3a5a4a','#a8c89a'],canyon:['#e8a070','#ffd8a8']},MTN={forest:'#6fae8a',ruins:'#6d6385',ice:'#c9def2',tower:'#2a1238',coast:'#3aa0c8',plains:'#9ac06a',swamp:'#2a4a3a',canyon:'#8f4128'};
  F.arena=(g,W,H,theme,TH,t,ox,oy,ts,COLS,ROWS,phase)=>{const sk=SKY[theme]||SKY.forest,hz=Math.floor(oy+ts*.2);
   let gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,sk[0]);gr.addColorStop(1,sk[1]);g.fillStyle=gr;g.fillRect(0,0,W,hz);
   g.fillStyle=MTN[theme]||MTN.forest;g.beginPath();g.moveTo(0,hz);for(let x=0;x<=W;x+=24)g.lineTo(x,hz-ts*(.3+.5*Math.abs(Math.sin(x*.011+1)))*(.6+.4*Math.sin(x*.003)));g.lineTo(W,hz);g.fill();

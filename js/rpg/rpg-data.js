@@ -56,6 +56,13 @@ const RPG_DATA={
   imp:{n:'Tiểu Quỷ Lửa (Imp)',kind:'MN09',col:'#e83a2a',hp:190,atk:56,def:12,spd:1.8,mov:3,rng:2,ai:'ranged',exp:36,gold:[14,26],drops:[['m_mana',.35],['x_ring',.05],['potion',.1]]},
   icesprite:{n:'Tinh Linh Băng Giá',kind:'MN10',col:'#7ad8ff',hp:160,atk:60,def:8,spd:1.5,mov:2,rng:3,ai:'ranged',exp:38,gold:[14,26],drops:[['m_mana',.4],['x_amulet',.05],['potion',.1]]},
   orc:{n:'Chiến Binh Orc Khổng Lồ',kind:'MN11',col:'#5a9a3a',hp:560,atk:66,def:22,spd:1.0,mov:2,rng:1,ai:'melee',exp:64,gold:[24,40],drops:[['m_core',.4],['a_knight',.05],['potion',.14]]},
+  scorpion:{n:'Bọ Cạp Hẻm Núi',kind:'MN23',col:'#c05a2a',hp:420,atk:72,def:24,spd:1.4,mov:3,rng:1,ai:'melee',exp:70,gold:[26,44],drops:[['m_core',.4],['a_knight',.04],['potion',.12]]},
+  crab:{n:'Cua Cát Càng Đỏ',kind:'MN17',col:'#e8643a',hp:140,atk:30,def:14,spd:1.0,mov:2,rng:1,ai:'melee',exp:14,gold:[5,10],drops:[['m_core',.3],['potion',.07]]},
+  jelly:{n:'Sứa Ngọc Dạ Quang',kind:'MN18',col:'#c58aff',hp:110,atk:40,def:4,spd:1.3,mov:2,rng:3,ai:'ranged',exp:22,gold:[8,14],drops:[['m_mana',.4],['potion',.08]]},
+  scarecrow:{n:'Bù Nhìn Lúa Mì',kind:'MN19',col:'#c8a050',hp:210,atk:34,def:12,spd:1.0,mov:2,rng:1,ai:'melee',exp:26,gold:[9,16],drops:[['m_core',.35],['potion',.1]]},
+  bee:{n:'Ong Thợ Khổng Lồ',kind:'MN20',col:'#ffd23a',hp:90,atk:36,def:4,spd:2.3,mov:4,rng:1,ai:'melee',exp:20,gold:[6,12],drops:[['m_fang',.3],['potion',.06]]},
+  frog:{n:'Ếch Độc Đầm Lầy',kind:'MN21',col:'#4ab84a',hp:320,atk:50,def:16,spd:1.1,mov:2,rng:2,ai:'ranged',exp:44,gold:[16,28],drops:[['m_mana',.35],['potion',.1]]},
+  snake:{n:'Rắn Đầm Lục Độc',kind:'MN22',col:'#6a9a3a',hp:260,atk:58,def:12,spd:1.7,mov:3,rng:1,ai:'melee',exp:46,gold:[16,28],drops:[['m_fang',.4],['potion',.1]]},
   golem:{n:'Người Đá Golem Cổ Đại',kind:'MN12',col:'#8a96a8',hp:480,atk:56,def:34,spd:.7,mov:1,rng:1,ai:'melee',exp:56,gold:[20,36],drops:[['m_mana',.3],['a_knight',.04],['x_boots',.04],['potion',.12]]}
  },
  /* ===== Boss: telegraph = các ô bị đánh ở LƯỢT SAU của boss -> người chơi có thể né/đổi chỗ =====
@@ -64,6 +71,10 @@ const RPG_DATA={
   chief:{n:'Vua Slime Hoàng Kim',kind:'MN14',col:'#ffd23a',hp:700,atk:34,def:12,spd:1.2,mov:2,rng:1,ai:'boss',exp:260,gold:[120,160],pat:['slam','line'],minion:'slime',first:[['ticket',3],['m_horn',1],['w_soul',1],['stone',2],['potion',3]],drops:[['m_horn',.6],['stone',.5],['w_club',.2],['potion',.5]]},
   knight:{n:'Kỵ Sĩ Tử Vong Hắc Ám',kind:'MN13',col:'#6a2ab0',hp:1100,atk:46,def:24,spd:1.2,mov:2,rng:1,ai:'boss',exp:620,gold:[260,340],pat:['line','col','slam'],minion:'skeleton',first:[['ticket',5],['a_knight',1],['stone',3],['potion',4]],drops:[['m_boss',.6],['a_knight',.15],['stone',.5]]},
   queen:{n:'Hỏa Ngục Ma Vương',kind:'MN15',col:'#d83a2a',hp:1500,atk:58,def:24,spd:1.4,mov:2,rng:3,ai:'boss',exp:1050,gold:[420,520],pat:['cross','col','slam'],minion:'imp',first:[['ticket',8],['w_ice',1],['stone',4],['potion',5]],drops:[['m_boss',.7],['w_ice',.15],['stone',.6]]},
+  crabking:{n:'Cua Hoàng Đại Dương',kind:'MN25',col:'#f2b13a',hp:820,atk:38,def:16,spd:1.2,mov:2,rng:1,ai:'boss',exp:340,gold:[140,190],pat:['slam','line'],minion:'crab',first:[['ticket',3],['stone',2],['potion',3]],drops:[['m_boss',.5],['stone',.5],['potion',.5]]},
+  scarecrow_lord:{n:'Bù Nhìn Chúa Tể',kind:'MN26',col:'#c81a1a',hp:1000,atk:44,def:18,spd:1.3,mov:2,rng:2,ai:'boss',exp:480,gold:[200,260],pat:['line','col','slam'],minion:'bee',first:[['ticket',4],['stone',3],['potion',4]],drops:[['m_boss',.55],['stone',.5],['potion',.5]]},
+  frogking:{n:'Ếch Hoàng Độc Vương',kind:'MN27',col:'#7a3ab8',hp:1500,atk:54,def:24,spd:1.3,mov:2,rng:2,ai:'boss',exp:880,gold:[320,420],pat:['cross','col','slam'],minion:'frog',first:[['ticket',6],['stone',4],['potion',5]],drops:[['m_boss',.6],['stone',.55],['potion',.5]]},
+  scorpking:{n:'Bọ Cạp Chúa Hẻm Núi',kind:'MN28',col:'#ff3a3a',hp:1900,atk:66,def:28,spd:1.5,mov:3,rng:1,ai:'boss',exp:1500,gold:[560,700],pat:['cross','line','slam'],minion:'scorpion',first:[['ticket',8],['stone',5],['potion',6]],drops:[['m_boss',.7],['stone',.6],['potion',.5]]},
   lord:{n:'Hắc Long Hỗn Mang',kind:'MN16',col:'#7a3ab8',hp:2200,atk:72,def:30,spd:1.5,mov:2,rng:2,ai:'boss',exp:2100,gold:[800,1000],pat:['cross','line','col','slam'],minion:'fireslime',first:[['ticket',12],['a_dark',1],['x_crown',1],['stone',6],['potion',6]],drops:[['m_boss',.8],['w_void',.1],['a_dark',.1],['x_crown',.1],['stone',.7]]}
  },
  /* ===== Khu vực: bản đồ top-down tạo theo seed (tile). pool = quái xuất hiện ===== */
@@ -75,8 +86,17 @@ const RPG_DATA={
   {id:'ice',n:'Vùng Đất Băng',lv:[30,45],theme:'ice',w:38,h:24,seed:37,need:'ruins',boss:'queen',pool:['icesprite','wolf','bat','skeleton'],
    desc:'Núi tuyết, hồ băng và pháo đài băng.',reward:'Kiếm Băng Giá, Mảnh Lõi Boss'},
   {id:'tower',n:'Tháp Ma Vương',lv:[45,60],theme:'tower',w:36,h:24,seed:41,need:'ice',boss:'lord',pool:['fireslime','imp','skeleton','golem','orc'],
-   desc:'Tháp tối nhiều tầng, ngai Ma Vương ở đỉnh.',reward:'Giáp Hắc Ám, Vương Miện Ma, Lưỡi Hư Vô'}
+   desc:'Tháp tối nhiều tầng, ngai Ma Vương ở đỉnh.',reward:'Giáp Hắc Ám, Vương Miện Ma, Lưỡi Hư Vô'},
+  {id:'coast',n:'Bờ Biển Cát Vàng',lv:[4,18],theme:'coast',w:40,h:24,seed:51,need:null,boss:'crabking',pool:['crab','jelly','goblin','archer'],
+   desc:'Bãi cát vàng, rặng dừa, bến cảng và rạn san hô. Vùng mở sẵn ngay từ đầu.',reward:'Vàng, Đá Tinh Tú, Vé Triệu Hồi'},
+  {id:'plains',n:'Đồng Lúa Ngoại Ô',lv:[8,22],theme:'plains',w:40,h:24,seed:53,need:null,boss:'scarecrow_lord',pool:['scarecrow','bee','wolf','slime','goblin'],
+   desc:'Ruộng lúa mì mênh mông, cối xay và những bù nhìn biết đi.',reward:'Vàng, Đá Tinh Tú, Vé Triệu Hồi'},
+  {id:'swamp',n:'Đầm Lầy Độc',lv:[22,38],theme:'swamp',w:40,h:24,seed:57,need:null,boss:'frogking',pool:['frog','snake','shroom','bat','skeleton'],
+   desc:'Đầm lầy sương độc, nấm phát sáng và cầu ván mục nát.',reward:'Mảnh Lõi Boss, Đá Tinh Tú, Vé Triệu Hồi'},
+  {id:'canyon',n:'Hẻm Núi Đỏ',lv:[34,50],theme:'canyon',w:40,h:24,seed:61,need:null,boss:'scorpking',pool:['scorpion','golem','imp','orc','fireslime'],
+   desc:'Hẻm núi đỏ rực, xương rồng và những khối đá khổng lồ.',reward:'Mảnh Lõi Boss, Đá Tinh Tú, Vé Triệu Hồi'}
  ],
+
  shop:[['potion',30],['stone',150],['ticket',300],['w_rust',60],['a_leather',70],['x_ring',90]],
  /* GACHA: nhân vật khởi đầu chọn 1 trong 5 nhân vật Link Click (ver 1); còn lại quay bằng vé (mua bằng vàng) */
  gacha:{starters:['xiaoshi','luguang','qiaoling','tianchen','tianxi'],ticketPrice:300,tenOff:.1,pityHard:60,
@@ -92,6 +112,14 @@ const RPG_DATA={
   {id:'q_ruins',n:'Kỵ Sĩ Tử Vong Hắc Ám',d:'Đánh bại Kỵ Sĩ Tử Vong Hắc Ám, kẻ gác hẻm núi dung nham.',z:'ruins',t:'boss',boss:'knight',n_:1,rw:{gold:420,items:[['a_knight',1],['ticket',2]]}},
   {id:'q_ice',n:'Hỏa Ngục Ma Vương',d:'Đánh bại Hỏa Ngục Ma Vương để đoạt Chìa Khóa Ma Vực.',z:'ice',t:'boss',boss:'queen',n_:1,rw:{gold:720,items:[['w_ice',1],['ticket',3]]}},
   {id:'q_tower',n:'Hắc Long Hỗn Mang',d:'Đánh bại Hắc Long Hỗn Mang để khôi phục trật tự đa vũ trụ.',z:'tower',t:'boss',boss:'lord',n_:1,rw:{gold:1500,items:[['x_crown',1],['ticket',5]]}},
+  {id:'q_coast_k',n:'Cua Quấy Phá',d:'Hạ 4 Cua Cát Càng Đỏ trên bãi biển.',z:'coast',t:'kill',e:'crab',n_:4,rw:{gold:120,items:[['ticket',1]]}},
+  {id:'q_coast',n:'Cua Hoàng Đại Dương',d:'Đánh bại Cua Hoàng Đại Dương đang chiếm bến cảng.',z:'coast',t:'boss',boss:'crabking',n_:1,rw:{gold:380,items:[['ticket',2],['stone',3]]}},
+  {id:'q_plains_k',n:'Ong Thợ Nổi Giận',d:'Hạ 5 Ong Thợ Khổng Lồ phá ruộng lúa.',z:'plains',t:'kill',e:'bee',n_:5,rw:{gold:150,items:[['ticket',1]]}},
+  {id:'q_plains',n:'Bù Nhìn Chúa Tể',d:'Đánh bại Bù Nhìn Chúa Tể giữa cánh đồng.',z:'plains',t:'boss',boss:'scarecrow_lord',n_:1,rw:{gold:500,items:[['ticket',2],['stone',3]]}},
+  {id:'q_swamp_k',n:'Ếch Phun Độc',d:'Hạ 4 Ếch Độc Đầm Lầy.',z:'swamp',t:'kill',e:'frog',n_:4,rw:{gold:260,items:[['ticket',1],['stone',1]]}},
+  {id:'q_swamp',n:'Ếch Hoàng Độc Vương',d:'Đánh bại Ếch Hoàng Độc Vương, chúa tể đầm lầy.',z:'swamp',t:'boss',boss:'frogking',n_:1,rw:{gold:900,items:[['ticket',3],['stone',4]]}},
+  {id:'q_canyon_k',n:'Nọc Bọ Cạp',d:'Hạ 4 Bọ Cạp Hẻm Núi.',z:'canyon',t:'kill',e:'scorpion',n_:4,rw:{gold:380,items:[['ticket',2]]}},
+  {id:'q_canyon',n:'Bọ Cạp Chúa Hẻm Núi',d:'Đánh bại Bọ Cạp Chúa Hẻm Núi.',z:'canyon',t:'boss',boss:'scorpking',n_:1,rw:{gold:1300,items:[['ticket',4],['stone',6]]}},
   {id:'d_kill5',n:'Nhiệm vụ ngày: Dọn Dẹp',d:'Hạ 5 quái bất kỳ. Làm mới mỗi ngày, không bắt buộc.',z:'*',t:'kill',e:'*',n_:5,daily:1,rw:{gold:60,items:[['ticket',1]]}}
  ]
 };
